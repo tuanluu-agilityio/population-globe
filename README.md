@@ -1,6 +1,8 @@
 # Địa cầu dân số (Population globe)
 
-**Trang đang chạy: https://worldpoplive.netlify.app/**
+**Trang đang chạy: https://worldpopulation.github.io/live/** (GitHub Pages, tự cập nhật mỗi lần đẩy lên `main`)
+
+Địa chỉ cũ https://worldpoplive.netlify.app/ không còn được cập nhật.
 
 Trang web trực quan hóa dân số thế giới, tỉ lệ sinh và tỉ lệ tử của 237 quốc gia và vùng lãnh thổ trên một quả địa cầu xoay được.
 
