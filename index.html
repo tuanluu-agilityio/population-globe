@@ -848,29 +848,40 @@ born.addEventListener('click',()=>{ if(rolling) return;
 /* ---------- humanity right now: local solar time from each country's longitude ---------- */
 const hoursEl=document.getElementById('hours');
 for(let h=0;h<24;h++){ const d=document.createElement('div'); d.innerHTML='<i></i><small>'+(h%3?'':h)+'</small>'; if(h>=23||h<6) d.className='z'; hoursEl.append(d) }
+/* local clock hour in a time zone, cached for the current minute */
+const zoneFmt={}; let zoneMin=-1, zoneHours={};
+function zoneHour(zone){ const m=Math.floor(Date.now()/6e4); if(m!==zoneMin){zoneMin=m; zoneHours={}}
+  if(!(zone in zoneHours)){ const f=zoneFmt[zone]||(zoneFmt[zone]=new Intl.DateTimeFormat('en-US',{timeZone:zone,hourCycle:'h23',hour:'numeric',minute:'numeric'})), o={};
+    f.formatToParts(new Date()).forEach(p=>{o[p.type]=+p.value}); zoneHours[zone]=o.hour%24+o.minute/60 }
+  return zoneHours[zone] }
+/* sample longitudes across a country, for day and night; wide countries get several */
+function lonsOf(c){ if(!c.lons&&c.feat){ const [[w],[e]]=d3.geoBounds(c.feat), span=((e-w)%360+360)%360, m=span>30?Math.min(7,Math.ceil(span/15)):1;
+    c.lons=m===1?[c.feat.cen[0]]:Array.from({length:m},(_,i)=>w+span*(i+.5)/m); if(c.iso==='US') c.lons=[-75,-87,-105,-119]; if(c.iso==='FR') c.lons=[2.5] }
+  return c.lons }
+/* [local clock hour, share of the country's people]: official time zones, or solar time where a zone is unknown or unsupported */
+function clockHours(c,utc){ const z=WPP.tz[c.iso];
+  if(z){ try{ return (typeof z==='string'?[[z,1]]:z).map(([zone,w])=>[zoneHour(zone),w]) }catch(e){} }
+  const l=lonsOf(c); return l?l.map(lon=>[((utc+lon/15)%24+24)%24,1/l.length]):null }
 function tickNow(){
-  const located=C.filter(c=>c.feat); if(!located.length) return;
   const t=Date.now(), d=new Date(t), utc=d.getUTCHours()+d.getUTCMinutes()/60+d.getUTCSeconds()/3600, [slon,slat]=sunPos();
-  /* big countries span several time zones, so their people are spread across the longitudes they cover */
-  let day=0,night_=0,sleep=0,dawn=0,bDay=0,bNight=0; const hb=new Array(24).fill(0), noon=[];
-  for(const c of located){ const pop=popAt(c,t), bps=perSec(c,c.b,t);
-    if(!c.lons){ const [[w,s],[e,n]]=d3.geoBounds(c.feat); const span=((e-w)%360+360)%360; const cx=c.feat.cen[0];
-      const m=span>30?Math.min(7,Math.ceil(span/15)):1; c.lons=m===1?[cx]:Array.from({length:m},(_,i)=>w+span*(i+.5)/m); if(c.iso==='US') c.lons=[-75,-87,-105,-119]; if(c.iso==='FR') c.lons=[2.5] }
-    for(const lon of c.lons){ const share=1/c.lons.length, p=pop*share, local=((utc+lon/15)%24+24)%24;
-      const up_=d3.geoDistance([lon,c.feat.cen[1]],[slon,slat])<Math.PI/2;
-      if(up_){day+=p; bDay+=bps*share} else {night_+=p; bNight+=bps*share}
-      if(local>=23||local<6) sleep+=p;
-      if(local>=5&&local<7) dawn+=p;
-      if(local>=11.5&&local<12.5&&!noon.includes(c)) noon.push(c);
-      hb[Math.floor(local)]+=p } }
-  const scale=popAt(W,t)/(day+night_);
-  const set=(id,v)=>{document.getElementById(id).textContent=compact(v*scale)};
-  set('nDay',day); set('nNight',night_); set('nSleep',sleep); set('nDawn',dawn);
+  let day=0,night_=0,bDay=0,bNight=0,sleep=0,dawn=0,all=0; const hb=new Array(24).fill(0), noon=[];
+  for(const c of C){ const pop=popAt(c,t), bps=perSec(c,c.b,t), l=lonsOf(c), hrs=clockHours(c,utc);
+    if(l) for(const lon of l){ const share=1/l.length;
+      if(d3.geoDistance([lon,c.feat.cen[1]],[slon,slat])<Math.PI/2){day+=pop*share; bDay+=bps*share} else {night_+=pop*share; bNight+=bps*share} }
+    if(hrs) for(const [h,w] of hrs){ const p=pop*w; all+=p;
+      if(h>=23||h<6) sleep+=p;
+      if(h>=5&&h<7) dawn+=p;
+      if(h>=11.5&&h<12.5&&!noon.includes(c)) noon.push(c);
+      hb[Math.floor(h)%24]+=p } }
+  if(!all) return;
+  const world=popAt(W,t), sun=day+night_?world/(day+night_):0, clock=world/all;
+  const set=(id,v)=>{document.getElementById(id).textContent=v?compact(v):'—'};
+  set('nDay',day*sun); set('nNight',night_*sun); set('nSleep',sleep*clock); set('nDawn',dawn*clock);
   document.getElementById('nNoon').textContent=noon.sort((a,b)=>b.p0-a.p0).slice(0,4).map(c=>c.name).join(' · ')||'—';
-  const bAll=perSec(W,W.b,t), dark=bNight/(bNight+bDay);
-  document.getElementById('nBirths').textContent=fill(T.nowBirths,{n:f1(bAll*dark),d:f1(bAll*(1-dark))});
+  const bAll=perSec(W,W.b,t), dark=bNight+bDay?bNight/(bNight+bDay):0;
+  document.getElementById('nBirths').textContent=bNight+bDay?fill(T.nowBirths,{n:f1(bAll*dark),d:f1(bAll*(1-dark))}):'';
   const max=Math.max(...hb);
-  [...hoursEl.children].forEach((e,h)=>{e.firstChild.style.height=(hb[h]/max*100)+'%'; e.title=h+':00 · '+compact(hb[h]*scale)});
+  [...hoursEl.children].forEach((e,h)=>{e.firstChild.style.height=(hb[h]/max*100)+'%'; e.title=h+':00 · '+compact(hb[h]*clock)});
 }
 setInterval(tickNow,2000);
 
@@ -950,7 +961,7 @@ function to100(groups){ const tot=groups.reduce((s,g)=>s+g.v,0); groups.forEach(
 function vilGroups(){
   const t=Date.now();
   if(vil==='sleep'){ const d=new Date(t), utc=d.getUTCHours()+d.getUTCMinutes()/60; let zz=0, all=0;
-    for(const c of C){ if(!c.lons) continue; const p=popAt(c,t)/c.lons.length; for(const lon of c.lons){const h=((utc+lon/15)%24+24)%24; all+=p; if(h>=23||h<6) zz+=p} }
+    for(const c of C){ const hrs=clockHours(c,utc); if(!hrs) continue; const pop=popAt(c,t); for(const [h,w] of hrs){ all+=pop*w; if(h>=23||h<6) zz+=pop*w } }
     return to100([{name:T.vilAwake,v:all-zz,col:'#ffd166'},{name:T.vilAsleep,v:zz,col:'#4b568f'}]) }
   const list = vil==='reg' ? REG.map((n,i)=>({name:n,v:C.filter(c=>c.reg===i).reduce((s,c)=>s+c.p0,0)})) : C.map(c=>({name:c.name,v:c.p0}));
   list.sort((a,b)=>b.v-a.v); const top=list.slice(0,6), rest=list.slice(6).reduce((s,g)=>s+g.v,0);

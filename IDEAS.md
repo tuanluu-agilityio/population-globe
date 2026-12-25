@@ -5,7 +5,7 @@ Ghi lại các ý tưởng tính năng cho Địa cầu dân số. Mục tiêu: 
 ## Đã làm
 
 - **Xổ số nơi sinh**: "được sinh ra" ngẫu nhiên theo tỉ lệ số ca sinh thật của từng nước.
-- **Nhân loại ngay lúc này**: bao nhiêu người đang ở ban ngày, ban đêm, giờ ngủ, đón bình minh.
+- **Nhân loại ngay lúc này**: bao nhiêu người đang ở ban ngày, ban đêm, giờ ngủ, đón bình minh (giờ giấc theo múi giờ chính thức của từng nước).
 - **Nghe dân số**: mỗi ca sinh là một nốt cao, mỗi ca tử là một tiếng trầm.
 - **Bạn đến Trái Đất lúc nào**: nhập ngày sinh, xem bao nhiêu người chào đời sau bạn.
 - **Ngôi làng 100 người**: chia theo khu vực, quốc gia, hoặc thức hay ngủ.
@@ -25,4 +25,4 @@ Người xem tự đổi quy luật của thế giới rồi nhìn và nghe hậ
 
 ## Chưa làm
 
-- **Múi giờ thật** cho "Nhân loại ngay lúc này" (hiện tính theo kinh độ nên biểu đồ theo giờ còn gồ ghề).
+Chưa có ý tưởng nào đang chờ.

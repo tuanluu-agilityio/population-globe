@@ -6,7 +6,7 @@ Trang web trực quan hóa dân số thế giới, tỉ lệ sinh và tỉ lệ 
 
 - Bộ đếm dân số thế giới và từng nước chạy từng giây (nội suy từ số liệu của Liên Hợp Quốc, không phải số đếm thực).
 - Xổ số nơi sinh: "được sinh ra" ngẫu nhiên theo tỉ lệ số ca sinh của từng nước, kèm vài con số về cuộc đời ở đó.
-- Nhân loại ngay lúc này: ước tính thô số người đang ở ban ngày, ban đêm, giờ ngủ, đón bình minh (tính theo kinh độ, không theo múi giờ chính thức).
+- Nhân loại ngay lúc này: ước tính thô số người đang ở ban ngày, ban đêm, giờ ngủ, đón bình minh (ngày đêm theo vị trí Mặt Trời; giờ giấc theo múi giờ chính thức, nước nhiều múi giờ chia dân số theo ước lượng).
 - Nghe dân số: mỗi ca sinh và tử ước tính phát ra một âm thanh, cho cả thế giới hoặc một nước.
 - Bạn đến Trái Đất lúc nào: nhập ngày sinh để xem số người chào đời sau bạn (ngày sinh chỉ nằm trên máy người dùng).
 - Anh em cùng giây: số người sinh cùng ngày và cùng giây với người xem, kèm ba nước có nhiều ca sinh nhất năm đó.
