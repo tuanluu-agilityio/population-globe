@@ -243,6 +243,11 @@ tbody tr{transition:background-color .15s}
 .vleg i{width:10px;height:10px;border-radius:50%;flex:none}
 @media (max-width:920px){.village{grid-template-columns:repeat(10,minmax(0,1fr))}.nowgrid.three{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){.village i{transition:none}}
+/* tabs */
+[hidden]{display:none!important}
+.tabs{display:flex;gap:6px;position:sticky;top:0;z-index:15;background:var(--paper);padding:10px 0;border-bottom:1px solid var(--hair)}
+.tabs button{flex:1;max-width:240px;font:700 14px var(--body);color:var(--muted);background:none;border:1px solid var(--hair);border-radius:999px;padding:10px 12px;cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
 </style>
 </head>
 <body>
@@ -268,6 +273,12 @@ tbody tr{transition:background-color .15s}
     </div>
   </section>
 
+  <nav class="tabs" role="tablist" id="tabs">
+    <button type="button" role="tab" id="t-globe" data-tab="globe" data-t="tabGlobe"></button>
+    <button type="button" role="tab" id="t-explore" data-tab="explore" data-t="tabExplore"></button>
+    <button type="button" role="tab" id="t-ranking" data-tab="ranking" data-t="ledger"></button>
+  </nav>
+
   <section class="controls">
     <div class="search">
       <input id="q" type="search" autocomplete="off">
@@ -276,7 +287,7 @@ tbody tr{transition:background-color .15s}
     <div class="chips" id="chips" role="group"></div>
   </section>
 
-  <section class="lot" aria-labelledby="lotH">
+  <section data-panel="globe" class="lot" aria-labelledby="lotH">
     <div class="lot-head">
       <div><h2 class="h2" id="lotH" data-t="lotTitle"></h2><p class="sub" data-t="lotIntro"></p></div>
       <button type="button" class="born" id="born"></button>
@@ -284,7 +295,7 @@ tbody tr{transition:background-color .15s}
     <div class="ticket" id="ticket" aria-live="polite" hidden></div>
   </section>
 
-  <section class="main">
+  <section class="main" data-panel="globe">
     <div class="plot" id="plot">
       <h2 class="h2" data-t="plotTitle"></h2>
       <p class="sub" id="plotSub" data-t="plotSub"></p>
@@ -303,7 +314,7 @@ tbody tr{transition:background-color .15s}
     <aside class="card" id="card" aria-live="off"></aside>
   </section>
 
-  <section class="humanity" aria-labelledby="nowH">
+  <section data-panel="explore" class="humanity" aria-labelledby="nowH">
     <h2 class="h2" id="nowH" data-t="nowTitle"></h2>
     <p class="sub" data-t="nowSub"></p>
     <div class="nowgrid" id="nowgrid">
@@ -318,7 +329,7 @@ tbody tr{transition:background-color .15s}
     <div class="hours" id="hours" dir="ltr"></div>
   </section>
 
-  <section class="extra" aria-labelledby="sndH">
+  <section data-panel="explore" class="extra" aria-labelledby="sndH">
     <h2 class="h2" id="sndH" data-t="sndTitle"></h2>
     <p class="sub" data-t="sndSub"></p>
     <div class="snd">
@@ -329,7 +340,7 @@ tbody tr{transition:background-color .15s}
     <p class="sub" data-t="sndKey"></p>
   </section>
 
-  <section class="extra" aria-labelledby="meH">
+  <section data-panel="explore" class="extra" aria-labelledby="meH">
     <h2 class="h2" id="meH" data-t="meTitle"></h2>
     <p class="sub" data-t="meSub"></p>
     <label class="medate"><span data-t="meDate"></span> <input type="date" id="dob" min="1950-01-01"></label>
@@ -337,7 +348,7 @@ tbody tr{transition:background-color .15s}
     <p class="nowline" id="meMed"></p>
   </section>
 
-  <section class="extra" aria-labelledby="vilH">
+  <section data-panel="explore" class="extra" aria-labelledby="vilH">
     <h2 class="h2" id="vilH" data-t="vilTitle"></h2>
     <p class="sub" id="vilSub"></p>
     <div class="chips" id="vilMode" role="group"></div>
@@ -345,7 +356,7 @@ tbody tr{transition:background-color .15s}
     <ul class="vleg" id="vleg"></ul>
   </section>
 
-  <section class="ledger">
+  <section class="ledger" data-panel="ranking">
     <div class="lhead">
       <div>
         <h2 class="h2" data-t="ledger"></h2>
@@ -612,8 +623,9 @@ function drawTable(){
     <td class="r mut">${every(1/perSec(c,c.b,t))}</td></tr>`).join('');
 }
 function tickTable(){const t=Date.now(); tb.querySelectorAll('[data-p]').forEach(td=>{td.textContent=fmt(popAt(C[td.dataset.p],t))})}
-tb.addEventListener('click',e=>{const tr=e.target.closest('tr'); if(tr) select(C[tr.dataset.i])});
-tb.addEventListener('keydown',e=>{if(e.key==='Enter'){const tr=e.target.closest('tr'); if(tr) select(C[tr.dataset.i])}});
+const openOnGlobe=tr=>{ select(C[tr.dataset.i]); showTab('globe',true); tabsEl.scrollIntoView({behavior:reduce?'auto':'smooth'}) };
+tb.addEventListener('click',e=>{const tr=e.target.closest('tr'); if(tr) openOnGlobe(tr)});
+tb.addEventListener('keydown',e=>{if(e.key==='Enter'){const tr=e.target.closest('tr'); if(tr) openOnGlobe(tr)}});
 
 /* ---------- selection, filter, search ---------- */
 function select(c,scrollRow){
@@ -786,8 +798,26 @@ for(const [n,cls] of [[90,'a'],[60,'b']]){ const el=document.createElement('div'
   for(let k=0;k<n;k++) sh.push(`${(Math.random()*100).toFixed(2)}vw ${(Math.random()*130).toFixed(2)}vh 0 ${Math.random()<.15?1:0}px rgba(238,240,255,${(.25+Math.random()*.6).toFixed(2)})`);
   el.style.boxShadow=sh.join(','); document.body.prepend(el) }
 
+/* ---------- tabs: one view at a time, remembered in the address as #globe, #explore or #ranking ---------- */
+const TABS=['globe','explore','ranking'], tabsEl=document.getElementById('tabs');
+let tab='globe';
+function showTab(name,push){
+  tab=TABS.includes(name)?name:'globe';
+  document.querySelectorAll('[data-panel]').forEach(e=>{e.hidden=e.dataset.panel!==tab});
+  document.querySelector('.controls').hidden=tab==='explore';
+  tabsEl.querySelectorAll('button').forEach(b=>{const on=b.dataset.tab===tab; b.setAttribute('aria-selected',on); b.tabIndex=on?0:-1});
+  if(push) history.replaceState(null,'','#'+tab);
+  if(tab==='ranking'){const tr=tb.querySelector('tr.sel'), sc=document.getElementById('scroll'); if(tr) sc.scrollTop=tr.offsetTop-sc.clientHeight/2}
+  dirty=true }
+tabsEl.addEventListener('click',e=>{const b=e.target.closest('button'); if(b) showTab(b.dataset.tab,true)});
+tabsEl.addEventListener('keydown',e=>{ if(e.key!=='ArrowLeft'&&e.key!=='ArrowRight') return; e.preventDefault();
+  const fwd=(e.key==='ArrowRight')!==(document.documentElement.dir==='rtl'), n=TABS[(TABS.indexOf(tab)+(fwd?1:2))%3];
+  showTab(n,true); document.getElementById('t-'+n).focus() });
+addEventListener('hashchange',()=>showTab(location.hash.slice(1)));
+
 /* ---------- go ---------- */
 paintChips(); paintPlot(); applyLang(LANG);
+showTab(location.hash.slice(1));
 setInterval(tickWorld,100);
 setInterval(()=>{tickCard(); tickTable()},1000);
 </script>
