@@ -11,6 +11,7 @@ Trang web trực quan hóa dân số thế giới, tỉ lệ sinh và tỉ lệ 
 - Bạn đến Trái Đất lúc nào: nhập ngày sinh để xem số người chào đời sau bạn (ngày sinh chỉ nằm trên máy người dùng).
 - Anh em cùng giây: số người sinh cùng ngày và cùng giây với người xem, kèm ba nước có nhiều ca sinh nhất năm đó.
 - Nhịp tim nhân loại: gõ theo nhịp tim để xem số ca sinh và tử trong mỗi nhịp (không phải thiết bị y tế).
+- Đào xuyên Trái Đất: điểm đối diện bên kia hành tinh từ vị trí người xem (chỉ dùng trên máy họ) hoặc từ một nước.
 - Ngôi làng 100 người: chia theo khu vực, quốc gia, hoặc đang thức hay ngủ.
 - Hiệu ứng: ngày và đêm theo giờ thật, dòng sự kiện sinh/tử, xoay có quán tính; nút "Tạm dừng hiệu ứng" tắt toàn bộ.
 - Tô màu theo tăng tự nhiên, tỉ lệ sinh hoặc tỉ lệ tử; lọc theo khu vực; tìm kiếm; bảng xếp hạng sắp xếp được.
