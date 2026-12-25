@@ -1328,7 +1328,7 @@ function filmShow(i){ if(!film) return; clearTimeout(film.t1); clearTimeout(film
 function startFilm(){ tickMe(); const hint=filmEl('filmHint'); if(!me){ hint.textContent=T.filmNeed; dob.focus(); return } hint.textContent='';
   film={sc:filmScenes(),i:0}; const dots=filmEl('filmDots'); dots.textContent='';
   film.sc.forEach((s,k)=>{ const d=document.createElement('button'); d.type='button'; d.setAttribute('aria-label',(k+1)+' / '+film.sc.length); d.onclick=e=>{e.stopPropagation(); filmShow(k)}; dots.append(d) });
-  filmEl('filmN').textContent=who(); document.body.classList.add('film'); setCine(true); if(state.sel.feat) turnTo(state.sel.feat.cen,1200); filmShow(0) }
+  filmEl('filmN').textContent=who()?fill(T.hello,{n:who()}):''; document.body.classList.add('film'); setCine(true); if(state.sel.feat) turnTo(state.sel.feat.cen,1200); filmShow(0) }
 function endFilm(){ if(!film) return; clearInterval(film.yt); clearTimeout(film.t1); clearTimeout(film.t2); film=null; document.body.classList.remove('film'); setGlobeYear(null); showTab('explore',true); filmEl('filmGo').focus() }
 filmEl('filmGo').onclick=startFilm;
 dob.addEventListener('input',()=>{ filmEl('filmHint').textContent='' });
