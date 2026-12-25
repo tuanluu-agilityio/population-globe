@@ -329,6 +329,16 @@ tbody tr{transition:background-color .15s}
   .tabs button{flex:1 0 auto;max-width:none;padding-inline:12px;white-space:nowrap}
   .gmodes{gap:8px}.gmodes button{padding:9px 10px}.gmodes b{font-size:12.5px}.gmodes span{font-size:11.5px}
 }
+/* same-second twins and heartbeat */
+.nowgrid.two{grid-template-columns:repeat(2,minmax(0,1fr));max-width:720px}
+.hb{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center}
+.hb .nowgrid{flex:1 1 420px;margin:0}
+.heart{flex:none;width:148px;height:148px;border-radius:50%;border:2px solid var(--birth);background:radial-gradient(circle at 50% 40%,#3a1f3d,var(--panel));color:var(--ink);font:700 14px/1.3 var(--body);padding:14px;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.heart.beat{animation:hbeat 1s infinite}
+@keyframes hbeat{0%,100%{box-shadow:0 0 0 0 rgba(255,122,89,.55)}60%{box-shadow:0 0 0 22px rgba(255,122,89,0)}}
+body.calm .heart.beat{animation:none}
+@media (prefers-reduced-motion:reduce){.heart.beat{animation:none}}
+@media (max-width:600px){.heart{width:120px;height:120px;margin-inline:auto}.hb .nowgrid.three{grid-template-columns:repeat(3,minmax(0,1fr))}.hb .nowgrid span{font-size:11.5px}}
 </style>
 </head>
 <body>
@@ -428,6 +438,21 @@ tbody tr{transition:background-color .15s}
     <label class="medate"><span data-t="meDate"></span> <input type="date" id="dob" min="1950-01-01"></label>
     <div class="nowgrid three" id="meOut" hidden><div><b id="meB"></b><span id="meBl"></span></div><div><b id="meP"></b><span id="mePl"></span></div><div><b id="meD"></b><span id="meDl"></span></div></div>
     <p class="nowline" id="meMed"></p>
+    <div id="twin" hidden>
+      <p class="eyebrow hourt" data-t="twTitle"></p>
+      <div class="nowgrid two"><div><b id="twD"></b><span data-t="twDay"></span></div><div><b id="twS"></b><span data-t="twSec"></span></div></div>
+      <p class="nowline" id="twW"></p>
+    </div>
+  </section>
+
+  <section data-panel="explore" class="extra" aria-labelledby="hbH">
+    <h2 class="h2" id="hbH" data-t="hbTitle"></h2>
+    <p class="sub" data-t="hbSub"></p>
+    <div class="hb">
+      <button type="button" class="heart" id="heart"></button>
+      <div class="nowgrid three" id="hbOut" hidden><div><b id="hbN"></b><span data-t="hbBpm"></span></div><div><b id="hbB"></b><span data-t="hbBirth"></span></div><div><b id="hbD"></b><span data-t="hbDeath"></span></div></div>
+    </div>
+    <p class="nowline" id="hbL"></p>
   </section>
 
   <section data-panel="explore" class="extra" aria-labelledby="vilH">
@@ -847,14 +872,38 @@ const dob=document.getElementById('dob'), H=WPP.hist;
 dob.max=new Date().toISOString().slice(0,10);
 function tickMe(){
   const v=dob.value, t0=Date.parse(v+'T00:00:00Z'), now=Date.now(), out=document.getElementById('meOut'), med=document.getElementById('meMed');
-  if(!v||!(t0>=Date.UTC(1950,0,1))||t0>now){out.hidden=true; med.textContent=''; return}
+  if(!v||!(t0>=Date.UTC(1950,0,1))||t0>now){out.hidden=true; twin.hidden=true; med.textContent=''; paintHeart(); return}
   const y0=new Date(t0).getUTCFullYear(), y1=new Date(now).getUTCFullYear(); let births=0;
   for(let y=y0;y<=y1;y++){ const a=jan1(y), z=jan1(y+1), part=(Math.min(now,z)-Math.max(t0,a))/(z-a); births+=H.b[Math.min(y-H.y0,H.b.length-1)]*Math.max(0,part) }
   const i=y0-H.y0, then=H.p[i]+(H.p[i+1]-H.p[i])*(t0-jan1(y0))/(jan1(y0+1)-jan1(y0)), age=(now-t0)/YEAR;
   out.hidden=false;
   document.getElementById('meB').textContent=fmt(births); document.getElementById('meP').textContent=compact(then); document.getElementById('meD').textContent=fmt((now-t0)/864e5);
   document.getElementById('meBl').textContent=T.meAfter; document.getElementById('mePl').textContent=fill(T.mePop,{p:compact(popAt(W,now))}); document.getElementById('meDl').textContent=T.meDays;
-  med.textContent=fill(age>H.med?T.meOlder:T.meYounger,{m:f1(H.med)}) }
+  med.textContent=fill(age>H.med?T.meOlder:T.meYounger,{m:f1(H.med)});
+  /* born the same day and second: that year's world births spread evenly over the year */
+  const sameDay=H.b[y0-H.y0]/((jan1(y0+1)-jan1(y0))/864e5), top=H.top[Math.min(y0-H.y0,H.top.length-1)], nm=k=>{const c=C.find(c=>c.iso===top[k][0]); return c?c.name:top[k][0]};
+  twin.hidden=false; document.getElementById('twD').textContent=fmt(sameDay); document.getElementById('twS').textContent=f1(sameDay/86400);
+  document.getElementById('twW').textContent=fill(T.twWhere,{a:top[0][1],x:nm(0),b:top[1][1],y:nm(1),c:top[2][1],z:nm(2)});
+  paintHeart() }
+const twin=document.getElementById('twin');
+
+/* ---------- humanity's heartbeat: tap tempo, then births and deaths per beat ---------- */
+const heart=document.getElementById('heart'); let taps=[], bpm=0;
+function paintHeart(){
+  const need=5-taps.length, t=Date.now();
+  heart.textContent=bpm||need<=0||need===5?T.hbTap:fill(T.hbMore,{n:need});
+  document.getElementById('hbOut').hidden=!bpm; heart.style.animationDuration=bpm?(60/bpm)+'s':''; heart.classList.toggle('beat',!!bpm);
+  const life=document.getElementById('hbL'), t0=Date.parse(dob.value+'T00:00:00Z'); life.textContent='';
+  if(!bpm) return;
+  document.getElementById('hbN').textContent=NF.n0.format(bpm);
+  document.getElementById('hbB').textContent=f1(perSec(W,W.b,t)*60/bpm); document.getElementById('hbD').textContent=f1(perSec(W,W.d,t)*60/bpm);
+  if(t0>=Date.UTC(1950,0,1)&&t0<t) life.textContent=fill(T.hbLife,{n:compact((t-t0)/6e4*bpm)}) }
+heart.addEventListener('pointerdown',()=>{ const n=performance.now();
+  if(taps.length&&n-taps[taps.length-1]>2500){taps=[]; bpm=0}
+  taps.push(n); taps=taps.slice(-9);
+  if(taps.length>=5){ const gaps=taps.slice(1).map((v,i)=>v-taps[i]).sort((a,b)=>a-b), mid=gaps[gaps.length>>1], v=Math.round(6e4/mid); bpm=v>=30&&v<=220?v:0 }
+  heart.animate([{transform:'scale(.92)'},{transform:'scale(1)'}],{duration:160}); paintHeart() });
+heart.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){e.preventDefault(); if(!e.repeat) heart.dispatchEvent(new PointerEvent('pointerdown'))} });
 dob.addEventListener('input',tickMe); setInterval(tickMe,1000);
 
 /* ---------- the world as 100 people ---------- */

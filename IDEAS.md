@@ -9,6 +9,8 @@ Ghi lại các ý tưởng tính năng cho Địa cầu dân số. Mục tiêu: 
 - **Nghe dân số**: mỗi ca sinh là một nốt cao, mỗi ca tử là một tiếng trầm.
 - **Bạn đến Trái Đất lúc nào**: nhập ngày sinh, xem bao nhiêu người chào đời sau bạn.
 - **Ngôi làng 100 người**: chia theo khu vực, quốc gia, hoặc thức hay ngủ.
+- **Anh em cùng giây**: bao nhiêu người sinh cùng ngày, cùng giây với bạn, và năm đó trẻ em sinh nhiều nhất ở đâu.
+- **Nhịp tim nhân loại**: gõ theo nhịp tim, xem mỗi nhịp ứng với bao nhiêu ca sinh và ca tử.
 
 ## Đã làm: Chế độ Tạo hoá (tab riêng)
 
@@ -22,7 +24,5 @@ Người xem tự đổi quy luật của thế giới rồi nhìn và nghe hậ
 ## Chưa làm
 
 - **Đào xuyên Trái Đất**: dùng vị trí người xem, xoay địa cầu sang điểm đối diện bên kia hành tinh, cho biết ai sống ở đó và họ đang thức hay ngủ.
-- **Nhịp tim nhân loại**: gõ màn hình theo nhịp tim, xem mỗi nhịp tim ứng với bao nhiêu người chào đời và qua đời.
-- **Anh em cùng giây**: nhập ngày giờ sinh, xem khoảng bao nhiêu người sinh cùng ngày, cùng giây, và họ nhiều khả năng ở nước nào.
 - **Múi giờ thật** cho "Nhân loại ngay lúc này" (hiện tính theo kinh độ nên biểu đồ theo giờ còn gồ ghề).
 - **Địa cầu đổi màu theo năm** khi tua thời gian (cần thêm số liệu từng nước theo năm).
