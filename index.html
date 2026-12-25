@@ -195,6 +195,35 @@ tbody tr{transition:background-color .15s}
 .calm .feed{visibility:hidden}
 .calm .today .sw,.calm .live i{animation:none}
 @media (prefers-reduced-motion:reduce){.stars,.card>*,.track i,.card h3 mark,.today .sw,.live i,.ev{animation:none}.feed{visibility:hidden}}
+/* birth lottery and humanity right now */
+.lot{padding:18px 0;border-bottom:1px solid var(--hair)}
+.lot-head{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;align-items:center}
+.lot-head .sub{margin:0}
+.born{font:700 16px var(--display);color:var(--on-mark);background:var(--mark);border:0;border-radius:999px;padding:14px 30px;cursor:pointer;box-shadow:0 0 28px rgba(255,209,102,.45);transition:transform .15s}
+.born:hover{transform:translateY(-2px)} .born:active{transform:scale(.97)} .born:disabled{opacity:.6;cursor:default}
+.ticket{margin-top:14px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:18px 32px;background:var(--panel);border:1px dashed var(--mark);border-radius:14px;padding:20px 24px}
+.ticket[hidden]{display:none}
+.ticket h3{font:900 clamp(26px,4vw,44px)/1.2 var(--display);margin:0 0 6px;overflow-wrap:anywhere}
+.ticket h3 mark{background:var(--mark);color:var(--on-mark);padding:0 .12em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.ticket .odds{margin:0 0 12px;font-weight:600}
+.ticket ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;justify-content:center;gap:8px}
+.ticket li{border-inline-start:3px solid var(--death);padding-inline-start:10px;animation:rise .4s ease-out both}
+.ticket textarea{display:block;width:100%;height:80px;margin-top:8px;background:var(--paper);color:var(--ink);border:1px solid var(--hair)}
+.roll{grid-column:1/-1;text-align:center;font:900 clamp(22px,4vw,40px)/1.6 var(--display);color:var(--mark)}
+.humanity{padding:18px 0;border-bottom:1px solid var(--hair)}
+.nowgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.nowgrid div{background:var(--panel);border:1px solid var(--hair);border-radius:14px;padding:12px 16px;display:flex;flex-direction:column;gap:2px}
+.nowgrid b{font:700 clamp(20px,2.6vw,32px)/1.2 var(--display)}
+.nowgrid span{color:var(--muted);font-size:13px}
+.nowline{margin:10px 0 0}
+.hourt{margin:16px 0 6px}
+.hours{display:grid;grid-template-columns:repeat(24,minmax(0,1fr));gap:2px;height:120px}
+.hours div{display:flex;flex-direction:column;justify-content:flex-end;min-height:0;position:relative;padding-bottom:18px}
+.hours i{display:block;background:var(--birth);border-radius:4px 4px 0 0;transition:height .6s}
+.hours div.z i{opacity:.35}
+.hours small{position:absolute;bottom:0;left:0;font:11px var(--mono);color:var(--muted)}
+@media (max-width:920px){.ticket{grid-template-columns:1fr}.nowgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.born{width:100%}}
+@media (prefers-reduced-motion:reduce){.ticket li{animation:none}}
 </style>
 </head>
 <body>
@@ -228,6 +257,14 @@ tbody tr{transition:background-color .15s}
     <div class="chips" id="chips" role="group"></div>
   </section>
 
+  <section class="lot" aria-labelledby="lotH">
+    <div class="lot-head">
+      <div><h2 class="h2" id="lotH" data-t="lotTitle"></h2><p class="sub" data-t="lotIntro"></p></div>
+      <button type="button" class="born" id="born"></button>
+    </div>
+    <div class="ticket" id="ticket" aria-live="polite" hidden></div>
+  </section>
+
   <section class="main">
     <div class="plot" id="plot">
       <h2 class="h2" data-t="plotTitle"></h2>
@@ -245,6 +282,21 @@ tbody tr{transition:background-color .15s}
       <div class="tip" id="tip"></div>
     </div>
     <aside class="card" id="card" aria-live="off"></aside>
+  </section>
+
+  <section class="humanity" aria-labelledby="nowH">
+    <h2 class="h2" id="nowH" data-t="nowTitle"></h2>
+    <p class="sub" data-t="nowSub"></p>
+    <div class="nowgrid" id="nowgrid">
+      <div><b id="nDay"></b><span data-t="nowDay"></span></div>
+      <div><b id="nNight"></b><span data-t="nowNight"></span></div>
+      <div><b id="nSleep"></b><span data-t="nowSleep"></span></div>
+      <div><b id="nDawn"></b><span data-t="nowDawn"></span></div>
+    </div>
+    <p class="nowline"><span data-t="nowNoon"></span> <span id="nNoon"></span></p>
+    <p class="nowline" id="nBirths"></p>
+    <p class="eyebrow hourt" data-t="hourTitle"></p>
+    <div class="hours" id="hours" dir="ltr"></div>
   </section>
 
   <section class="ledger">
@@ -290,8 +342,8 @@ const jan1 = y => Date.UTC(y,0,1), NY = WPP.w[1].length;
 const yearIx = t => Math.max(0,Math.min(NY-1,new Date(t).getUTCFullYear()-WPP.y0));
 const K = yearIx(Date.now());
 function derive(p,b,d){ const mid=(p[K]+p[K+1])/2||1, br=+(b[K]/mid*1000).toFixed(2), dr=+(d[K]/mid*1000).toFixed(2);
-  return {p, p0:p[K], b:br, d:dr, g:+((p[K+1]/(p[K]||1)-1)*100).toFixed(2), nat:+(br-dr).toFixed(2)} }
-const C = WPP.c.map((a,i)=>({i, iso:a[0], en:a[1], name:a[1], key:'', reg:a[2], ...derive(a[3],a[4],a[5])}));
+  return {p, bk:b[K], p0:p[K], b:br, d:dr, g:+((p[K+1]/(p[K]||1)-1)*100).toFixed(2), nat:+(br-dr).toFixed(2)} }
+const C = WPP.c.map((a,i)=>({i, iso:a[0], en:a[1], name:a[1], key:'', reg:a[2], ex:a[6], ...derive(a[3],a[4],a[5])}));
 function nameCountries(){ let dn=null; try{dn=new Intl.DisplayNames([LANG],{type:'region'})}catch(e){}
   C.forEach(c=>{ let name=c.en==='Gaza, Gaza Strip'?T.gaza:c.en==='West Bank'?T.westBank:null;
     if(!name&&c.iso&&dn){try{name=dn.of(c.iso)}catch(e){}}
@@ -456,7 +508,7 @@ fetch('world.json').then(r=>r.json()).then(t=>{
   feats=topojson.feature(t,t.objects.countries).features;
   feats.forEach(f=>{f.cen=d3.geoCentroid(f); f.c=byIso.get(NUM2ISO[f.id])||null; if(f.c&&(!f.c.feat||d3.geoArea(f)>d3.geoArea(f.c.feat))) f.c.feat=f});
   C.find(c=>c.iso==='FR')?.feat && (C.find(c=>c.iso==='FR').feat.cen=[2.5,46.5]);
-  lastSel=null; intro0=performance.now(); paintPlot();
+  lastSel=null; intro0=performance.now(); paintPlot(); tickNow();
 }).catch(()=>{mapFailed=true; document.getElementById('plotSub').textContent=T.mapFail});
 resize(); requestAnimationFrame(frame);
 
@@ -546,6 +598,59 @@ q.addEventListener('keydown',e=>{
 sug.addEventListener('pointerdown',e=>{const b=e.target.closest('button'); if(b){e.preventDefault(); choose(C[b.dataset.i])}});
 q.addEventListener('blur',()=>setTimeout(()=>sug.style.display='none',120));
 
+/* ---------- birth lottery: a draw weighted by this year's births in each country ---------- */
+const born=document.getElementById('born'), ticket=document.getElementById('ticket');
+let lot=null, rolling=false;
+function drawBirth(){ let r=Math.random()*C.reduce((s,c)=>s+c.bk,0); for(const c of C){ r-=c.bk; if(r<0) return c } return C[0] }
+const compact=n=>new Intl.NumberFormat(LANG+'-u-nu-latn',{notation:'compact',compactDisplay:'long',maximumFractionDigits:1}).format(n);
+function facts(c){ const [ex,tfr,u5,med,fut]=c.ex, y=new Date().getFullYear(), now=popAt(c,Date.now()), later=fut[K], tot=C.reduce((s,x)=>s+x.bk,0);
+  const chg=(later>=now?'+':'−')+NF.n0.format(Math.abs(later/now-1)*100)+'%';
+  return [fill(T.lotOdds,{n:NF.n0.format(tot/c.bk)}), fill(T.lotLife,{a:f1(ex[K]),y:Math.round(y+ex[K])}), fill(T.lotKids,{n:f1(tfr[K])}),
+    fill(T.lotU5,{n:NF.n0.format(1000-u5[K])}), fill(T.lotMed,{a:NF.n0.format(med[K])}), fill(T.lotFuture,{y:y+60,p:compact(later),chg})] }
+function drawTicket(){ born.textContent=lot?T.lotAgain:T.lotGo; if(!lot){ticket.hidden=true; return}
+  ticket.hidden=false; const f=facts(lot);
+  ticket.innerHTML=`<div class="where"><p class="eyebrow">${T.lotBorn}</p><h3><mark></mark></h3><p class="odds">${f[0]}</p><button type="button" class="chip" id="lotCopy">${T.lotCopy}</button></div><ul>${f.slice(1).map((x,i)=>`<li style="animation-delay:${.08*i+.1}s">${x}</li>`).join('')}</ul>`;
+  ticket.querySelector('mark').textContent=lot.name;
+  const cp=ticket.querySelector('#lotCopy');
+  cp.onclick=()=>{ const text=`${T.lotBorn} ${lot.name}. ${facts(lot).join(' ')} ${location.href.split('#')[0]}`;
+    Promise.resolve().then(()=>navigator.clipboard.writeText(text)).then(()=>{cp.textContent=T.lotCopied}).catch(()=>{ const t=document.createElement('textarea'); t.value=text; t.readOnly=true; ticket.querySelector('.where').append(t); t.select() }) } }
+born.addEventListener('click',()=>{ if(rolling) return;
+  const win=drawBirth(), done=()=>{ rolling=false; born.disabled=false; lot=win;
+    if(state.reg>=0&&win.reg!==state.reg){state.reg=-1; paintChips(); drawTable()}
+    select(win,true); drawTicket() };
+  if(reduce||state.paused) return done();
+  rolling=true; born.disabled=true; ticket.hidden=false; ticket.innerHTML='<div class="roll"></div>';
+  let n=0; const step=()=>{ ticket.firstChild.textContent=drawBirth().name; if(++n<18) setTimeout(step,45+n*n*.7); else done() }; step() });
+
+/* ---------- humanity right now: local solar time from each country's longitude ---------- */
+const hoursEl=document.getElementById('hours');
+for(let h=0;h<24;h++){ const d=document.createElement('div'); d.innerHTML='<i></i><small>'+(h%3?'':h)+'</small>'; if(h>=23||h<6) d.className='z'; hoursEl.append(d) }
+function tickNow(){
+  const located=C.filter(c=>c.feat); if(!located.length) return;
+  const t=Date.now(), d=new Date(t), utc=d.getUTCHours()+d.getUTCMinutes()/60+d.getUTCSeconds()/3600, [slon,slat]=sunPos();
+  /* big countries span several time zones, so their people are spread across the longitudes they cover */
+  let day=0,night_=0,sleep=0,dawn=0,bDay=0,bNight=0; const hb=new Array(24).fill(0), noon=[];
+  for(const c of located){ const pop=popAt(c,t), bps=perSec(c,c.b,t);
+    if(!c.lons){ const [[w,s],[e,n]]=d3.geoBounds(c.feat); const span=((e-w)%360+360)%360; const cx=c.feat.cen[0];
+      const m=span>30?Math.min(7,Math.ceil(span/15)):1; c.lons=m===1?[cx]:Array.from({length:m},(_,i)=>w+span*(i+.5)/m); if(c.iso==='US') c.lons=[-75,-87,-105,-119]; if(c.iso==='FR') c.lons=[2.5] }
+    for(const lon of c.lons){ const share=1/c.lons.length, p=pop*share, local=((utc+lon/15)%24+24)%24;
+      const up_=d3.geoDistance([lon,c.feat.cen[1]],[slon,slat])<Math.PI/2;
+      if(up_){day+=p; bDay+=bps*share} else {night_+=p; bNight+=bps*share}
+      if(local>=23||local<6) sleep+=p;
+      if(local>=5&&local<7) dawn+=p;
+      if(local>=11.5&&local<12.5&&!noon.includes(c)) noon.push(c);
+      hb[Math.floor(local)]+=p } }
+  const scale=popAt(W,t)/(day+night_);
+  const set=(id,v)=>{document.getElementById(id).textContent=compact(v*scale)};
+  set('nDay',day); set('nNight',night_); set('nSleep',sleep); set('nDawn',dawn);
+  document.getElementById('nNoon').textContent=noon.sort((a,b)=>b.p0-a.p0).slice(0,4).map(c=>c.name).join(' · ')||'—';
+  const bAll=perSec(W,W.b,t), dark=bNight/(bNight+bDay);
+  document.getElementById('nBirths').textContent=fill(T.nowBirths,{n:f1(bAll*dark),d:f1(bAll*(1-dark))});
+  const max=Math.max(...hb);
+  [...hoursEl.children].forEach((e,h)=>{e.firstChild.style.height=(hb[h]/max*100)+'%'; e.title=h+':00 · '+compact(hb[h]*scale)});
+}
+setInterval(tickNow,2000);
+
 /* ---------- language ---------- */
 const langSel=document.getElementById('lang');
 LANGS.forEach(([k,n])=>{const o=document.createElement('option'); o.value=k; o.textContent=n; langSel.append(o)});
@@ -563,7 +668,7 @@ function applyLang(l){
   document.getElementById('thN').textContent=T.nat+' ‰';
   const t=Date.now();
   document.getElementById('worldRates').textContent=fill(T.worldRates,{b:f1(W.b),d:f1(W.d),bs:f1(perSec(W,W.b,t)),ds:f1(perSec(W,W.d,t))});
-  sug.style.display='none'; feed.textContent=''; paintLegend(); drawCard(); drawTable(); tickWorld();
+  sug.style.display='none'; feed.textContent=''; drawTicket(); tickNow(); paintLegend(); drawCard(); drawTable(); tickWorld();
 }
 langSel.addEventListener('change',()=>{applyLang(langSel.value); try{localStorage.setItem('pop-lang',LANG)}catch(e){}});
 

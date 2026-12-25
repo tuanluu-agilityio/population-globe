@@ -29,6 +29,7 @@ vi:{
  night:"vùng tối: nơi đang là ban đêm",
  mapFail:"Không tải được bản đồ nền. Bảng bên dưới vẫn có đầy đủ số liệu.",
  gaza:"Dải Gaza", westBank:"Bờ Tây",
+ lotTitle:"Xổ số nơi sinh", lotIntro:"Nếu chào đời ngay lúc này, bạn sẽ sinh ra ở đâu? Kết quả ngẫu nhiên theo đúng tỉ lệ số ca sinh thật của từng nước.", lotGo:"Sinh ra ngay", lotAgain:"Sinh lần nữa", lotCopy:"Sao chép kết quả", lotCopied:"Đã sao chép", lotBorn:"Bạn vừa chào đời ở", lotOdds:"Cứ {n} em bé sinh ra trên thế giới thì có 1 em sinh ở đây.", lotLife:"Tuổi thọ kỳ vọng {a} năm: bạn sẽ sống tới khoảng năm {y}.", lotKids:"Mỗi phụ nữ ở đây sinh trung bình {n} con.", lotU5:"{n} trong 1.000 trẻ sống qua sinh nhật 5 tuổi.", lotMed:"Một nửa dân số ở đây trẻ hơn {a} tuổi.", lotFuture:"Năm {y}, khi bạn 60 tuổi, nước này dự báo có {p} dân ({chg} so với hiện nay).", nowTitle:"Nhân loại ngay lúc này", nowSub:"Ước tính thô theo vị trí Mặt Trời lúc này và kinh độ của từng nước.", nowDay:"đang ở ban ngày", nowNight:"đang ở ban đêm", nowSleep:"đang trong giờ ngủ (23–6 giờ địa phương)", nowDawn:"đang đón bình minh", nowNoon:"Đang giữa trưa ở", nowBirths:"Mỗi giây có khoảng {n} em bé chào đời trong bóng đêm và {d} em dưới ánh mặt trời.", hourTitle:"Dân số thế giới theo giờ địa phương (cột mờ là giờ ngủ)",
  reg:["Châu Phi","Châu Âu","Đông & Đông Nam Á","Nam Á","Trung Á","Trung Đông","Bắc Mỹ","Trung Mỹ & Caribe","Nam Mỹ","Châu Đại Dương"]},
 en:{
  h1:"Population globe", live:"Live",
@@ -56,6 +57,7 @@ en:{
  night:"shaded side: where it is night now",
  mapFail:"The base map could not be loaded. The table below still has all the figures.",
  gaza:"Gaza Strip", westBank:"West Bank",
+ lotTitle:"Birth lottery", lotIntro:"If you were born this very second, where would it be? The draw follows each country's real share of the world's births.", lotGo:"Be born now", lotAgain:"Be born again", lotCopy:"Copy result", lotCopied:"Copied", lotBorn:"You were just born in", lotOdds:"1 in every {n} babies born in the world is born here.", lotLife:"Life expectancy is {a} years: you would live to about {y}.", lotKids:"Women here have {n} children on average.", lotU5:"{n} of every 1,000 children live past their fifth birthday.", lotMed:"Half the people here are younger than {a}.", lotFuture:"In {y}, when you turn 60, this country is projected to have {p} people ({chg} versus today).", nowTitle:"Humanity right now", nowSub:"A rough estimate from where the Sun is now and each country's longitude.", nowDay:"in daylight", nowNight:"in the dark", nowSleep:"in sleeping hours (11 pm–6 am local time)", nowDawn:"watching the sunrise", nowNoon:"It is midday in", nowBirths:"Every second about {n} babies are born in the dark and {d} in daylight.", hourTitle:"World population by local time of day (faded bars are sleeping hours)",
  reg:["Africa","Europe","East & Southeast Asia","South Asia","Central Asia","Middle East","North America","Central America & Caribbean","South America","Oceania"]},
 zh:{
  h1:"人口地球仪", live:"实时",
@@ -83,6 +85,7 @@ zh:{
  night:"暗部：此刻正处于夜晚的地区",
  mapFail:"底图加载失败。下方表格仍包含全部数据。",
  gaza:"加沙地带", westBank:"约旦河西岸",
+ lotTitle:"出生彩票", lotIntro:"如果您此刻出生，会降生在哪里？抽取结果按各国在全球出生人数中的真实占比随机产生。", lotGo:"现在出生", lotAgain:"再出生一次", lotCopy:"复制结果", lotCopied:"已复制", lotBorn:"您刚刚出生在", lotOdds:"全世界每 {n} 个新生儿中，有 1 个出生在这里。", lotLife:"预期寿命 {a} 岁：您大约能活到 {y} 年。", lotKids:"这里的妇女平均生育 {n} 个孩子。", lotU5:"每 1,000 名儿童中有 {n} 名能活过 5 岁生日。", lotMed:"这里一半的人口年龄小于 {a} 岁。", lotFuture:"到 {y} 年您 60 岁时，该国人口预计为 {p}（与现在相比 {chg}）。", nowTitle:"此刻的人类", nowSub:"根据太阳此刻的位置和各国经度粗略估算。", nowDay:"正处于白天", nowNight:"正处于黑夜", nowSleep:"正处于睡眠时段（当地时间 23 点至 6 点）", nowDawn:"正在迎接日出", nowNoon:"此刻正值正午的地方", nowBirths:"每秒约有 {n} 个婴儿在黑夜中出生，{d} 个在阳光下出生。", hourTitle:"按当地时间划分的世界人口（浅色柱为睡眠时段）",
  reg:["非洲","欧洲","东亚和东南亚","南亚","中亚","中东","北美洲","中美洲和加勒比","南美洲","大洋洲"]},
 hi:{
  h1:"जनसंख्या ग्लोब", live:"लाइव",
@@ -110,6 +113,7 @@ hi:{
  night:"छायादार भाग: जहाँ अभी रात है",
  mapFail:"आधार मानचित्र लोड नहीं हो सका। नीचे की तालिका में सभी आँकड़े मौजूद हैं।",
  gaza:"गाज़ा पट्टी", westBank:"वेस्ट बैंक",
+ lotTitle:"जन्म की लॉटरी", lotIntro:"अगर आप इसी पल जन्म लेते, तो कहाँ? नतीजा हर देश के जन्मों के असली हिस्से के अनुसार निकलता है।", lotGo:"अभी जन्म लें", lotAgain:"फिर जन्म लें", lotCopy:"नतीजा कॉपी करें", lotCopied:"कॉपी हो गया", lotBorn:"आपका जन्म अभी हुआ है", lotOdds:"दुनिया में जन्मे हर {n} बच्चों में से 1 यहाँ जन्म लेता है।", lotLife:"जीवन प्रत्याशा {a} वर्ष: आप लगभग {y} तक जिएँगे।", lotKids:"यहाँ हर महिला के औसतन {n} बच्चे होते हैं।", lotU5:"हर 1,000 बच्चों में से {n} अपना पाँचवाँ जन्मदिन पार करते हैं।", lotMed:"यहाँ की आधी आबादी {a} वर्ष से कम उम्र की है।", lotFuture:"{y} में, जब आप 60 के होंगे, इस देश की अनुमानित जनसंख्या {p} होगी (आज की तुलना में {chg})।", nowTitle:"इस पल की मानवता", nowSub:"सूर्य की इस समय की स्थिति और हर देश के देशांतर से निकाला गया मोटा अनुमान।", nowDay:"दिन के उजाले में", nowNight:"रात के अँधेरे में", nowSleep:"सोने के समय में (स्थानीय समय 23 से 6 बजे)", nowDawn:"सूर्योदय देख रहे हैं", nowNoon:"इस समय दोपहर है", nowBirths:"हर सेकंड लगभग {n} बच्चे अँधेरे में और {d} उजाले में जन्म लेते हैं।", hourTitle:"स्थानीय समय के अनुसार विश्व की जनसंख्या (हल्के स्तंभ सोने का समय हैं)",
  reg:["अफ़्रीका","यूरोप","पूर्व और दक्षिण-पूर्व एशिया","दक्षिण एशिया","मध्य एशिया","मध्य पूर्व","उत्तरी अमेरिका","मध्य अमेरिका और कैरिबियन","दक्षिण अमेरिका","ओशिआनिया"]},
 es:{
  h1:"Globo de población", live:"En vivo",
@@ -137,6 +141,7 @@ es:{
  night:"zona oscura: donde ahora es de noche",
  mapFail:"No se pudo cargar el mapa base. La tabla de abajo conserva todos los datos.",
  gaza:"Franja de Gaza", westBank:"Cisjordania",
+ lotTitle:"Lotería del nacimiento", lotIntro:"Si nacieras en este mismo segundo, ¿dónde sería? El sorteo sigue la proporción real de nacimientos de cada país.", lotGo:"Nacer ahora", lotAgain:"Nacer otra vez", lotCopy:"Copiar resultado", lotCopied:"Copiado", lotBorn:"Acabas de nacer en", lotOdds:"1 de cada {n} bebés que nacen en el mundo nace aquí.", lotLife:"La esperanza de vida es de {a} años: vivirías hasta alrededor de {y}.", lotKids:"Las mujeres aquí tienen {n} hijos de media.", lotU5:"{n} de cada 1.000 niños superan su quinto cumpleaños.", lotMed:"La mitad de la población aquí tiene menos de {a} años.", lotFuture:"En {y}, cuando cumplas 60, se prevé que este país tenga {p} habitantes ({chg} respecto a hoy).", nowTitle:"La humanidad ahora mismo", nowSub:"Estimación aproximada según la posición actual del Sol y la longitud de cada país.", nowDay:"a la luz del día", nowNight:"en la oscuridad", nowSleep:"en horas de sueño (de 23 a 6, hora local)", nowDawn:"viendo amanecer", nowNoon:"Ahora es mediodía en", nowBirths:"Cada segundo nacen unos {n} bebés en la oscuridad y {d} a la luz del día.", hourTitle:"Población mundial según la hora local (las barras tenues son horas de sueño)",
  reg:["África","Europa","Asia Oriental y Sudeste Asiático","Asia Meridional","Asia Central","Oriente Medio","Norteamérica","Centroamérica y Caribe","Sudamérica","Oceanía"]},
 fr:{
  h1:"Globe de la population", live:"En direct",
@@ -164,6 +169,7 @@ fr:{
  night:"zone sombre : là où il fait nuit en ce moment",
  mapFail:"Le fond de carte n’a pas pu être chargé. Le tableau ci-dessous contient toutes les données.",
  gaza:"Bande de Gaza", westBank:"Cisjordanie",
+ lotTitle:"Loterie de la naissance", lotIntro:"Si vous naissiez à cette seconde précise, où serait-ce ? Le tirage suit la part réelle de chaque pays dans les naissances mondiales.", lotGo:"Naître maintenant", lotAgain:"Naître à nouveau", lotCopy:"Copier le résultat", lotCopied:"Copié", lotBorn:"Vous venez de naître en :", lotOdds:"1 bébé sur {n} dans le monde naît ici.", lotLife:"L’espérance de vie est de {a} ans : vous vivriez jusque vers {y}.", lotKids:"Les femmes ont ici {n} enfants en moyenne.", lotU5:"{n} enfants sur 1 000 dépassent leur cinquième anniversaire.", lotMed:"La moitié de la population a ici moins de {a} ans.", lotFuture:"En {y}, à vos 60 ans, ce pays devrait compter {p} habitants ({chg} par rapport à aujourd’hui).", nowTitle:"L’humanité en ce moment", nowSub:"Estimation approximative d’après la position actuelle du Soleil et la longitude de chaque pays.", nowDay:"en plein jour", nowNight:"dans la nuit", nowSleep:"aux heures de sommeil (23 h–6 h, heure locale)", nowDawn:"en train de voir le soleil se lever", nowNoon:"Il est midi en ce moment :", nowBirths:"Chaque seconde, environ {n} bébés naissent dans la nuit et {d} en plein jour.", hourTitle:"Population mondiale selon l’heure locale (barres estompées : heures de sommeil)",
  reg:["Afrique","Europe","Asie de l’Est et du Sud-Est","Asie du Sud","Asie centrale","Moyen-Orient","Amérique du Nord","Amérique centrale et Caraïbes","Amérique du Sud","Océanie"]},
 ar:{ rtl:true,
  h1:"كرة السكان الأرضية", live:"مباشر",
@@ -191,6 +197,7 @@ ar:{ rtl:true,
  night:"الجزء المظلَّل: حيث يحلّ الليل الآن",
  mapFail:"تعذّر تحميل الخريطة الأساسية. الجدول أدناه يتضمن جميع البيانات.",
  gaza:"قطاع غزة", westBank:"الضفة الغربية",
+ lotTitle:"يانصيب مكان الولادة", lotIntro:"لو وُلدتَ في هذه اللحظة، فأين ستكون؟ السحب يتبع الحصة الحقيقية لكل دولة من مواليد العالم.", lotGo:"اُولَد الآن", lotAgain:"اُولَد من جديد", lotCopy:"نسخ النتيجة", lotCopied:"تم النسخ", lotBorn:"وُلدتَ للتو في", lotOdds:"واحد من كل {n} مولود في العالم يولد هنا.", lotLife:"متوسط العمر المتوقع {a} سنة: ستعيش حتى نحو عام {y}.", lotKids:"تنجب المرأة هنا {n} أطفال في المتوسط.", lotU5:"{n} من كل 1,000 طفل يتجاوزون عيد ميلادهم الخامس.", lotMed:"نصف السكان هنا أصغر من {a} سنة.", lotFuture:"في عام {y}، حين تبلغ الستين، يُتوقع أن يبلغ عدد سكان هذه الدولة {p} ({chg} مقارنة باليوم).", nowTitle:"البشرية في هذه اللحظة", nowSub:"تقدير تقريبي بحسب موقع الشمس الآن وخط طول كل دولة.", nowDay:"في ضوء النهار", nowNight:"في ظلام الليل", nowSleep:"في ساعات النوم (من 23 إلى 6 بالتوقيت المحلي)", nowDawn:"يشاهدون شروق الشمس", nowNoon:"الوقت الآن منتصف النهار في", nowBirths:"كل ثانية يولد نحو {n} طفل في الظلام و{d} في ضوء النهار.", hourTitle:"سكان العالم بحسب التوقيت المحلي (الأعمدة الباهتة ساعات النوم)",
  reg:["أفريقيا","أوروبا","شرق وجنوب شرق آسيا","جنوب آسيا","آسيا الوسطى","الشرق الأوسط","أمريكا الشمالية","أمريكا الوسطى والكاريبي","أمريكا الجنوبية","أوقيانوسيا"]},
 bn:{
  h1:"জনসংখ্যার গ্লোব", live:"সরাসরি",
@@ -218,6 +225,7 @@ bn:{
  night:"ছায়া অংশ: যেখানে এখন রাত",
  mapFail:"ভিত্তি মানচিত্র লোড করা যায়নি। নিচের টেবিলে সব তথ্য আছে।",
  gaza:"গাজা উপত্যকা", westBank:"পশ্চিম তীর",
+ lotTitle:"জন্মের লটারি", lotIntro:"এই মুহূর্তে জন্মালে আপনি কোথায় জন্মাতেন? প্রতিটি দেশের জন্মের প্রকৃত অনুপাত অনুযায়ী ফল নির্ধারিত হয়।", lotGo:"এখনই জন্ম নিন", lotAgain:"আবার জন্ম নিন", lotCopy:"ফল কপি করুন", lotCopied:"কপি হয়েছে", lotBorn:"আপনি এইমাত্র জন্মেছেন", lotOdds:"বিশ্বে জন্ম নেওয়া প্রতি {n} শিশুর মধ্যে 1 জন এখানে জন্মায়।", lotLife:"প্রত্যাশিত আয়ু {a} বছর: আপনি প্রায় {y} সাল পর্যন্ত বাঁচবেন।", lotKids:"এখানে প্রতি নারীর গড়ে {n}টি সন্তান হয়।", lotU5:"প্রতি 1,000 শিশুর মধ্যে {n} জন পঞ্চম জন্মদিন পার করে।", lotMed:"এখানকার অর্ধেক মানুষের বয়স {a} বছরের কম।", lotFuture:"{y} সালে, আপনার বয়স যখন 60, এই দেশের জনসংখ্যা হবে আনুমানিক {p} (আজকের তুলনায় {chg})।", nowTitle:"এই মুহূর্তের মানবজাতি", nowSub:"সূর্যের এখনকার অবস্থান ও প্রতিটি দেশের দ্রাঘিমাংশ থেকে করা মোটামুটি অনুমান।", nowDay:"দিনের আলোয়", nowNight:"রাতের অন্ধকারে", nowSleep:"ঘুমের সময়ে (স্থানীয় সময় 23টা–6টা)", nowDawn:"সূর্যোদয় দেখছে", nowNoon:"এখন দুপুর", nowBirths:"প্রতি সেকেন্ডে প্রায় {n} শিশু অন্ধকারে এবং {d} শিশু দিনের আলোয় জন্মায়।", hourTitle:"স্থানীয় সময় অনুযায়ী বিশ্বের জনসংখ্যা (হালকা স্তম্ভগুলো ঘুমের সময়)",
  reg:["আফ্রিকা","ইউরোপ","পূর্ব ও দক্ষিণ-পূর্ব এশিয়া","দক্ষিণ এশিয়া","মধ্য এশিয়া","মধ্যপ্রাচ্য","উত্তর আমেরিকা","মধ্য আমেরিকা ও ক্যারিবীয়","দক্ষিণ আমেরিকা","ওশেনিয়া"]},
 pt:{
  h1:"Globo da população", live:"Ao vivo",
@@ -245,6 +253,7 @@ pt:{
  night:"zona escura: onde é noite agora",
  mapFail:"Não foi possível carregar o mapa de base. A tabela abaixo mantém todos os dados.",
  gaza:"Faixa de Gaza", westBank:"Cisjordânia",
+ lotTitle:"Lotaria do nascimento", lotIntro:"Se nascesse neste exato segundo, onde seria? O sorteio segue a proporção real de nascimentos de cada país.", lotGo:"Nascer agora", lotAgain:"Nascer outra vez", lotCopy:"Copiar resultado", lotCopied:"Copiado", lotBorn:"Acabou de nascer em:", lotOdds:"1 em cada {n} bebés que nascem no mundo nasce aqui.", lotLife:"A esperança de vida é de {a} anos: viveria até cerca de {y}.", lotKids:"As mulheres aqui têm em média {n} filhos.", lotU5:"{n} em cada 1.000 crianças passam do quinto aniversário.", lotMed:"Metade da população aqui tem menos de {a} anos.", lotFuture:"Em {y}, quando fizer 60 anos, prevê-se que este país tenha {p} habitantes ({chg} em relação a hoje).", nowTitle:"A humanidade neste momento", nowSub:"Estimativa aproximada a partir da posição atual do Sol e da longitude de cada país.", nowDay:"à luz do dia", nowNight:"no escuro", nowSleep:"em horas de sono (das 23h às 6h, hora local)", nowDawn:"a ver o nascer do sol", nowNoon:"Agora é meio-dia em", nowBirths:"A cada segundo nascem cerca de {n} bebés no escuro e {d} à luz do dia.", hourTitle:"População mundial por hora local (barras esbatidas são horas de sono)",
  reg:["África","Europa","Ásia Oriental e Sudeste Asiático","Ásia Meridional","Ásia Central","Oriente Médio","América do Norte","América Central e Caribe","América do Sul","Oceania"]},
 ru:{
  h1:"Глобус населения", live:"В реальном времени",
@@ -272,6 +281,7 @@ ru:{
  night:"затемнённая сторона: там сейчас ночь",
  mapFail:"Не удалось загрузить карту-основу. В таблице ниже есть все данные.",
  gaza:"Сектор Газа", westBank:"Западный берег",
+ lotTitle:"Лотерея рождения", lotIntro:"Если бы вы родились в эту самую секунду, где бы это произошло? Розыгрыш следует реальной доле каждой страны в мировой рождаемости.", lotGo:"Родиться сейчас", lotAgain:"Родиться ещё раз", lotCopy:"Скопировать результат", lotCopied:"Скопировано", lotBorn:"Вы только что родились здесь:", lotOdds:"Здесь рождается 1 из каждых {n} младенцев в мире.", lotLife:"Ожидаемая продолжительность жизни — {a} лет: вы доживёте примерно до {y} года.", lotKids:"В среднем на одну женщину здесь приходится {n} детей.", lotU5:"{n} из 1000 детей доживают до пятого дня рождения.", lotMed:"Половина населения здесь моложе {a} лет.", lotFuture:"В {y} году, когда вам исполнится 60, население этой страны составит по прогнозу {p} ({chg} к сегодняшнему).", nowTitle:"Человечество прямо сейчас", nowSub:"Грубая оценка по текущему положению Солнца и долготе каждой страны.", nowDay:"при дневном свете", nowNight:"в темноте", nowSleep:"в часы сна (23:00–6:00 по местному времени)", nowDawn:"встречают рассвет", nowNoon:"Сейчас полдень здесь:", nowBirths:"Каждую секунду около {n} детей рождаются в темноте и {d} — при дневном свете.", hourTitle:"Население мира по местному времени суток (бледные столбцы — часы сна)",
  reg:["Африка","Европа","Восточная и Юго-Восточная Азия","Южная Азия","Центральная Азия","Ближний Восток","Северная Америка","Центральная Америка и Карибы","Южная Америка","Океания"]},
 ur:{ rtl:true,
  h1:"آبادی کا گلوب", live:"براہِ راست",
@@ -299,5 +309,6 @@ ur:{ rtl:true,
  night:"سایہ دار حصہ: جہاں اس وقت رات ہے",
  mapFail:"بنیادی نقشہ لوڈ نہیں ہو سکا۔ نیچے کی جدول میں تمام اعداد و شمار موجود ہیں۔",
  gaza:"غزہ کی پٹی", westBank:"مغربی کنارہ",
+ lotTitle:"پیدائش کی لاٹری", lotIntro:"اگر آپ اسی لمحے پیدا ہوتے تو کہاں ہوتے؟ قرعہ ہر ملک کی پیدائشوں کے اصل تناسب کے مطابق نکلتا ہے۔", lotGo:"ابھی پیدا ہوں", lotAgain:"دوبارہ پیدا ہوں", lotCopy:"نتیجہ کاپی کریں", lotCopied:"کاپی ہو گیا", lotBorn:"آپ ابھی پیدا ہوئے ہیں", lotOdds:"دنیا میں پیدا ہونے والے ہر {n} بچوں میں سے 1 یہاں پیدا ہوتا ہے۔", lotLife:"متوقع عمر {a} سال: آپ تقریباً {y} تک زندہ رہیں گے۔", lotKids:"یہاں ہر عورت کے اوسطاً {n} بچے ہوتے ہیں۔", lotU5:"ہر 1,000 بچوں میں سے {n} اپنی پانچویں سالگرہ پار کرتے ہیں۔", lotMed:"یہاں کی آدھی آبادی {a} سال سے کم عمر ہے۔", lotFuture:"{y} میں، جب آپ 60 سال کے ہوں گے، اس ملک کی متوقع آبادی {p} ہوگی (آج کے مقابلے میں {chg})۔", nowTitle:"اس لمحے کی انسانیت", nowSub:"سورج کی موجودہ جگہ اور ہر ملک کے طول بلد سے لگایا گیا موٹا اندازہ۔", nowDay:"دن کی روشنی میں", nowNight:"رات کے اندھیرے میں", nowSleep:"سونے کے اوقات میں (مقامی وقت 23 سے 6 بجے)", nowDawn:"طلوعِ آفتاب دیکھ رہے ہیں", nowNoon:"اس وقت دوپہر ہے", nowBirths:"ہر سیکنڈ تقریباً {n} بچے اندھیرے میں اور {d} دن کی روشنی میں پیدا ہوتے ہیں۔", hourTitle:"مقامی وقت کے لحاظ سے دنیا کی آبادی (ہلکے ستون سونے کے اوقات ہیں)",
  reg:["افریقہ","یورپ","مشرقی اور جنوب مشرقی ایشیا","جنوبی ایشیا","وسطی ایشیا","مشرقِ وسطیٰ","شمالی امریکا","وسطی امریکا اور کیریبین","جنوبی امریکا","اوشیانا"]}
 };
