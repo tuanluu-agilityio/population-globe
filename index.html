@@ -282,6 +282,53 @@ tbody tr{transition:background-color .15s}
   .nowgrid b{font-size:18px;overflow-wrap:anywhere}
 }
 @media (max-width:360px){.nowgrid,.nowgrid.three{grid-template-columns:minmax(0,1fr)}}
+/* creator mode */
+.god{padding:18px 0}
+.gmodes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:12px 0 14px}
+.gmodes button{text-align:start;background:var(--panel);border:1px solid var(--hair);border-radius:14px;padding:12px 14px;color:var(--ink);cursor:pointer;font:inherit;display:flex;flex-direction:column;gap:3px}
+.gmodes b{font:700 14px/1.3 var(--display)}
+.gmodes span{font-size:12.5px;line-height:1.35;color:var(--muted)}
+.gmodes button[aria-checked="true"]{border-color:var(--mark);box-shadow:inset 0 0 0 1px var(--mark);background:#1a2357}
+.gctl{display:flex;flex-wrap:wrap;gap:10px 12px;align-items:center;margin-bottom:16px}
+.gctl[hidden]{display:none}
+.glab{font-weight:600;display:inline-flex;gap:8px;align-items:center}
+.gctl select{font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--hair);border-radius:999px;padding:7px 12px;max-width:240px}
+.gctl .born{padding:10px 26px;font-size:15px}
+.gyear{font:900 26px/1 var(--display);min-width:4.2ch;font-variant-numeric:tabular-nums}
+.gctl input[type=range]{flex:1 1 220px;accent-color:var(--mark);min-width:0}
+.gbody{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:20px 36px;align-items:start}
+.gbody.solo{grid-template-columns:minmax(0,720px)}
+.gres{border-inline-start:3px solid var(--mark);padding-inline-start:16px}
+.gnum{font:900 clamp(24px,4.2vw,50px)/1.15 var(--display);font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate;text-align:start}
+:root[dir="rtl"] .gnum{text-align:right}
+.gres .nowgrid.three{margin-top:10px}
+.gres .nowgrid b{font-size:clamp(17px,2vw,24px);direction:ltr;unicode-bidi:isolate}
+.gres .nowline{margin-bottom:12px}
+.gchart{margin:0;position:relative}
+.gchart[hidden]{display:none}
+.gchart svg{display:block;width:100%;height:auto;direction:ltr;touch-action:pan-y}
+.gchart .grid{stroke:var(--hair);stroke-width:1}
+.gchart .ax{fill:var(--muted);font:11px var(--mono)}
+.gchart .real{fill:none;stroke:var(--muted);stroke-width:2;stroke-linejoin:round}
+.gchart .scen{fill:none;stroke:var(--mark);stroke-width:2.5;stroke-linejoin:round}
+.gchart .nowl{stroke:var(--hair);stroke-width:1;stroke-dasharray:3 4}
+.gchart .cross{stroke:var(--ink);stroke-width:1;opacity:.55}
+.gchart .dot{fill:var(--mark);stroke:var(--paper);stroke-width:2}
+.glegend{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:12.5px;color:var(--muted);margin-top:4px}
+.glegend>span{display:inline-flex;align-items:center;gap:6px}
+.glegend>span[hidden]{display:none}
+.lr,.la{display:inline-block;width:14px;height:3px;border-radius:2px;background:var(--muted);flex:none}
+.la{background:var(--mark)}
+.gtip{position:absolute;top:8px;pointer-events:none;background:var(--panel);border:1px solid var(--hair);border-radius:8px;padding:6px 10px;font-size:12.5px;white-space:nowrap;line-height:1.5}
+.gtip div{display:flex;align-items:center;gap:6px}
+@media (max-width:920px){.gmodes{grid-template-columns:repeat(2,minmax(0,1fr))}.gbody{grid-template-columns:minmax(0,1fr)}}
+.gres .nowgrid.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:600px){.gres .nowgrid.three{gap:6px}.gres .nowgrid>div{padding:8px}.gres .nowgrid b{font-size:15px}.gres .nowgrid span{font-size:11.5px}}
+@media (max-width:600px){
+  .tabs{overflow-x:auto;scrollbar-width:none}
+  .tabs button{flex:1 0 auto;max-width:none;padding-inline:12px;white-space:nowrap}
+  .gmodes{gap:8px}.gmodes button{padding:9px 10px}.gmodes b{font-size:12.5px}.gmodes span{font-size:11.5px}
+}
 </style>
 </head>
 <body>
@@ -310,6 +357,7 @@ tbody tr{transition:background-color .15s}
   <nav class="tabs" role="tablist" id="tabs">
     <button type="button" role="tab" id="t-globe" data-tab="globe" data-t="tabGlobe"></button>
     <button type="button" role="tab" id="t-explore" data-tab="explore" data-t="tabExplore"></button>
+    <button type="button" role="tab" id="t-god" data-tab="god" data-t="tabGod"></button>
     <button type="button" role="tab" id="t-ranking" data-tab="ranking" data-t="ledger"></button>
   </nav>
 
@@ -388,6 +436,31 @@ tbody tr{transition:background-color .15s}
     <div class="chips" id="vilMode" role="group"></div>
     <div class="village" id="village" aria-hidden="true"></div>
     <ul class="vleg" id="vleg"></ul>
+  </section>
+
+  <section class="god" data-panel="god" aria-labelledby="godH">
+    <h2 class="h2" id="godH" data-t="godTitle"></h2>
+    <p class="sub" data-t="godSub"></p>
+    <div class="gmodes" id="gmodes" role="radiogroup" aria-labelledby="godH"></div>
+    <div class="gctl" id="gctl"></div>
+    <div class="gbody" id="gbody">
+      <div class="gres">
+        <p class="eyebrow" data-t="gAlt"></p>
+        <div class="gnum" id="gnum"></div>
+        <div class="nowgrid three">
+          <div><b id="gB"></b><span data-t="gBps"></span></div>
+          <div><b id="gD"></b><span data-t="gDps"></span></div>
+          <div><b id="gX"></b><span id="gXl"></span></div>
+        </div>
+        <p class="nowline" id="gtxt"></p>
+        <button type="button" class="chip" id="gsnd"></button>
+      </div>
+      <figure class="gchart" id="gchart">
+        <svg id="gsvg" viewBox="0 0 600 300" role="img"></svg>
+        <div class="gtip" id="gtip" hidden></div>
+        <figcaption class="glegend"><span><i class="lr"></i><span data-t="gReal"></span></span><span id="glegAlt"><i class="la"></i><span data-t="gAlt"></span></span></figcaption>
+      </figure>
+    </div>
   </section>
 
   <section class="ledger" data-panel="ranking">
@@ -744,7 +817,7 @@ function tickNow(){
 setInterval(tickNow,2000);
 
 /* ---------- hear the population: a high pluck per birth, a low tone per death ---------- */
-const sndBtn=document.getElementById('sndBtn'), eqEl=document.getElementById('eq'), sndModeEl=document.getElementById('sndMode');
+const gsnd=document.getElementById('gsnd'), sndBtn=document.getElementById('sndBtn'), eqEl=document.getElementById('eq'), sndModeEl=document.getElementById('sndMode');
 let ac=null, sndOn=false, sndOne=false, sndTimer=null;
 const SCALE=[0,2,4,7,9,12,14,16,19,21];
 for(let i=0;i<32;i++) eqEl.append(document.createElement('i'));
@@ -757,13 +830,15 @@ function tone(freq,kind,when){
 function sndStep(){
   if(document.hidden) return;
   const t=Date.now(), c=sndOne?state.sel:null, src=c||W;
-  for(const kind of ['b','d']){ for(let k=poisson(perSec(src,kind==='b'?src.b:src.d,t)*.25);k--;){
-    const who=c||sample(kind==='b'?CB:CD), semi=SCALE[who.reg];
+  const sim=tab==='god'?simNow(t):null;
+  for(const kind of ['b','d']){ for(let k=poisson((sim?(kind==='b'?sim.bps:sim.dps):perSec(src,kind==='b'?src.b:src.d,t))*.25);k--;){
+    const who=(!sim&&c)||sample(kind==='b'?CB:CD), semi=SCALE[who.reg];
     tone(kind==='b'?392*Math.pow(2,semi/12):98*Math.pow(2,(semi%12)/12),kind,Math.random()*.24) } } }
 function paintSnd(){
   sndBtn.textContent=sndOn?T.sndStop:T.sndPlay; sndBtn.setAttribute('aria-pressed',sndOn);
+  gsnd.textContent=sndOn?T.sndStop:T.gHear; gsnd.setAttribute('aria-pressed',sndOn);
   sndModeEl.textContent=''; [[false,T.sndWorld],[true,fill(T.sndOne,{c:state.sel.name})]].forEach(([v,lab])=>{const b=document.createElement('button'); b.type='button'; b.className='chip'; b.textContent=lab; b.setAttribute('aria-pressed',sndOne===v); b.onclick=()=>{sndOne=v; paintSnd()}; sndModeEl.append(b)}) }
-sndBtn.onclick=()=>{ sndOn=!sndOn; clearInterval(sndTimer);
+gsnd.onclick=sndBtn.onclick=()=>{ sndOn=!sndOn; clearInterval(sndTimer);
   if(sndOn){ try{ac=ac||new (window.AudioContext||window.webkitAudioContext)(); ac.resume(); sndTimer=setInterval(sndStep,250)}catch(e){sndOn=false} }
   paintSnd() };
 
@@ -823,7 +898,7 @@ function applyLang(l){
   document.getElementById('thN').textContent=T.nat+' ‰';
   const t=Date.now();
   document.getElementById('worldRates').textContent=fill(T.worldRates,{b:f1(W.b),d:f1(W.d),bs:f1(perSec(W,W.b,t)),ds:f1(perSec(W,W.d,t))});
-  sug.style.display='none'; feed.textContent=''; drawTicket(); tickNow(); paintSnd(); paintVillage(); tickMe(); paintLegend(); drawCard(); drawTable(); tickWorld();
+  sug.style.display='none'; feed.textContent=''; drawTicket(); tickNow(); paintSnd(); paintVillage(); tickMe(); paintGod(); paintLegend(); drawCard(); drawTable(); tickWorld();
 }
 langSel.addEventListener('change',()=>{applyLang(langSel.value); try{localStorage.setItem('pop-lang',LANG)}catch(e){}});
 
@@ -832,20 +907,111 @@ for(const [n,cls] of [[90,'a'],[60,'b']]){ const el=document.createElement('div'
   for(let k=0;k<n;k++) sh.push(`${(Math.random()*100).toFixed(2)}vw ${(Math.random()*130).toFixed(2)}vh 0 ${Math.random()<.15?1:0}px rgba(238,240,255,${(.25+Math.random()*.6).toFixed(2)})`);
   el.style.boxShadow=sh.join(','); document.body.prepend(el) }
 
-/* ---------- tabs: one view at a time, remembered in the address as #globe, #explore or #ranking ---------- */
-const TABS=['globe','explore','ranking'], tabsEl=document.getElementById('tabs');
+/* ---------- creator mode: four what-if scenarios. Simple arithmetic on the UN figures, labelled as such, not a forecast ---------- */
+const G={mode:'A', c:null, snap:false, at:0, from:0, t0:Date.now(), p0:0, year:new Date().getUTCFullYear(), play:null};
+/* the highest and lowest shortcuts skip countries under a million people, whose rates are noisy */
+const BIG=C.filter(c=>c.p0>=1e6), SEC=YEAR/1000, gEl=id=>document.getElementById(id);
+const nowYf=t=>{ const y=new Date(t).getUTCFullYear(); return y+(t-jan1(y))/(jan1(y+1)-jan1(y)) };
+const histPop=yf=>{ const i=Math.min(Math.floor(yf)-H.y0,H.b.length-1); return H.p[i]+(H.p[i+1]-H.p[i])*(yf-H.y0-i) };
+function simNow(t){
+  const P=popAt(W,t), rb=perSec(W,W.b,t), rd=perSec(W,W.d,t);
+  if(G.mode==='A'){ const c=G.c, pop=G.p0*Math.exp((c.b-c.d)/1000*(t-G.t0)/YEAR); return {pop, bps:pop*c.b/1000/SEC, dps:pop*c.d/1000/SEC} }
+  if(G.mode==='B') return G.snap?{pop:P/2,bps:rb/2,dps:rd/2}:{pop:P,bps:rb,dps:rd};
+  if(G.mode==='C') return {pop:P+rd*(t-G.t0)/1000, bps:rb, dps:0};
+  const i=G.year-H.y0; return {pop:histPop(G.year+nowYf(t)%1), bps:H.b[i]/SEC, dps:H.d[i]/SEC} }
+/* the scenario's population in a given year, or null where the scenario has no line */
+function scenAt(y){ const t=Date.now(), yn=nowYf(t), P=popAt(W,t);
+  if(y<yn-.001) return null;
+  if(G.mode==='A') return P*Math.exp((G.c.b-G.c.d)/1000*(y-yn));
+  if(G.mode==='B'&&G.snap) return P/2*Math.exp((W.b-W.d)/1000*(y-yn));
+  return null }
+function stopPlay(){ if(G.play){clearInterval(G.play); G.play=null; const b=gEl('gplay'); if(b){b.textContent=T.gPlay; b.setAttribute('aria-pressed',false)}} }
+function setMode(m){ stopPlay(); G.mode=m; G.snap=false; G.at=0; G.t0=Date.now(); G.p0=popAt(W,G.t0); paintGod() }
+function setYear(y){ G.year=Math.max(H.y0,Math.min(2100,y)); const r=gEl('grange'); if(r){r.value=G.year; gEl('gyear').textContent=G.year} paintGodOut() }
+function paintGod(){
+  if(!G.c){ G.c=BIG.reduce((a,c)=>c.b>a.b?c:a); G.p0=popAt(W,G.t0) }
+  const modes=gEl('gmodes'); modes.textContent='';
+  [['A',T.gA,T.gAd],['B',T.gB,T.gBd],['C',T.gC,T.gCd],['D',T.gD,T.gDd]].forEach(([m,a,b])=>{ const bt=document.createElement('button'); bt.type='button'; bt.setAttribute('role','radio'); bt.setAttribute('aria-checked',G.mode===m);
+    bt.innerHTML='<b></b><span></span>'; bt.firstChild.textContent=a; bt.lastChild.textContent=b; bt.onclick=()=>setMode(m); modes.append(bt) });
+  const ctl=gEl('gctl'); ctl.textContent=''; ctl.hidden=G.mode==='C';
+  const chip=(label,fn,id)=>{ const b=document.createElement('button'); b.type='button'; b.className='chip'; b.textContent=label; b.onclick=fn; if(id) b.id=id; ctl.append(b); return b };
+  if(G.mode==='A'){
+    const lab=document.createElement('label'); lab.className='glab'; lab.textContent=T.gCountry+' '; const sel=document.createElement('select');
+    [...C].sort((a,b)=>a.name.localeCompare(b.name,LANG)).forEach(c=>{ const o=document.createElement('option'); o.value=c.i; o.textContent=c.name; sel.append(o) });
+    sel.value=G.c.i; const pick=c=>{G.c=c; G.t0=Date.now(); G.p0=popAt(W,G.t0); sel.value=c.i; paintGodOut()};
+    sel.onchange=()=>pick(C[sel.value]); lab.append(sel); ctl.append(lab);
+    chip(T.gMost,()=>pick(BIG.reduce((a,c)=>c.b>a.b?c:a))); chip(T.gLeast,()=>pick(BIG.reduce((a,c)=>c.b<a.b?c:a))); chip(state.sel.name,()=>pick(state.sel)) }
+  if(G.mode==='B'){ const b=document.createElement('button'); b.type='button'; b.className='born'; b.textContent=G.snap?T.gUndo:T.gSnap;
+    b.onclick=()=>{ G.from=+gEl('gnum').dataset.v; G.snap=!G.snap; G.at=(reduce||state.paused)?0:performance.now(); b.textContent=G.snap?T.gUndo:T.gSnap; paintGodOut(); animSnap() }; ctl.append(b) }
+  if(G.mode==='D'){
+    const lab=document.createElement('label'); lab.className='glab'; lab.htmlFor='grange'; lab.textContent=T.gYear; const out=document.createElement('output'); out.id='gyear'; out.className='gyear'; out.textContent=G.year;
+    const r=document.createElement('input'); r.type='range'; r.id='grange'; r.min=H.y0; r.max=2100; r.step=1; r.value=G.year; r.dir='ltr'; r.oninput=()=>{stopPlay(); setYear(+r.value)};
+    ctl.append(lab,out,r);
+    chip(T.gPlay,()=>{ if(G.play) return stopPlay(); if(G.year>=2100) setYear(H.y0);
+      G.play=setInterval(()=>{ G.year>=2100?stopPlay():setYear(G.year+1) },110); const b=gEl('gplay'); b.textContent=T.gStop; b.setAttribute('aria-pressed',true) },'gplay').setAttribute('aria-pressed',false) }
+  paintGodOut() }
+/* everything that depends on the scenario's settings: third tile, sentence and chart */
+function paintGodOut(){
+  const t=Date.now(), P=popAt(W,t), txt=gEl('gtxt'), X=gEl('gX'), Xl=gEl('gXl');
+  if(G.mode==='A'){ X.textContent=compact(scenAt(2100.5)); Xl.textContent=T.g2100; txt.textContent=fill(T.gAtxt,{c:G.c.name,p:compact(scenAt(2100.5)),u:compact(histPop(2100.5))}) }
+  if(G.mode==='B'){ let y=H.y0; while(H.p[y+1-H.y0]<=P/2) y++;
+    X.textContent=G.snap?y:'—'; Xl.textContent=T.gLike; txt.textContent=G.snap?fill(T.gBtxt,{p:compact(P/2),y,n:NF.n0.format(Math.log(2)/((W.b-W.d)/1000))}):T.gBtxt0 }
+  if(G.mode==='C'){ const n=perSec(W,W.d,t)*86400, c=C.reduce((a,c)=>Math.abs(c.p0-n)<Math.abs(a.p0-n)?c:a);
+    X.textContent='+'+fmt(n); Xl.textContent=T.gExtra; txt.textContent=fill(T.gCtxt,{n:fmt(n),c:c.name}) }
+  if(G.mode==='D'){ const i=G.year-H.y0, b=H.b[i], d=H.d[i];
+    X.textContent=(b>=d?'+':'−')+compact(Math.abs(b-d)); Xl.textContent=T.gNat;
+    txt.textContent=fill(G.year<=2023?T.gDpast:T.gDfut,{y:G.year})+' '+(b>d?fill(T.gDmore,{x:f2(b/d)}):T.gDless) }
+  gEl('gbody').classList.toggle('solo',G.mode==='C'); gEl('gchart').hidden=G.mode==='C';
+  gEl('glegAlt').hidden=!(G.mode==='A'||(G.mode==='B'&&G.snap));
+  if(G.mode!=='C') drawGChart(); tickGod() }
+function tickGod(){
+  if(tab!=='god') return;
+  const s=simNow(Date.now()), el=gEl('gnum'); let v=s.pop;
+  if(G.at){ const k=Math.min(1,(performance.now()-G.at)/1200); v=G.from+(s.pop-G.from)*(1-Math.pow(1-k,3)); if(k>=1) G.at=0 }
+  el.dataset.v=v; el.textContent=fmt(v); gEl('gB').textContent=f1(s.bps); gEl('gD').textContent=f1(s.dps) }
+function animSnap(){ tickGod(); if(G.at) requestAnimationFrame(animSnap) }
+setInterval(tickGod,200);
+
+/* one chart for every scenario: UN line 1950-2100 as context, the scenario as the highlighted line */
+const gsvg=d3.select('#gsvg'); let gx, gy;
+function drawGChart(){
+  const yn=nowYf(Date.now()), years=d3.range(H.y0,2101), real=years.map(y=>[y,H.p[y-H.y0]]);
+  let scen=[]; if(scenAt(2100)!=null){ scen=d3.range(Math.ceil(yn),2101).map(y=>[y,scenAt(y)]); scen.unshift([yn,scenAt(yn)]); if(G.mode==='B') scen.unshift([yn,popAt(W,Date.now())]) }
+  gx=d3.scaleLinear([H.y0,2100],[46,588]); gy=d3.scaleLinear([0,Math.max(d3.max(real,d=>d[1]),d3.max(scen,d=>d[1])||0)*1.12],[268,12]);
+  const line=d3.line().x(d=>gx(d[0])).y(d=>gy(d[1]));
+  gsvg.selectAll('*').remove();
+  gy.ticks(4).forEach(v=>{ gsvg.append('line').attr('class','grid').attr('x1',46).attr('x2',588).attr('y1',gy(v)).attr('y2',gy(v)); gsvg.append('text').attr('class','ax').attr('x',40).attr('y',gy(v)+4).attr('text-anchor','end').text(compactShort(v)) });
+  [1950,2000,2050,2100].forEach(v=>gsvg.append('text').attr('class','ax').attr('x',gx(v)).attr('y',288).attr('text-anchor',v===1950?'start':v===2100?'end':'middle').text(v));
+  gsvg.append('line').attr('class','nowl').attr('x1',gx(yn)).attr('x2',gx(yn)).attr('y1',12).attr('y2',268);
+  gsvg.append('path').attr('class','real').attr('d',line(real));
+  if(scen.length) gsvg.append('path').attr('class','scen').attr('d',line(scen));
+  if(G.mode==='D'){ gsvg.append('line').attr('class','cross').attr('x1',gx(G.year)).attr('x2',gx(G.year)).attr('y1',12).attr('y2',268);
+    gsvg.append('circle').attr('class','dot').attr('cx',gx(G.year)).attr('cy',gy(H.p[G.year-H.y0])).attr('r',6) }
+  gsvg.append('line').attr('class','cross').attr('id','ghair').attr('y1',12).attr('y2',268).attr('visibility','hidden');
+  gsvg.attr('aria-label',T.gReal+' 1950–2100'+(scen.length?' · '+T.gAlt:'')) }
+const compactShort=n=>new Intl.NumberFormat(LANG+'-u-nu-latn',{notation:'compact',maximumFractionDigits:1}).format(n);
+function gHover(e){ if(!gx) return; const box=gsvg.node().getBoundingClientRect(), y=Math.round(Math.max(H.y0,Math.min(2100,gx.invert((e.clientX-box.left)/box.width*600))));
+  const tip=gEl('gtip'), s=scenAt(y); d3.select('#ghair').attr('x1',gx(y)).attr('x2',gx(y)).attr('visibility','visible');
+  tip.textContent=''; const row=(cls,label,v)=>{ const d=document.createElement('div'); d.innerHTML='<i class="'+cls+'"></i><span></span> <b></b>'; d.children[1].textContent=label; d.children[2].textContent=compact(v); tip.append(d) };
+  const h=document.createElement('b'); h.textContent=y; tip.append(h); row('lr',T.gReal,H.p[y-H.y0]); if(s!=null) row('la',T.gAlt,s);
+  tip.hidden=false; const px=gx(y)/600*box.width; tip.style.left=Math.max(0,Math.min(box.width-tip.offsetWidth,px+(px>box.width/2?-tip.offsetWidth-10:10)))+'px' }
+gsvg.on('pointermove',gHover).on('pointerdown',gHover).on('pointerleave',()=>{gEl('gtip').hidden=true; d3.select('#ghair').attr('visibility','hidden')});
+
+/* ---------- tabs: one view at a time, remembered in the address as #globe, #explore, #god or #ranking ---------- */
+const TABS=['globe','explore','god','ranking'], tabsEl=document.getElementById('tabs');
 let tab='globe';
 function showTab(name,push){
   tab=TABS.includes(name)?name:'globe';
   document.querySelectorAll('[data-panel]').forEach(e=>{e.hidden=e.dataset.panel!==tab});
-  document.querySelector('.controls').hidden=tab==='explore';
+  document.querySelector('.controls').hidden=tab==='explore'||tab==='god';
+  if(tab==='god') paintGod(); else stopPlay();
   tabsEl.querySelectorAll('button').forEach(b=>{const on=b.dataset.tab===tab; b.setAttribute('aria-selected',on); b.tabIndex=on?0:-1});
   if(push) history.replaceState(null,'','#'+tab);
   if(tab==='ranking'){const tr=tb.querySelector('tr.sel'), sc=document.getElementById('scroll'); if(tr) sc.scrollTop=tr.offsetTop-sc.clientHeight/2}
   dirty=true }
 tabsEl.addEventListener('click',e=>{const b=e.target.closest('button'); if(b) showTab(b.dataset.tab,true)});
 tabsEl.addEventListener('keydown',e=>{ if(e.key!=='ArrowLeft'&&e.key!=='ArrowRight') return; e.preventDefault();
-  const fwd=(e.key==='ArrowRight')!==(document.documentElement.dir==='rtl'), n=TABS[(TABS.indexOf(tab)+(fwd?1:2))%3];
+  const fwd=(e.key==='ArrowRight')!==(document.documentElement.dir==='rtl'), n=TABS[(TABS.indexOf(tab)+(fwd?1:TABS.length-1))%TABS.length];
   showTab(n,true); document.getElementById('t-'+n).focus() });
 addEventListener('hashchange',()=>showTab(location.hash.slice(1)));
 

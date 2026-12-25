@@ -10,7 +10,7 @@ Ghi lại các ý tưởng tính năng cho Địa cầu dân số. Mục tiêu: 
 - **Bạn đến Trái Đất lúc nào**: nhập ngày sinh, xem bao nhiêu người chào đời sau bạn.
 - **Ngôi làng 100 người**: chia theo khu vực, quốc gia, hoặc thức hay ngủ.
 
-## Đang làm: Chế độ Tạo hoá
+## Đã làm: Chế độ Tạo hoá (tab riêng)
 
 Người xem tự đổi quy luật của thế giới rồi nhìn và nghe hậu quả. Mọi con số là phép tính đơn giản để hình dung, không phải dự báo.
 

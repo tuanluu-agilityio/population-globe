@@ -12,7 +12,8 @@ Trang web trực quan hóa dân số thế giới, tỉ lệ sinh và tỉ lệ 
 - Ngôi làng 100 người: chia theo khu vực, quốc gia, hoặc đang thức hay ngủ.
 - Hiệu ứng: ngày và đêm theo giờ thật, dòng sự kiện sinh/tử, xoay có quán tính; nút "Tạm dừng hiệu ứng" tắt toàn bộ.
 - Tô màu theo tăng tự nhiên, tỉ lệ sinh hoặc tỉ lệ tử; lọc theo khu vực; tìm kiếm; bảng xếp hạng sắp xếp được.
-- Ba tab: Địa cầu, Khám phá, Sổ xếp hạng, mỗi tab có đường dẫn riêng (`#globe`, `#explore`, `#ranking`).
+- Chế độ Tạo hoá: bốn kịch bản giả định (cả thế giới như một nước, búng tay, một ngày không ai chết, tua thời gian 1950–2100). Là phép tính đơn giản, không phải dự báo.
+- Bốn tab: Địa cầu, Khám phá, Tạo hoá, Sổ xếp hạng, mỗi tab có đường dẫn riêng (`#globe`, `#explore`, `#god`, `#ranking`).
 - Giao diện 11 ngôn ngữ: Tiếng Việt, English, 中文, हिन्दी, Español, Français, العربية, বাংলা, Português, Русский, اردو.
 
 ## Tệp
