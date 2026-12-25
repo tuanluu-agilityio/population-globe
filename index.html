@@ -89,6 +89,16 @@ button,input{font:inherit;color:inherit}
 }
 
 /* where you stand among everyone alive */
+/* your number on Earth: a certificate with the viewer's name */
+.cert{margin:14px 0 18px;max-width:720px;padding:22px 24px;border:1px solid var(--mark);border-radius:18px;background:linear-gradient(160deg,rgba(255,209,102,.10),rgba(255,209,102,0) 60%),var(--panel);box-shadow:0 0 34px rgba(255,209,102,.12)}
+.cert .eyebrow{color:var(--mark);margin:0 0 10px}
+.certname{margin:0 0 6px;font:900 clamp(20px,3vw,30px)/1.15 var(--display);overflow-wrap:anywhere}
+.certname:empty{display:none}
+.certno{display:block;font:900 clamp(30px,6.6vw,64px)/1.05 var(--display);color:var(--mark);text-shadow:0 0 30px rgba(255,209,102,.4);font-variant-numeric:tabular-nums;white-space:nowrap}
+.certcap{margin:6px 0 12px;font:700 clamp(15px,1.8vw,19px)/1.3 var(--display)}
+.cert .nowline{margin:4px 0}
+.cert .arr-act{margin-top:14px}
+.cert .arr-act small{display:block!important}
 .merank{margin-top:14px;max-width:720px}
 .merank .arr-big b{font-size:clamp(40px,6vw,76px)}
 .mestrip{position:relative;height:12px;border-radius:6px;background:var(--hair);margin:30px 0 4px;direction:ltr}
@@ -584,6 +594,15 @@ body.calm .heart.beat{animation:none}
     <label class="medate"><span data-t="meDate"></span> <input type="date" id="dob" min="1950-01-01"></label>
     <button type="button" class="born filmgo" id="filmGo" data-t="filmGo"></button>
     <p class="sub" id="filmHint" role="status"></p>
+    <div class="cert" id="cert" hidden>
+      <p class="eyebrow" data-t="certTitle"></p>
+      <p class="certname" id="certName"></p>
+      <b class="certno" id="certNo" dir="ltr"></b>
+      <p class="certcap" data-t="certCap"></p>
+      <p class="nowline" id="certLine"></p>
+      <p class="nowline" id="certAfter"></p>
+      <div class="arr-act"><button type="button" class="chip" id="certShare" data-t="certShare"></button><small data-t="certNote"></small></div>
+    </div>
     <div class="nowgrid three" id="meOut" hidden><div><b id="meB"></b><span id="meBl"></span></div><div><b id="meP"></b><span id="mePl"></span></div><div><b id="meD"></b><span id="meDl"></span></div></div>
     <p class="nowline" id="meMed"></p>
     <div class="merank" id="meRank" hidden>
@@ -800,7 +819,7 @@ function tickArrive(t){
 /* the share card: a picture drawn on the device, handed to the system share sheet or saved as a file */
 /* the viewer's name, if they gave one: it stays in the page, and marks the film, the age strip and the share images */
 const who=()=>document.getElementById('who').value.trim().replace(/\s+/g,' ').slice(0,40);
-function makeCard({lead,big,cap,sub}){
+function makeCard({lead,big,cap,sub,size=150}){
   const w=1200, h=630, cv=document.createElement('canvas'), x=cv.getContext('2d'), rtl=!!T.rtl; cv.width=w; cv.height=h;
   const fam=f=>getComputedStyle(document.documentElement).getPropertyValue(f).trim();
   x.fillStyle=COL.paper; x.fillRect(0,0,w,h);
@@ -812,9 +831,9 @@ function makeCard({lead,big,cap,sub}){
   x.font='900 26px '+fam('--display'); x.fillStyle=COL.ink; x.fillText(T.h1.toUpperCase(),tx,92);
   const name=who(); if(name){ x.font='900 34px '+fam('--display'); x.fillStyle=COL.mark; x.fillText(name,tx,146,maxW) }
   let y=wrap(lead,'500 34px '+fam('--body'),name?206:190,46,COL.ink);
-  x.font='900 150px '+fam('--display'); x.fillStyle=COL.mark; x.shadowColor='rgba(255,209,102,.45)'; x.shadowBlur=40;
-  x.direction='ltr'; x.fillText(big,tx,y+110,maxW); x.shadowBlur=0; x.direction=rtl?'rtl':'ltr';
-  y=wrap(cap,'700 34px '+fam('--display'),y+170,44,COL.ink);
+  x.font='900 '+size+'px '+fam('--display'); x.fillStyle=COL.mark; x.shadowColor='rgba(255,209,102,.45)'; x.shadowBlur=40;
+  x.direction='ltr'; const by=y+Math.round(size*.73); x.fillText(big,tx,by,maxW); x.shadowBlur=0; x.direction=rtl?'rtl':'ltr';
+  y=wrap(cap,'700 34px '+fam('--display'),by+60,44,COL.ink);
   if(sub) y=wrap(sub,'500 30px '+fam('--body'),y+8,40,'#9aa3d0');
   x.font='400 22px '+fam('--mono'); x.fillStyle='#9aa3d0'; x.direction='ltr'; x.fillText(location.host+location.pathname.replace(/\/$/,''),tx,h-74);
   x.font='400 19px '+fam('--body'); x.direction=rtl?'rtl':'ltr'; x.fillText(T.arrEst,tx,h-42,maxW+300);
@@ -1162,7 +1181,7 @@ const dob=document.getElementById('dob'), H=WPP.hist;
 dob.max=new Date().toISOString().slice(0,10);
 function tickMe(){
   const v=dob.value, t0=Date.parse(v+'T00:00:00Z'), now=Date.now(), out=document.getElementById('meOut'), med=document.getElementById('meMed');
-  if(!v||!(t0>=Date.UTC(1950,0,1))||t0>now){out.hidden=true; twin.hidden=true; meRank.hidden=true; me=null; med.textContent=''; paintHeart(); return}
+  if(!v||!(t0>=Date.UTC(1950,0,1))||t0>now){out.hidden=true; aEl('cert').hidden=true; twin.hidden=true; meRank.hidden=true; me=null; med.textContent=''; paintHeart(); return}
   const y0=new Date(t0).getUTCFullYear(), y1=new Date(now).getUTCFullYear(); let births=0;
   for(let y=y0;y<=y1;y++){ const a=jan1(y), z=jan1(y+1), part=(Math.min(now,z)-Math.max(t0,a))/(z-a); births+=H.b[Math.min(y-H.y0,H.b.length-1)]*Math.max(0,part) }
   const i=y0-H.y0, then=H.p[i]+(H.p[i+1]-H.p[i])*(t0-jan1(y0))/(jan1(y0+1)-jan1(y0)), age=(now-t0)/YEAR;
@@ -1174,6 +1193,9 @@ function tickMe(){
   const A=WPP.age, g=A.g[Math.min(K,A.g.length-1)], P=popAt(W,now); let young=0;
   g.forEach((n,k)=>{ young+=n*Math.max(0,Math.min(1,(age-k*5)/(k===g.length-1?10:5))) });
   const share=young/d3.sum(g), by=nowYf(t0); me={share,P,t0,then,births,sameDay:H.b[y0-H.y0]/((jan1(y0+1)-jan1(y0))/864e5)};
+  /* your number: the estimated count of people alive at the start of your birth day, plus you */
+  me.no=Math.round(then)+1; me.day=new Intl.DateTimeFormat(LANG+'-u-nu-latn',{dateStyle:'long',timeZone:'UTC'}).format(t0);
+  aEl('cert').hidden=false; put('certName',who()); put('certNo',fmt(me.no)); put('certLine',fill(T.certLine,{d:me.day,n:fmt(me.no)})); put('certAfter',fill(T.f4b,{n:compact(births)}));
   meRank.hidden=false; put('mePct',f1(share*100)+'%'); aEl('meFill').style.width=aEl('meYou').style.left=(share*100)+'%'; put('meYou',who().slice(0,18)||T.meYou);
   put('meLine',fill(T.meLine,{a:compact(share*P),b:compact((1-share)*P)}));
   /* the year your age passes the world's median age */
@@ -1185,6 +1207,7 @@ function tickMe(){
   document.getElementById('twW').textContent=fill(T.twWhere,{a:top[0][1],x:nm(0),b:top[1][1],y:nm(1),c:top[2][1],z:nm(2)});
   paintHeart() }
 const twin=document.getElementById('twin'), meRank=document.getElementById('meRank'), meShare=document.getElementById('meShare'); let me=null;
+aEl('certShare').onclick=()=>{ if(me) shareCard(aEl('certShare'),'certShare',{lead:T.certCardLead,big:fmt(me.no),size:92,cap:T.certCardCap,sub:me.day}) };
 meShare.onclick=()=>{ if(me) shareCard(meShare,'meShare',{lead:fill(T.meCardLead,{t:compact(me.P)}),big:f1(me.share*100)+'%',cap:T.meCardCap}) };
 
 /* ---------- humanity's heartbeat: tap tempo, then births and deaths per beat ---------- */
@@ -1326,7 +1349,7 @@ function filmScenes(){ const c=state.sel, yb=new Date(me.t0).getUTCFullYear(), y
   sc.push({y:yn,a:fill(T.f4,{p:compact(me.P)}),b:fill(T.f4b,{n:compact(me.births)})},
     {y:yn,a:fill(T.f5,{s:f1(me.share*100)+'%'}),b:fill(T.f5b,{c:c.name,r:rank(yn)})},
     {y:yf,a:fill(T.f6,{y:yf,a:yf-yb,p:compact(H.p[yf-H.y0])}),b:(yf>py?fill(T.f6b,{py})+' ':'')+(rf===1?fill(T.f5b,{c:c.name,r:1}):fill(T.f6c,{c:c.name,r:rf,l:lead.name}))},
-    {y:yn,a:fill(T.fEnd,{d:compact(me.P-me.then)}),b:'',end:true});
+    {y:yn,a:fill(T.fEnd,{d:compact(me.P-me.then)}),b:fill(T.certFilm,{n:fmt(me.no)}),end:true});
   return sc }
 /* run the globe's year over to the scene's year */
 function filmYear(to){ clearInterval(film.yt); const from=state.year??new Date().getUTCFullYear(), show=y=>{ filmEl('filmY').textContent=y; setGlobeYear(y) };
