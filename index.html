@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Địa cầu dân số</title>
-<meta name="claude:search" content="Quả địa cầu tương tác tô màu 229 quốc gia theo tỉ lệ sinh, tỉ lệ tử hoặc tăng tự nhiên, kèm bộ đếm dân số thế giới chạy theo thời gian thực. Kéo để xoay, bấm một nước để xem chi tiết, có bảng xếp hạng tìm kiếm và sắp xếp được. Giao diện có 11 ngôn ngữ, gồm tiếng Việt, Anh, Trung, Hindi, Tây Ban Nha, Pháp, Ả Rập, Bengal, Bồ Đào Nha, Nga và Urdu. Nền chàm đậm kiểu cung thiên văn. World population globe, birth and death rates by country.">
+<meta name="claude:search" content="Quả địa cầu tương tác tô màu 229 quốc gia theo tỉ lệ sinh, tỉ lệ tử hoặc tăng tự nhiên, kèm bộ đếm dân số thế giới chạy theo thời gian thực. Kéo để xoay, bấm một nước để xem chi tiết, có bảng xếp hạng tìm kiếm và sắp xếp được. Số liệu theo UN World Population Prospects 2024. Giao diện có 11 ngôn ngữ, gồm tiếng Việt, Anh, Trung, Hindi, Tây Ban Nha, Pháp, Ả Rập, Bengal, Bồ Đào Nha, Nga và Urdu. Nền chàm đậm kiểu cung thiên văn. World population globe, birth and death rates by country.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Unbounded:wght@700;900&family=JetBrains+Mono:wght@400;600&family=Noto+Sans:wght@400;600;700&family=Noto+Sans+Arabic:wght@400;600;700&family=Noto+Sans+Bengali:wght@400;600;700&family=Noto+Sans+SC:wght@400;700&display=swap" rel="stylesheet">
 <style>
@@ -163,6 +163,38 @@ th{background:var(--panel);color:var(--ink);border-bottom:1px solid var(--hair)}
 .mast .side{display:flex;flex-direction:column;align-items:flex-end;gap:8px;max-width:64ch}
 #lang{font:inherit;font-size:13px;font-weight:600;color:var(--ink);background:var(--panel);border:1px solid var(--hair);border-radius:999px;padding:5px 12px;cursor:pointer}
 @media (max-width:920px){.mast .side{align-items:flex-start}}
+/* motion: stars, counters, card and event feed. "Pause effects" (body.calm) and reduced-motion switch it all off */
+.sheet{position:relative;z-index:1}
+.stars{position:fixed;top:0;left:0;width:1px;height:1px;border-radius:50%;pointer-events:none;z-index:0}
+.stars.a{animation:twinkle 3.6s ease-in-out infinite alternate}
+.stars.b{animation:twinkle 5.2s ease-in-out -2s infinite alternate}
+@keyframes twinkle{from{opacity:.25}to{opacity:1}}
+.odo span{will-change:transform}
+.chip{transition:background-color .18s,color .18s,border-color .18s,transform .12s}
+.chip:active{transform:scale(.96)}
+tbody tr{transition:background-color .15s}
+.card>*{animation:rise .45s cubic-bezier(.2,.7,.2,1) both}
+.card>:nth-child(2){animation-delay:.05s}.card>:nth-child(3){animation-delay:.1s}.card>:nth-child(4){animation-delay:.15s}.card>:nth-child(5){animation-delay:.2s}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.track i{transform-origin:left;animation:grow .7s cubic-bezier(.2,.7,.2,1) .2s both}
+@keyframes grow{from{transform:scaleX(0)}to{transform:none}}
+.card h3 mark{background:linear-gradient(100deg,var(--mark) 0 40%,#fff3c4 50%,var(--mark) 60% 100%);background-size:250% 100%;animation:sheen 1.1s ease-out .15s both}
+@keyframes sheen{from{background-position:100% 0}to{background-position:0 0}}
+.today .sw.b,.live i{box-shadow:0 0 0 0 var(--birth);animation:ping 1.6s ease-out infinite}
+.today .sw.d{box-shadow:0 0 0 0 var(--death);animation:pingd 2.4s ease-out infinite}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(255,122,89,.7)}100%{box-shadow:0 0 0 9px rgba(255,122,89,0)}}
+@keyframes pingd{0%{box-shadow:0 0 0 0 rgba(92,200,255,.6)}100%{box-shadow:0 0 0 9px rgba(92,200,255,0)}}
+.feed{display:flex;gap:6px;justify-content:center;height:28px;overflow:hidden;margin-top:10px;direction:ltr;mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.ev{flex:none;display:inline-flex;align-items:center;gap:6px;border:1px solid var(--hair);background:var(--panel);color:var(--ink);border-radius:999px;padding:2px 10px;font:inherit;font-size:12px;cursor:pointer;white-space:nowrap;animation:evin .4s cubic-bezier(.2,.7,.2,1) both}
+.ev i{width:7px;height:7px;border-radius:50%}
+.ev.b i{background:var(--birth)} .ev.d i{border:1.5px solid var(--ink)}
+.ev:nth-child(n+4){opacity:.55}
+@keyframes evin{from{opacity:0;transform:translateX(-14px) scale(.9)}to{opacity:1;transform:none}}
+.dotn{width:9px;height:9px;border-radius:50%;display:inline-block;background:linear-gradient(90deg,var(--mid) 50%,#0a0f2c 50%);border:1px solid var(--hair)}
+.calm .stars,.calm .feed,.calm .dotn{animation:none}
+.calm .feed{visibility:hidden}
+.calm .today .sw,.calm .live i{animation:none}
+@media (prefers-reduced-motion:reduce){.stars,.card>*,.track i,.card h3 mark,.today .sw,.live i,.ev{animation:none}.feed{visibility:hidden}}
 </style>
 </head>
 <body>
@@ -206,8 +238,10 @@ th{background:var(--panel);color:var(--ink);border-bottom:1px solid var(--hair)}
         <span dir="ltr" class="lg"><b id="lgLo"></b><span class="ramp" id="ramp"></span><b id="lgHi"></b></span>
         <span class="k"><span class="dotb"></span><span data-t="sparkB"></span></span>
         <span class="k"><span class="dotd"></span><span data-t="sparkD"></span></span>
+        <span class="k"><span class="dotn"></span><span data-t="night"></span></span>
         <button class="chip" id="pause" aria-pressed="false"></button>
       </div>
+      <div class="feed" id="feed"></div>
       <div class="tip" id="tip"></div>
     </div>
     <aside class="card" id="card" aria-live="off"></aside>
@@ -233,9 +267,9 @@ th{background:var(--panel);color:var(--ink);border-bottom:1px solid var(--hair)}
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
+<script src="data.js"></script>
 <script src="i18n.js"></script>
 <script>
-const RAW = {"w":[8057236243,2024,17.0,7.9,1.03],"c":[["DZ","Algeria",0,47735685,2025,19.62,4.39,1.47],["AO","Angola",0,38984796,2025,39.75,6.73,3.32],["BW","Botswana",0,2521534,2025,21.16,6.8,1.32],["BJ","Benin",0,15186090,2025,39.82,7.45,3.26],["BI","Burundi",0,13590102,2024,35.91,5.51,2.96],["TD","Chad",0,19674004,2025,38.62,8.75,2.98],["CG","Congo (Brazzaville)",0,6097665,2024,28.34,4.64,2.36],["CD","DRC",0,119038825,2025,38.8,7.37,3.09],["CM","Cameroon",0,31518954,2025,30.79,6.73,2.37],["KM","Comoros",0,911707,2025,21.12,6.38,1.26],["CF","none",0,5750570,2025,31.49,11.04,1.74],["CV","Cabo Verde",0,611014,2024,17.51,5.73,1.12],["DJ","Djibouti",0,1013703,2025,21.46,7.0,1.84],["EG","Egypt",0,112870457,2025,18.63,4.33,1.4],["GQ","Equatorial Guinea",0,1795834,2024,28.55,8.81,3.1],["ER","Eritrea",0,6416435,2025,25.92,6.43,1.16],["ET","Ethiopia",0,121372632,2025,29.08,5.58,2.34],["GM","The Gambia",0,2523327,2024,26.49,5.53,2.09],["GA","Gabon",0,2513738,2025,25.51,5.44,2.35],["GH","Ghana",0,35336133,2025,27.09,5.73,2.12],["GN","Guinea",0,14374590,2025,35.04,7.69,2.74],["CI","C&ocirc;te d'Ivoire",0,31855971,2025,29.87,6.93,2.33],["KE","Kenya",0,55751717,2025,25.93,4.72,2.15],["LR","Liberia",0,5563541,2025,31.72,8.17,2.27],["LS","Lesotho",0,2222962,2025,21.68,10.2,0.73],["LY","Libya",0,7361263,2024,19.83,3.48,1.35],["MG","Madagascar",0,31345040,2025,27.54,5.95,2.15],["MW","Malawi",0,21763309,2024,28.04,3.57,2.16],["ML","Mali",0,22634423,2025,39.44,7.87,2.88],["MA","Morocco",0,37387585,2024,16.5,6.66,0.81],["MU","Mauritius",0,1311375,2025,9.73,9.14,0.06],["MR","Mauritania",0,5202109,2025,34.01,5.18,2.88],["MZ","Mozambique",0,34206144,2025,36.07,9.34,2.53],["NE","Niger",0,27322555,2025,46.29,9.24,3.65],["NG","Nigeria",0,244344065,2025,33.56,9.42,2.39],["SS","South Sudan",0,12703714,2024,35.68,8.65,4.52],["GW","Guinea-Bissau",0,2132325,2024,35.82,6.99,2.55],["RW","Rwanda",0,13623302,2024,25.05,4.87,2.0],["SC","Seychelles",0,98187,2024,11.59,7.02,0.53],["ZA","South Africa",0,61089926,2025,17.21,6.56,1.06],["SN","Senegal",0,18847519,2024,29.54,4.85,2.4],["SH","none",0,7943,2024,9.31,8.55,0.08],["SL","Sierra Leone",0,9331203,2025,30.04,8.8,2.24],["SO","Somalia",0,20324160,2025,46.36,11.22,3.32],["SD","Sudan",0,50467278,2024,32.95,6.0,2.54],["TG","Togo",0,9143439,2025,30.17,4.64,2.37],["ST","Sao Tome and Principe",0,223561,2024,25.87,5.84,1.39],["TN","Tunisia",0,11962995,2025,11.35,6.4,0.38],["TZ","Tanzania",0,69145464,2025,33.45,4.96,2.85],["UG","Uganda",0,50863850,2025,38.91,4.61,3.13],["BF","Burkina Faso",0,23490300,2025,31.74,7.24,2.39],["NA","Namibia",0,2852777,2025,23.93,6.36,1.76],["EH","Western Sahara",0,652271,2024,28.0,7.7,2.54],["SZ","Eswatini",0,1137268,2025,20.66,8.3,0.87],["ZM","Zambia",0,22021971,2025,29.6,4.91,2.51],["ZW","Zimbabwe",0,17472752,2025,28.18,6.4,1.82],["AS","American Samoa",9,43268,2025,15.3,6.4,-1.33],["AU","Australia",9,27490921,2025,10.75,6.81,1.59],["SB","Solomon Islands",9,738774,2025,21.57,3.94,1.62],["MP","Northern Mariana Islands",9,51118,2024,15.8,5.91,-0.33],["CK","Cook Islands",9,7592,2025,11.85,9.48,-2.15],["FJ","Fiji",9,951611,2024,15.63,6.58,0.38],["FM","none",9,99603,2024,17.55,4.23,-0.77],["PF","French Polynesia",9,305507,2025,12.7,5.84,0.63],["GU","Guam",9,169532,2024,17.9,6.18,0.08],["KI","Kiribati",9,116545,2024,19.4,6.88,0.98],["NC","New Caledonia",9,307612,2025,13.6,6.0,1.11],["VU","Vanuatu",9,318007,2024,20.36,4.02,1.51],["NR","Nauru",9,9930,2025,19.64,6.55,0.37],["NZ","New Zealand",9,5161211,2024,12.4,6.93,0.83],["PW","Palau",9,21947,2025,11.53,8.52,0.38],["MH","Marshall Islands",9,82011,2024,20.81,4.37,1.22],["TO","Tonga",9,104519,2025,19.43,4.98,-0.37],["TV","Tuvalu",9,11824,2025,21.57,7.78,0.75],["WF","Wallis and Futuna",9,15998,2025,11.63,6.13,0.19],["WS","Samoa",9,210223,2025,18.53,5.41,0.66],["AW","Aruba",7,125063,2024,11.44,8.85,1.05],["AG","Antigua and Barbuda",7,102634,2024,14.7,5.77,1.09],["AI","Anguilla",7,19416,2024,11.69,4.76,1.71],["BB","Barbados",7,304139,2024,8.02,11.96,-0.42],["BS","The Bahamas",7,415306,2025,13.1,5.44,1.08],["BZ","Belize",7,421960,2025,17.44,4.87,1.47],["KY","Cayman Islands",7,66653,2024,11.41,6.24,1.71],["CR","Costa Rica",7,5304932,2025,10.86,5.24,0.75],["CU","Cuba",7,10059519,2025,7.78,11.42,-0.6],["DM","Dominica",7,74661,2024,13.02,8.15,-0.04],["DO","The Dominican",7,10899292,2025,17.4,6.97,0.78],["SV","El Salvador",7,6334723,2025,12.46,5.93,0.34],["GD","Grenada",7,114621,2024,13.0,8.41,0.24],["GT","Guatemala",7,18255216,2024,17.12,4.99,0.99],["HT","Haiti",7,11898812,2025,20.76,7.0,1.22],["HN","Honduras",7,9529188,2024,19.7,4.9,1.28],["JM","Jamaica",7,2938503,2025,16.08,7.37,0.25],["MS","Montserrat",7,5468,2024,11.64,6.18,0.55],["SX","Sint Maarten",7,46738,2025,12.0,6.59,1.1],["NI","Nicaragua",7,6739380,2025,16.07,5.14,0.92],["PA","Panama",7,4536008,2025,17.11,5.48,1.44],["MF","Saint Martin",7,33093,2025,13.78,4.83,0.29],["PR","Puerto Rico",7,2984841,2025,7.78,10.48,-1.1],["KN","Saint Kitts and Nevis",7,55434,2025,11.58,7.43,0.53],["LC","Saint Lucia",7,168462,2025,11.17,8.41,0.25],["BL","Saint Barthelemy",7,7079,2025,9.32,9.75,-0.08],["TT","Trinidad and Tobago",7,1410170,2025,10.33,8.69,0.08],["TC","Turks and Caicos Islands",7,60439,2024,12.73,3.59,1.73],["CW","Curacao",7,153289,2024,12.71,8.91,0.25],["VC","Saint Vincent and the Grenadines",7,100647,2024,11.72,7.75,-0.15],["VG","British Virgin Islands",7,40102,2024,10.8,5.58,1.78],["VI","Virgin Islands",7,103792,2025,10.88,9.43,-0.58],["AZ","Azerbaijan",4,10694370,2025,11.13,6.44,0.4],["AM","Armenia",4,2963837,2025,10.24,9.6,-0.45],["GE","Georgia",4,4900961,2024,11.74,12.89,-0.45],["KG","Kyrgyzstan",4,6219751,2025,18.26,5.99,0.75],["KZ","Kazakhstan",4,20432662,2025,16.83,8.1,0.83],["RU","Russia",4,140134279,2025,8.27,13.93,-0.49],["TJ","Tajikistan",4,10593876,2025,25.31,4.45,1.89],["TM","Turkmenistan",4,5744151,2024,16.43,5.99,0.88],["UZ","Uzbekistan",4,37015151,2025,18.93,5.0,1.26],["MM","Burma",2,57931718,2025,15.44,7.17,0.69],["BN","Brunei",2,491900,2024,15.58,3.96,1.37],["KH","Cambodia",2,17230333,2025,17.74,5.62,0.95],["CN","China",2,1407181209,2025,7.28,7.97,-0.08],["HK","Hong Kong",2,7305556,2025,7.45,8.16,0.09],["ID","Indonesia",2,283587097,2025,14.55,6.82,0.7],["JP","Japan",2,123201945,2024,6.84,12.04,-0.45],["KP","North Korea",2,26402841,2025,12.99,9.01,0.4],["KR","South Korea",2,51486343,2025,4.29,6.94,-0.09],["LA","Laos",2,7953556,2024,19.22,6.07,1.22],["MO","Macau",2,644426,2024,8.31,5.02,0.64],["MN","Mongolia",2,3281676,2024,18.01,5.35,1.08],["MY","Malaysia",2,34905275,2025,14.05,5.8,0.97],["PG","Papua New Guinea",2,10273996,2025,27.57,5.36,2.22],["PH","Philippines",2,118277063,2024,16.02,5.8,0.74],["SG","Singapore",2,6080545,2025,8.77,4.38,0.85],["TH","Thailand",2,70025248,2025,9.82,8.08,0.13],["TL","Timor-Leste",2,1404785,2025,23.39,6.86,1.28],["TW","Taiwan",2,23600776,2025,7.22,8.18,0.02],["VN","Vietnam",2,106688169,2025,14.58,5.81,0.86],["AL","Albania",1,2551837,2025,8.71,7.9,-1.06],["AD","Andorra",1,85370,2024,6.88,8.14,-0.12],["AT","Austria",1,9174390,2025,8.81,10.21,0.28],["BE","Belgium",1,11960170,2025,9.09,9.55,0.45],["BA","Bosnia and Herzegovina",1,3653499,2025,6.88,12.29,-0.67],["BY","Belarus",1,9460972,2025,8.16,13.21,-0.44],["BG","Bulgaria",1,6737997,2025,7.88,14.18,-0.66],["CY","Cyprus",1,1332293,2025,9.95,7.11,0.89],["DK","Denmark",1,6051491,2025,9.81,10.56,0.64],["IE","Ireland",1,5233461,2024,10.95,7.43,0.8],["EE","Estonia",1,1340478,2025,7.86,12.57,-0.47],["CZ","Czechia",1,10838703,2025,9.56,11.82,-0.02],["FI","Finland",1,5550449,2025,7.75,11.01,0.02],["FO","Faroe Islands",1,52933,2024,14.76,8.58,0.62],["FR","France",1,68512806,2025,10.88,9.91,0.2],["GI","Gibraltar",1,29733,2025,13.55,8.71,0.16],["GG","Guernsey",1,67923,2025,9.64,9.19,0.19],["DE","Germany",1,84012284,2025,8.87,11.96,-0.13],["GR","Greece",1,10424536,2025,7.38,11.99,-0.35],["HR","Croatia",1,4071208,2025,8.49,12.87,-0.53],["HU","Hungary",1,9855745,2024,9.03,14.41,-0.29],["IS","Iceland",1,364036,2024,12.47,6.62,0.82],["IM","Isle of Man",1,92666,2025,10.25,10.2,0.41],["IT","Italy",1,60924851,2025,7.13,11.2,-0.05],["JE","Jersey",1,103944,2025,11.97,7.8,0.51],["XK","Kosovo",1,1977093,2024,14.16,6.88,0.73],["LV","Latvia",1,1888439,2025,7.24,14.68,-1.27],["LT","Lithuania",1,2815687,2025,7.01,14.1,-0.71],["SK","Slovakia",1,5563649,2024,9.77,11.18,-0.07],["LI","Liechtenstein",1,40547,2025,10.31,8.24,0.68],["LU","Luxembourg",1,671254,2024,9.24,6.66,1.26],["MD","Moldova",1,3578930,2025,8.35,14.06,-0.57],["ME","Montenegro",1,599849,2024,10.77,10.29,-0.46],["MK","North Macedonia",1,2137556,2025,10.07,9.62,0.08],["MC","Monaco",1,32047,2025,6.46,11.36,0.76],["MT","Malta",1,521828,2025,7.67,8.65,0.65],["NL","Netherlands",1,17833885,2025,10.68,9.7,0.3],["NO","Norway",1,5509733,2024,10.35,8.6,0.57],["PL","Poland",1,38746310,2024,8.03,11.56,-0.98],["PT","Portugal",1,10194277,2025,8.03,10.92,-0.11],["RS","Serbia",1,6652212,2024,8.72,14.66,-0.6],["RO","Romania",1,18148155,2024,8.45,14.28,-0.86],["SI","Slovenia",1,2097893,2024,7.52,11.2,-0.16],["SM","San Marino",1,35291,2025,9.04,8.9,0.55],["ES","Spain",1,47280433,2024,7.16,9.98,0.12],["SE","Sweden",1,10643745,2025,10.56,9.63,0.51],["CH","Switzerland",1,8925741,2025,10.01,8.61,0.72],["GB","United Kingdom",1,68751311,2025,10.76,9.25,0.4],["UA","Ukraine",1,35661826,2024,6.24,17.61,2.42],["AE","none",5,10093593,2025,10.65,1.73,0.62],["BH","Bahrain",5,1566888,2024,12.08,2.86,0.79],["","Gaza, Gaza Strip",5,2184652,2025,26.05,2.77,1.96],["IR","Iran",5,89177357,2025,11.24,4.42,-0.87],["IL","Israel",5,9402617,2024,18.89,4.89,1.59],["IQ","Iraq",5,42917742,2025,23.26,3.86,1.94],["JO","Jordan",5,11312507,2025,21.9,3.5,1.68],["KW","Kuwait",5,3172511,2025,17.36,2.3,1.07],["LB","Lebanon",5,5364482,2024,16.73,6.23,-0.77],["OM","Oman",5,3969824,2025,20.65,3.17,1.7],["QA","Qatar",5,2568426,2025,9.19,1.42,0.57],["SA","Saudi Arabia",5,36544431,2024,13.41,3.51,1.72],["SY","Syria",5,24261882,2025,21.26,3.97,1.63],["TR","Turkey",5,84625585,2025,13.56,6.19,0.59],["","West Bank",5,3310554,2025,27.24,3.2,2.03],["YE","Yemen",5,34505496,2025,29.07,6.21,2.22],["BM","Bermuda",6,72800,2024,10.82,9.4,0.27],["CA","Canada",6,39187155,2025,9.12,7.75,0.73],["GL","Greenland",6,57751,2024,13.32,9.29,-0.08],["MX","Mexico",6,130739927,2024,14.73,6.04,0.81],["PM","Saint Pierre and Miquelon",6,5070,2025,6.31,11.83,-1.24],["US","United States",6,338016259,2025,10.75,8.76,0.45],["AR","Argentina",8,45418098,2025,10.47,7.94,0.26],["BO","Bolivia",8,12436103,2025,17.02,5.99,1.01],["BR","Brazil",8,221359387,2025,13.04,7.07,0.58],["CL","Chile",8,19091343,2025,8.81,6.79,0.46],["CO","Colombia",8,49842298,2025,14.73,6.96,0.54],["EC","Ecuador",8,18479841,2025,17.42,7.12,0.91],["FK","Falkland Islands (Islas Malvinas)",8,3142,2021,10.9,4.9,0.01],["GY","Guyana",8,794099,2024,16.68,7.05,0.35],["SR","Suriname",8,653605,2025,14.63,6.74,1.04],["PY","Paraguay",8,7604044,2025,15.66,4.97,1.06],["PE","Peru",8,32768614,2025,16.43,9.79,0.55],["UY","Uruguay",8,3449444,2025,9.05,9.88,-0.06],["VE","Venezuela",8,31755435,2025,16.45,6.54,0.88],["AF","Afghanistan",3,49474805,2025,35.99,5.79,2.86],["BD","Bangladesh",3,174370536,2025,19.45,6.05,0.91],["BT","Bhutan",3,892877,2025,15.05,5.75,0.93],["LK","Sri Lanka",3,22050561,2025,14.38,7.65,0.22],["IN","India",3,1419316933,2025,15.91,8.7,0.72],["MV","Maldives",3,388858,2024,14.77,4.3,-0.24],["NP","Nepal",3,31334402,2025,16.66,5.62,0.66],["PK","Pakistan",3,257047044,2025,25.05,5.79,1.82]]};
 const YEAR = 365.2425*86400e3;
 /* language: saved choice, else the browser's, else English */
 function pickLang(){ let l=null; try{l=localStorage.getItem('pop-lang')}catch(e){}
@@ -251,15 +285,21 @@ const fmt = n => NF.n0.format(Math.round(n)), f1 = n => NF.n1.format(n), f2 = n 
 const fill = (s,o) => s.replace(/\{(\w+)\}/g,(m,k)=>o[k]);
 const fold = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/gi,'d').toLowerCase();
 
-const C = RAW.c.map((a,i)=>({i, iso:a[0], en:a[1], name:a[1], key:'', reg:a[2], p0:a[3], t0:Date.UTC(a[4],6,1), b:a[5], d:a[6], g:a[7], nat:+(a[5]-a[6]).toFixed(2)}));
+/* UN WPP gives population on 1 January and births and deaths per year; rates and growth are derived for the current year */
+const jan1 = y => Date.UTC(y,0,1), NY = WPP.w[1].length;
+const yearIx = t => Math.max(0,Math.min(NY-1,new Date(t).getUTCFullYear()-WPP.y0));
+const K = yearIx(Date.now());
+function derive(p,b,d){ const mid=(p[K]+p[K+1])/2||1, br=+(b[K]/mid*1000).toFixed(2), dr=+(d[K]/mid*1000).toFixed(2);
+  return {p, p0:p[K], b:br, d:dr, g:+((p[K+1]/(p[K]||1)-1)*100).toFixed(2), nat:+(br-dr).toFixed(2)} }
+const C = WPP.c.map((a,i)=>({i, iso:a[0], en:a[1], name:a[1], key:'', reg:a[2], ...derive(a[3],a[4],a[5])}));
 function nameCountries(){ let dn=null; try{dn=new Intl.DisplayNames([LANG],{type:'region'})}catch(e){}
   C.forEach(c=>{ let name=c.en==='Gaza, Gaza Strip'?T.gaza:c.en==='West Bank'?T.westBank:null;
     if(!name&&c.iso&&dn){try{name=dn.of(c.iso)}catch(e){}}
     if(!name||name===c.iso) name=(c.en&&c.en!=='none')?c.en:c.iso;
     c.name=name; c.key=fold(name+' '+c.en) }) }
 nameCountries();
-const W = {p0:RAW.w[0], t0:Date.UTC(RAW.w[1],6,1), b:RAW.w[2], d:RAW.w[3], g:RAW.w[4]};
-const popAt = (c,t) => c.p0*Math.pow(1+c.g/100,(t-c.t0)/YEAR);
+const W = derive(...WPP.w);
+const popAt = (c,t) => { const k=yearIx(t), y=WPP.y0+k; return c.p[k]+(c.p[k+1]-c.p[k])*(t-jan1(y))/(jan1(y+1)-jan1(y)) };
 const perSec = (c,rate,t) => popAt(c,t)*rate/1000/(YEAR/1000);
 const every = s => s<60 ? NF.second.format(s) : s<3600 ? NF.minute.format(s/60) : s<86400 ? NF.hour.format(s/3600) : NF.day.format(s/86400);
 
@@ -271,7 +311,7 @@ const odo = document.getElementById('odo');
 function setOdo(str){
   while(odo.children.length<str.length) odo.appendChild(document.createElement('span'));
   while(odo.children.length>str.length) odo.lastChild.remove();
-  for(let k=0;k<str.length;k++){const s=odo.children[k]; if(s.textContent!==str[k]){s.textContent=str[k]; s.className=/\d/.test(str[k])?'':'sep'}}
+  for(let k=0;k<str.length;k++){const s=odo.children[k]; if(s.textContent!==str[k]){s.textContent=str[k]; s.className=/\d/.test(str[k])?'':'sep'; if(!reduce&&!state.paused&&s.animate) s.animate([{transform:'translateY(-45%)',opacity:.15},{transform:'none',opacity:1}],{duration:240,easing:'ease-out'})}}
 }
 function tickWorld(){
   const t=Date.now();
@@ -317,81 +357,106 @@ function poisson(l){let k=0,p=Math.exp(-l),s=p,u=Math.random(); while(u>s&&k<12)
 setInterval(()=>{
   if(state.paused||reduce||document.hidden) return;
   const t=Date.now(), dt=.25;
-  for(let k=poisson(perSec(W,W.b,t)*dt);k--;) spark(sample(CB),'b');
-  for(let k=poisson(perSec(W,W.d,t)*dt);k--;) spark(sample(CD),'d');
+  for(let k=poisson(perSec(W,W.b,t)*dt);k--;) emit(sample(CB),'b');
+  for(let k=poisson(perSec(W,W.d,t)*dt);k--;) emit(sample(CD),'d');
 },250);
+const feed=document.getElementById('feed'); let lastFeed=0;
+function emit(c,kind){ spark(c,kind); const now=performance.now(); if(now-lastFeed<700) return; lastFeed=now;
+  const b=document.createElement('button'); b.type='button'; b.tabIndex=-1; b.className='ev '+kind;
+  b.innerHTML=`<i></i><span dir="ltr">${kind==='b'?'+1':'−1'}</span> <bdi></bdi>`; b.lastChild.textContent=c.name; b.onclick=()=>select(c,true);
+  feed.prepend(b); while(feed.children.length>6) feed.lastChild.remove() }
 const pauseBtn=document.getElementById('pause');
 if(reduce) pauseBtn.hidden=true;
-pauseBtn.onclick=()=>{state.paused=!state.paused; pauseBtn.setAttribute('aria-pressed',state.paused); pauseBtn.textContent=state.paused?T.resume:T.pause};
+pauseBtn.onclick=()=>{state.paused=!state.paused; pauseBtn.setAttribute('aria-pressed',state.paused); pauseBtn.textContent=state.paused?T.resume:T.pause; feed.textContent=''; document.body.classList.toggle('calm',state.paused); dirty=true};
 
 /* ---------- globe ---------- */
 const NUM2ISO={"004":"AF","008":"AL","012":"DZ","024":"AO","010":"AQ","032":"AR","051":"AM","036":"AU","040":"AT","031":"AZ","044":"BS","050":"BD","112":"BY","056":"BE","084":"BZ","204":"BJ","064":"BT","068":"BO","070":"BA","072":"BW","076":"BR","096":"BN","100":"BG","854":"BF","108":"BI","116":"KH","120":"CM","124":"CA","140":"CF","148":"TD","152":"CL","156":"CN","170":"CO","178":"CG","180":"CD","188":"CR","384":"CI","191":"HR","192":"CU","196":"CY","203":"CZ","208":"DK","262":"DJ","214":"DO","218":"EC","818":"EG","222":"SV","226":"GQ","232":"ER","233":"EE","231":"ET","238":"FK","242":"FJ","246":"FI","250":"FR","260":"TF","266":"GA","270":"GM","268":"GE","276":"DE","288":"GH","300":"GR","304":"GL","320":"GT","324":"GN","624":"GW","328":"GY","332":"HT","340":"HN","348":"HU","352":"IS","356":"IN","360":"ID","364":"IR","368":"IQ","372":"IE","376":"IL","380":"IT","388":"JM","392":"JP","400":"JO","398":"KZ","404":"KE","408":"KP","410":"KR","414":"KW","417":"KG","418":"LA","428":"LV","422":"LB","426":"LS","430":"LR","434":"LY","440":"LT","442":"LU","450":"MG","454":"MW","458":"MY","466":"ML","478":"MR","484":"MX","498":"MD","496":"MN","504":"MA","508":"MZ","104":"MM","516":"NA","524":"NP","528":"NL","540":"NC","554":"NZ","558":"NI","562":"NE","566":"NG","807":"MK","578":"NO","512":"OM","586":"PK","275":"PS","591":"PA","598":"PG","600":"PY","604":"PE","608":"PH","616":"PL","620":"PT","630":"PR","634":"QA","642":"RO","643":"RU","646":"RW","682":"SA","686":"SN","694":"SL","703":"SK","705":"SI","090":"SB","706":"SO","710":"ZA","724":"ES","144":"LK","729":"SD","740":"SR","748":"SZ","752":"SE","756":"CH","760":"SY","158":"TW","762":"TJ","834":"TZ","764":"TH","626":"TL","768":"TG","780":"TT","788":"TN","792":"TR","795":"TM","800":"UG","804":"UA","784":"AE","826":"GB","840":"US","858":"UY","860":"UZ","548":"VU","862":"VE","704":"VN","732":"EH","887":"YE","894":"ZM","716":"ZW","499":"ME","688":"RS","728":"SS"};
 const cvs=document.getElementById('globe'), ctx=cvs.getContext('2d');
 const proj=d3.geoOrthographic().clipAngle(90).precision(.5), path=d3.geoPath(proj,ctx), grat=d3.geoGraticule10();
 const byIso=new Map(C.filter(c=>c.iso).map(c=>[c.iso,c]));
-let feats=[], mapFailed=false, rot=[-60,-10,0], size=0, dpr=1, dirty=true, tween=null, lastSel=null, drag=null, userTook=false, sparkList=[];
+let feats=[], mapFailed=false, rot=[150,25,0], size=0, dpr=1, dirty=true, tween=null, lastSel=null, drag=null, userTook=false,
+    sparkList=[], ripples=[], hover=null, spin=0, intro0=performance.now();
 function resize(){size=cvs.clientWidth; dpr=Math.min(window.devicePixelRatio||1,2); cvs.width=cvs.height=Math.round(size*dpr); dirty=true}
 new ResizeObserver(resize).observe(cvs);
+const fxOn=()=>!state.paused&&!reduce, night=d3.geoCircle();
+/* where the sun is overhead right now: longitude from UTC time, latitude from the day of the year */
+function sunPos(){ const d=new Date(), doy=(d-Date.UTC(d.getUTCFullYear(),0,0))/864e5, h=d.getUTCHours()+d.getUTCMinutes()/60;
+  return [(12-h)*15, -23.44*Math.cos(2*Math.PI*(doy+10)/365)] }
 function draw(now){
-  const R=size/2-26, cx=size/2;
-  ctx.setTransform(dpr,0,0,dpr,0,0); ctx.clearRect(0,0,size,size);
+  const fx=fxOn(), k=fx?Math.min(1,(now-intro0)/1400):1, grow=1-Math.pow(1-k,3);
+  const R=(size/2-26)*(.7+.3*grow), cx=size/2, breathe=fx?.5+.5*Math.sin(now/1700):.4;
+  ctx.setTransform(dpr,0,0,dpr,0,0); ctx.clearRect(0,0,size,size); ctx.globalAlpha=grow;
   proj.translate([cx,cx]).scale(R).rotate(rot);
-  const glow=ctx.createRadialGradient(cx,cx,R*.92,cx,cx,R+26); glow.addColorStop(0,'rgba(92,200,255,.32)'); glow.addColorStop(1,'rgba(92,200,255,0)');
+  const glow=ctx.createRadialGradient(cx,cx,R*.92,cx,cx,R+26); glow.addColorStop(0,`rgba(92,200,255,${.22+.2*breathe})`); glow.addColorStop(1,'rgba(92,200,255,0)');
   ctx.fillStyle=glow; ctx.beginPath(); ctx.arc(cx,cx,R+26,0,7); ctx.fill();
   ctx.beginPath(); path({type:'Sphere'}); ctx.fillStyle='#0d1440'; ctx.fill();
   ctx.beginPath(); path(grat); ctx.strokeStyle=COL.hair; ctx.lineWidth=.5; ctx.stroke();
   for(const f of feats){
     const dim=state.reg>=0&&(!f.c||f.c.reg!==state.reg)&&f.c!==state.sel;
-    ctx.beginPath(); path(f); ctx.globalAlpha=dim?.16:1; ctx.fillStyle=f.c?f.col:'#232a55'; ctx.fill();
-    ctx.globalAlpha=1; ctx.strokeStyle=COL.paper; ctx.lineWidth=.6; ctx.stroke();
+    ctx.beginPath(); path(f); ctx.globalAlpha=(dim?.16:1)*grow; ctx.fillStyle=f.c?f.col:'#232a55'; ctx.fill();
+    ctx.globalAlpha=grow; ctx.strokeStyle=COL.paper; ctx.lineWidth=.6; ctx.stroke();
   }
-  const sf=state.sel.feat; if(sf){ctx.beginPath(); path(sf); ctx.strokeStyle=COL.mark; ctx.lineWidth=2.5; ctx.stroke()}
-  ctx.beginPath(); path({type:'Sphere'}); ctx.strokeStyle=COL.death; ctx.globalAlpha=.5; ctx.lineWidth=1; ctx.stroke(); ctx.globalAlpha=1;
-  const centre=[-rot[0],-rot[1]];
-  sparkList=sparkList.filter(s=>now-s.t0<900);
+  if(fx){ const [slon,slat]=sunPos(); night.center([slon+180,-slat]);
+    for(const [r,a] of [[89.5,.14],[83,.1],[76,.08]]){ctx.beginPath(); path(night.radius(r)()); ctx.fillStyle=`rgba(3,5,20,${a})`; ctx.fill()} }
+  const sf=state.sel.feat;
+  if(hover&&hover!==sf){ctx.beginPath(); path(hover); ctx.strokeStyle=COL.ink; ctx.lineWidth=1.6; ctx.stroke()}
+  if(sf){ctx.beginPath(); path(sf); ctx.strokeStyle=COL.mark; ctx.lineWidth=2.4+(fx?1.3*(.5+.5*Math.sin(now/320)):0);
+    ctx.shadowColor=COL.mark; ctx.shadowBlur=fx?12:0; ctx.stroke(); ctx.shadowBlur=0}
+  ctx.beginPath(); path({type:'Sphere'}); ctx.strokeStyle=COL.death; ctx.globalAlpha=.5*grow; ctx.lineWidth=1; ctx.stroke(); ctx.globalAlpha=1;
+  const centre=[-rot[0],-rot[1]], vis=ll=>d3.geoDistance(ll,centre)<1.5;
+  ripples=ripples.filter(r=>now-r.t0<1300);
+  for(const r of ripples){ if(now<r.t0||!vis(r.ll)) continue; const p=proj(r.ll), a=(now-r.t0)/1300;
+    ctx.globalAlpha=1-a; ctx.beginPath(); ctx.arc(p[0],p[1],6+a*54,0,7); ctx.strokeStyle=COL.mark; ctx.lineWidth=2.5*(1-a)+.5; ctx.stroke() }
+  sparkList=sparkList.filter(s=>now-s.t0<1000);
   for(const s of sparkList){
-    if(d3.geoDistance(s.ll,centre)>1.5) continue;
-    const p=proj(s.ll), a=(now-s.t0)/900; ctx.globalAlpha=1-a; ctx.beginPath(); ctx.arc(p[0],p[1],2+a*9,0,7);
-    if(s.kind==='b'){ctx.fillStyle=COL.birth; ctx.fill()} else {ctx.strokeStyle=COL.ink; ctx.lineWidth=1.5; ctx.stroke()}
+    if(!vis(s.ll)) continue;
+    const p=proj(s.ll), a=(now-s.t0)/1000; ctx.globalAlpha=1-a; ctx.beginPath(); ctx.arc(p[0],p[1],1.5+a*9,0,7);
+    if(s.kind==='b'){ctx.shadowColor=COL.birth; ctx.shadowBlur=10; ctx.fillStyle=COL.birth; ctx.fill(); ctx.shadowBlur=0}
+    else {ctx.strokeStyle=COL.ink; ctx.lineWidth=1.5; ctx.stroke()}
   }
   ctx.globalAlpha=1;
 }
 function frame(now){
-  if(tween){const k=Math.min(1,(now-tween.t0)/700), e=k*(2-k); rot=tween.from.map((v,i)=>v+(tween.to[i]-v)*e); if(k>=1)tween=null; dirty=true}
-  else if(!userTook&&!state.paused&&!reduce&&!drag){rot[0]+=.04; dirty=true}
-  if(sparkList.length) dirty=true;
-  if(dirty&&size){draw(now); dirty=false}
+  if(tween){const k=Math.min(1,(now-tween.t0)/tween.dur), e=1-Math.pow(1-k,3); rot=tween.from.map((v,i)=>v+(tween.to[i]-v)*e); if(k>=1)tween=null}
+  else if(Math.abs(spin)>.02&&!drag){rot[0]+=spin; spin*=.95}
+  else if(!userTook&&fxOn()&&!drag) rot[0]+=.04;
+  if(size&&(dirty||fxOn()||tween||Math.abs(spin)>.02||sparkList.length||ripples.length)){draw(now); dirty=false}
   requestAnimationFrame(frame);
 }
 function spark(c,kind){ if(c.feat) sparkList.push({ll:c.feat.cen,kind,t0:performance.now()}) }
 function paintPlot(){
   feats.forEach(f=>{if(f.c) f.col=colorOf(f.c)}); paintLegend();
-  if(state.sel!==lastSel){ if(lastSel) userTook=true; lastSel=state.sel; const f=state.sel.feat;
-    if(f){const to=[-f.cen[0],-f.cen[1]*.75,0]; const dl=(((to[0]-rot[0])%360)+540)%360-180; to[0]=rot[0]+dl; tween={from:rot.slice(),to,t0:performance.now()}}}
+  if(state.sel!==lastSel){ const first=!lastSel; if(!first) userTook=true; lastSel=state.sel; const f=state.sel.feat;
+    if(f){const to=[-f.cen[0],-f.cen[1]*.75,0]; const dl=(((to[0]-rot[0])%360)+540)%360-180; to[0]=rot[0]+dl; spin=0;
+      const dur=first&&!reduce?1900:700; tween={from:rot.slice(),to,t0:performance.now(),dur};
+      if(fxOn()) ripples.push({ll:f.cen,t0:performance.now()+dur-150}) }}
   dirty=true;
 }
-function pick(ev){
+function pickF(ev){
   const b=cvs.getBoundingClientRect(), x=ev.clientX-b.left, y=ev.clientY-b.top;
   if(Math.hypot(x-size/2,y-size/2)>proj.scale()) return null;
   const ll=proj.invert([x,y]); if(!ll) return null;
-  return feats.find(f=>f.c&&(state.reg<0||f.c.reg===state.reg)&&d3.geoContains(f,ll))?.c||null;
+  return feats.find(f=>f.c&&(state.reg<0||f.c.reg===state.reg)&&d3.geoContains(f,ll))||null;
 }
-cvs.addEventListener('pointerdown',ev=>{drag={x:ev.clientX,y:ev.clientY,rot:rot.slice(),moved:false}; tween=null; cvs.setPointerCapture(ev.pointerId); cvs.classList.add('drag')});
+cvs.addEventListener('pointerdown',ev=>{drag={x:ev.clientX,y:ev.clientY,lx:ev.clientX,v:0,rot:rot.slice(),moved:false}; tween=null; spin=0; cvs.setPointerCapture(ev.pointerId); cvs.classList.add('drag')});
 cvs.addEventListener('pointermove',ev=>{
   if(drag){const dx=ev.clientX-drag.x, dy=ev.clientY-drag.y, k=75/proj.scale();
-    if(Math.abs(dx)+Math.abs(dy)>4){drag.moved=true; userTook=true; hideTip()}
-    if(drag.moved){rot=[drag.rot[0]+dx*k,Math.max(-80,Math.min(80,drag.rot[1]-dy*k)),0]; dirty=true}
+    if(Math.abs(dx)+Math.abs(dy)>4){drag.moved=true; userTook=true; hover=null; hideTip()}
+    if(drag.moved){rot=[drag.rot[0]+dx*k,Math.max(-80,Math.min(80,drag.rot[1]-dy*k)),0]; drag.v=.6*drag.v+.4*(ev.clientX-drag.lx)*k; drag.lx=ev.clientX; dirty=true}
     return}
-  const c=pick(ev); if(c) showTip(c,ev); else hideTip();
+  const f=pickF(ev); if(f!==hover){hover=f; dirty=true; cvs.style.cursor=f?'pointer':''}
+  if(f) showTip(f.c,ev); else hideTip();
 });
-const endDrag=ev=>{ if(!drag) return; const moved=drag.moved; drag=null; cvs.classList.remove('drag'); if(!moved&&ev.type==='pointerup'){const c=pick(ev); if(c) select(c,true)} };
+const endDrag=ev=>{ if(!drag) return; const d=drag; drag=null; cvs.classList.remove('drag');
+  if(d.moved){ if(!reduce) spin=Math.max(-6,Math.min(6,d.v)) }
+  else if(ev.type==='pointerup'){const f=pickF(ev); if(f) select(f.c,true)} };
 cvs.addEventListener('pointerup',endDrag); cvs.addEventListener('pointercancel',endDrag);
-cvs.addEventListener('pointerleave',hideTip);
+cvs.addEventListener('pointerleave',()=>{hideTip(); if(hover){hover=null; dirty=true}});
 fetch('world.json').then(r=>r.json()).then(t=>{
   feats=topojson.feature(t,t.objects.countries).features;
   feats.forEach(f=>{f.cen=d3.geoCentroid(f); f.c=byIso.get(NUM2ISO[f.id])||null; if(f.c&&(!f.c.feat||d3.geoArea(f)>d3.geoArea(f.c.feat))) f.c.feat=f});
   C.find(c=>c.iso==='FR')?.feat && (C.find(c=>c.iso==='FR').feat.cen=[2.5,46.5]);
-  lastSel=null; paintPlot();
+  lastSel=null; intro0=performance.now(); paintPlot();
 }).catch(()=>{mapFailed=true; document.getElementById('plotSub').textContent=T.mapFail});
 resize(); requestAnimationFrame(frame);
 
@@ -416,7 +481,7 @@ function drawCard(){
       <dt>${T.birthsSince}</dt><dd class="num" id="cB">0</dd>
       <dt>${T.deathsSince}</dt><dd class="num" id="cD">0</dd>
       <dt>${T.growth}</dt><dd class="num">${c.g>0?'+':''}${f2(c.g)}%</dd>
-      <dt>${T.baseData}</dt><dd>${fill(T.est,{y:new Date(c.t0).getUTCFullYear()})}</dd>
+      <dt>${T.baseData}</dt><dd dir="ltr">UN WPP 2024 · ${WPP.y0+K}</dd>
     </dl>`;
   tickCard();
 }
@@ -498,9 +563,14 @@ function applyLang(l){
   document.getElementById('thN').textContent=T.nat+' ‰';
   const t=Date.now();
   document.getElementById('worldRates').textContent=fill(T.worldRates,{b:f1(W.b),d:f1(W.d),bs:f1(perSec(W,W.b,t)),ds:f1(perSec(W,W.d,t))});
-  sug.style.display='none'; paintLegend(); drawCard(); drawTable(); tickWorld();
+  sug.style.display='none'; feed.textContent=''; paintLegend(); drawCard(); drawTable(); tickWorld();
 }
 langSel.addEventListener('change',()=>{applyLang(langSel.value); try{localStorage.setItem('pop-lang',LANG)}catch(e){}});
+
+/* ---------- starfield ---------- */
+for(const [n,cls] of [[90,'a'],[60,'b']]){ const el=document.createElement('div'); el.className='stars '+cls; let sh=[];
+  for(let k=0;k<n;k++) sh.push(`${(Math.random()*100).toFixed(2)}vw ${(Math.random()*130).toFixed(2)}vh 0 ${Math.random()<.15?1:0}px rgba(238,240,255,${(.25+Math.random()*.6).toFixed(2)})`);
+  el.style.boxShadow=sh.join(','); document.body.prepend(el) }
 
 /* ---------- go ---------- */
 paintChips(); paintPlot(); applyLang(LANG);
