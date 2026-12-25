@@ -5,6 +5,8 @@
 Trang web trực quan hóa dân số thế giới, tỉ lệ sinh và tỉ lệ tử của 237 quốc gia và vùng lãnh thổ trên một quả địa cầu xoay được.
 
 - Bộ đếm dân số thế giới và từng nước chạy từng giây (nội suy từ số liệu của Liên Hợp Quốc, không phải số đếm thực).
+- Từ lúc bạn đến: dải đầu trang đếm từ 0 số người thêm trên Trái Đất kể từ khi mở trang (ca sinh trừ ca tử ước tính), kèm một thứ có quy mô tương đương (lớp học, xe buýt, ngôi làng, sân vận động…), số ca sinh ở nước đang xem, và nút tạo ảnh chia sẻ (vẽ ngay trên máy người dùng).
+- Nước hiển thị đầu tiên được đoán từ múi giờ của máy (không gửi đi đâu); không đoán được thì là Việt Nam.
 - Xổ số nơi sinh: "được sinh ra" ngẫu nhiên theo tỉ lệ số ca sinh của từng nước, kèm vài con số về cuộc đời ở đó.
 - Nhân loại ngay lúc này: ước tính thô số người đang ở ban ngày, ban đêm, giờ ngủ, đón bình minh (ngày đêm theo vị trí Mặt Trời; giờ giấc theo múi giờ chính thức, nước nhiều múi giờ chia dân số theo ước lượng).
 - Nghe dân số: mỗi ca sinh và tử ước tính phát ra một âm thanh, cho cả thế giới hoặc một nước.

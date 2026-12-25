@@ -38,6 +38,43 @@ button,input{font:inherit;color:inherit}
 .live i{width:9px;height:9px;border-radius:50%;background:var(--birth);animation:blink 1.2s infinite}
 @keyframes blink{50%{opacity:.25}}
 
+/* since you arrived: a count that starts at zero when the page opens */
+.arrive{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);border-bottom:1px solid var(--hair);background:radial-gradient(120% 160% at 0% 0%,rgba(255,209,102,.1),transparent 60%)}
+[dir=rtl] .arrive{background:radial-gradient(120% 160% at 100% 0%,rgba(255,209,102,.1),transparent 60%)}
+.arr-main{padding-block:16px 14px;padding-inline:0 24px;border-inline-end:1px solid var(--hair);min-width:0}
+.arr-main .eyebrow{color:var(--mark)}
+.arr-main .eyebrow .num{color:var(--muted);letter-spacing:0}
+.arr-big{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px}
+.arr-big b{font:900 clamp(44px,7.4vw,104px)/.95 var(--display);color:var(--mark);text-shadow:0 0 34px rgba(255,209,102,.4);font-variant-numeric:tabular-nums;unicode-bidi:isolate}
+.arr-big span{font:700 clamp(15px,1.8vw,22px)/1.25 var(--display)}
+.arr-bd{margin:8px 0 0;color:var(--muted);font-size:14px}
+.arr-bd b{color:var(--ink);font-weight:600}
+.arr-bd i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-inline-end:6px}
+.arr-bd .b{background:var(--birth)} .arr-bd .d{background:none;border:1.5px solid var(--ink)}
+.arr-bd span{display:inline-block;margin-inline-end:16px}
+.arr-side{padding-block:16px 14px;padding-inline:20px 0;display:flex;flex-direction:column;justify-content:center;gap:6px;min-width:0}
+.arr-side p{margin:0}
+.arr-as{font:700 clamp(15px,1.5vw,19px)/1.3 var(--display);min-height:1.3em}
+.arr-as.hit{animation:arrhit 1.1s ease-out}
+@keyframes arrhit{0%{color:var(--mark);transform:scale(1.06);text-shadow:0 0 22px rgba(255,209,102,.8)}100%{transform:none}}
+.arr-as{transform-origin:left center} [dir=rtl] .arr-as{transform-origin:right center}
+.arr-bar{height:4px;border-radius:2px;background:var(--hair);overflow:hidden}
+.arr-bar i{display:block;height:100%;width:0;background:var(--mark);border-radius:2px;transition:width .3s linear}
+.arr-next{display:flex;justify-content:space-between;gap:12px;color:var(--muted);font-size:12.5px}
+.arr-in{font-size:13.5px}
+.arr-act{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin-top:2px}
+.arr-act small{color:var(--muted);font-size:12px}
+.arr-act .chip{border-color:var(--mark);color:var(--mark)}
+.calm .arr-as.hit{animation:none} .calm .arr-bar i{transition:none}
+@media (prefers-reduced-motion:reduce){.arr-as.hit{animation:none}.arr-bar i{transition:none}}
+@media (max-width:920px){.arrive{grid-template-columns:minmax(0,1fr)}.arr-main{border-inline-end:0;padding-inline-end:0;padding-bottom:4px}.arr-side{padding-inline-start:0;padding-top:4px}}
+@media (max-width:600px){
+  .arr-main{padding-block:8px 2px}.arr-main .eyebrow{font-size:10.5px}
+  .arr-big b{font-size:44px}.arr-big span{font-size:14px}
+  .arr-bd{font-size:12.5px;margin-top:4px}.arr-bd span{margin-inline-end:10px}
+  .arr-side{padding-block:4px 8px;gap:4px}.arr-as{font-size:14px}.arr-in{font-size:12.5px}.arr-act small{display:none}
+}
+
 /* counter band */
 .band{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:0;border-bottom:1px solid var(--hair)}
 .world{padding-block:18px;padding-inline:0 24px;border-inline-end:1px solid var(--hair);min-width:0}
@@ -358,6 +395,21 @@ body.calm .heart.beat{animation:none}
     </div>
   </header>
 
+  <section class="arrive" aria-labelledby="arrH">
+    <div class="arr-main">
+      <p class="eyebrow"><span id="arrH" data-t="arrTitle"></span> · <span class="num" id="arrClock" dir="ltr"></span></p>
+      <div class="arr-big"><b id="arrN" dir="ltr">+0</b><span data-t="arrCap"></span></div>
+      <p class="arr-bd"><span><i class="b"></i><b id="arrB" dir="ltr">0</b> <span data-t="arrBorn"></span></span><span><i class="d"></i><b id="arrD" dir="ltr">0</b> <span data-t="arrDied"></span></span></p>
+    </div>
+    <div class="arr-side">
+      <p class="arr-as" id="arrAs"></p>
+      <div class="arr-bar" aria-hidden="true"><i id="arrBar"></i></div>
+      <p class="arr-next"><span id="arrNext"></span><span class="num" id="arrGoal" dir="ltr"></span></p>
+      <p class="arr-in" id="arrIn"></p>
+      <div class="arr-act"><button type="button" class="chip" id="arrShare"></button><small data-t="arrEst"></small></div>
+    </div>
+  </section>
+
   <section class="band">
     <div class="world">
       <p class="eyebrow" data-t="worldNow"></p>
@@ -566,7 +618,15 @@ const popAt = (c,t) => { const k=yearIx(t), y=WPP.y0+k; return c.p[k]+(c.p[k+1]-
 const perSec = (c,rate,t) => popAt(c,t)*rate/1000/(YEAR/1000);
 const every = s => s<60 ? NF.second.format(s) : s<3600 ? NF.minute.format(s/60) : s<86400 ? NF.hour.format(s/3600) : NF.day.format(s/86400);
 
-const state = {sel: C.find(c=>c.iso==='VN')||C[0], reg:-1, sort:'pop', dir:-1, paused:false};
+/* the country shown first: guessed from the device's time zone (never sent anywhere), else the browser's region, else Viet Nam */
+const ZONE_OLD={'Asia/Saigon':'Asia/Ho_Chi_Minh','Asia/Calcutta':'Asia/Kolkata','Asia/Katmandu':'Asia/Kathmandu','Asia/Rangoon':'Asia/Yangon','Asia/Dacca':'Asia/Dhaka','Europe/Kiev':'Europe/Kyiv','America/Buenos_Aires':'America/Argentina/Buenos_Aires'};
+function guessCountry(){
+  try{ let z=Intl.DateTimeFormat().resolvedOptions().timeZone; z=ZONE_OLD[z]||z; let best=null, bw=0;
+    for(const c of C){ const tz=WPP.tz[c.iso]; if(!tz) continue;
+      const w=typeof tz==='string'?+(tz===z):(tz.find(e=>e[0]===z)||[0,0])[1]; if(w*c.p0>bw){bw=w*c.p0; best=c} }
+    if(best) return best }catch(e){}
+  const m=/[-_]([A-Za-z]{2})\b/.exec(navigator.language||''); return m?C.find(c=>c.iso===m[1].toUpperCase()):null }
+const state = {sel: guessCountry()||C.find(c=>c.iso==='VN')||C[0], reg:-1, sort:'pop', dir:-1, paused:false};
 const T0 = Date.now();
 
 /* ---------- world counters ---------- */
@@ -582,7 +642,58 @@ function tickWorld(){
   const mid=new Date(); mid.setHours(0,0,0,0);
   const s=(t-mid)/1000, b=perSec(W,W.b,t)*s, d=perSec(W,W.d,t)*s;
   tBirth.textContent=fmt(b); tDeath.textContent=fmt(d); tNet.textContent='+'+fmt(b-d);
+  tickArrive(t);
 }
+
+/* ---------- since you arrived: births minus deaths estimated since the page opened, with something of the same size ---------- */
+const ARR=[25,50,180,500,1000,5000,20000,80000], aEl=id=>document.getElementById(id);
+const put=(id,v)=>{ const e=aEl(id); if(e.textContent!==v) e.textContent=v };
+let arrStep=-1, arrNow={n:0,s:0,step:-1};
+/* time on the page in round units, for the share card */
+const spent=s=>{ const u=s<90?['second',s]:s<5400?['minute',s/60]:['hour',s/3600], o={style:'unit',unit:u[0],unitDisplay:'long',maximumFractionDigits:u[0]==='hour'?1:0};
+  try{return new Intl.NumberFormat(LANG+'-u-nu-latn',o).format(Math.max(1,u[1]))}catch(e){return every(s)} };
+const clock=s=>{ const h=Math.floor(s/3600), m=Math.floor(s/60)%60, x=Math.floor(s)%60, pad=v=>String(v).padStart(2,'0'); return (h?h+':':'')+pad(m)+':'+pad(x) };
+function tickArrive(t){
+  const s=(t-T0)/1000, b=Math.floor(perSec(W,W.b,t)*s), d=Math.floor(perSec(W,W.d,t)*s), n=b-d, big=aEl('arrN'), txt=(n<0?'−':'+')+fmt(Math.abs(n));
+  put('arrClock',clock(s)); put('arrB',fmt(b)); put('arrD',fmt(d));
+  if(big.textContent!==txt){ big.textContent=txt; if(!reduce&&!state.paused&&big.animate) big.animate([{transform:'translateY(-5%)',opacity:.8},{transform:'none',opacity:1}],{duration:180,easing:'ease-out'}) }
+  let step=-1; while(step+1<ARR.length&&n>=ARR[step+1]) step++;
+  const as=aEl('arrAs'), lo=step<0?0:ARR[step], hi=ARR[step+1];
+  put('arrAs',step<0?'':fill(T.arrAs,{x:T.arrM[step]}));
+  if(step>arrStep&&step>=0&&s>1){ as.classList.remove('hit'); void as.offsetWidth; as.classList.add('hit') }
+  arrStep=step; arrNow={n,s,step};
+  aEl('arrBar').style.width=(hi?Math.max(0,Math.min(1,(n-lo)/(hi-lo)))*100:100)+'%';
+  put('arrNext',hi?fill(T.arrNext,{x:T.arrM[step+1]}):''); put('arrGoal',hi?fmt(Math.max(0,n))+' / '+fmt(hi):'');
+  const c=state.sel, rate=perSec(c,c.b,t), cb=Math.round(rate*s);
+  put('arrIn',cb>=1?fill(T.arrIn,{c:c.name,n:fmt(cb)}):rate>0?fill(T.arrInSlow,{c:c.name,t:every(1/rate)}):'');
+}
+/* the share card: a picture drawn on the device, handed to the system share sheet or saved as a file */
+function arrCard(){
+  const {n,s,step}=arrNow, w=1200, h=630, cv=document.createElement('canvas'), x=cv.getContext('2d'), rtl=!!T.rtl; cv.width=w; cv.height=h;
+  const fam=f=>getComputedStyle(document.documentElement).getPropertyValue(f).trim();
+  x.fillStyle=COL.paper; x.fillRect(0,0,w,h);
+  for(let i=0;i<140;i++){ x.globalAlpha=.15+.5*Math.random(); x.fillStyle=COL.ink; x.beginPath(); x.arc(Math.random()*w,Math.random()*h,Math.random()*1.4+.3,0,7); x.fill() } x.globalAlpha=1;
+  const gs=560, gx=rtl?-90:w-gs+90; if(cvs.width&&feats.length){ try{x.drawImage(cvs,gx,(h-gs)/2,gs,gs)}catch(e){} }
+  const sh=x.createLinearGradient(rtl?w:0,0,rtl?w*.25:w*.75,0); sh.addColorStop(0,COL.paper); sh.addColorStop(.62,COL.paper); sh.addColorStop(1,'rgba(10,15,44,0)'); x.fillStyle=sh; x.fillRect(0,0,w,h);
+  x.direction=rtl?'rtl':'ltr'; x.textAlign=rtl?'right':'left'; const tx=rtl?w-70:70, maxW=760;
+  const wrap=(text,font,y,lh,col)=>{ x.font=font; x.fillStyle=col; let line=''; for(const word of text.split(' ')){ const t2=line?line+' '+word:word; if(line&&x.measureText(t2).width>maxW){ x.fillText(line,tx,y); y+=lh; line=word } else line=t2 } x.fillText(line,tx,y); return y+lh };
+  x.font='900 26px '+fam('--display'); x.fillStyle=COL.ink; x.fillText(T.h1.toUpperCase(),tx,92);
+  let y=wrap(fill(T.arrCard,{t:spent(s)}),'500 34px '+fam('--body'),190,46,COL.ink);
+  x.font='900 150px '+fam('--display'); x.fillStyle=COL.mark; x.shadowColor='rgba(255,209,102,.45)'; x.shadowBlur=40; const big=(n<0?'−':'+')+fmt(Math.abs(n));
+  x.direction='ltr'; x.fillText(big,tx,y+110,maxW); x.shadowBlur=0; x.direction=rtl?'rtl':'ltr';
+  y=wrap(T.arrCap,'700 34px '+fam('--display'),y+170,44,COL.ink);
+  if(step>=0) y=wrap(fill(T.arrAs,{x:T.arrM[step]}),'500 30px '+fam('--body'),y+8,40,'#9aa3d0');
+  x.font='400 22px '+fam('--mono'); x.fillStyle='#9aa3d0'; x.direction='ltr'; x.fillText(location.host+location.pathname.replace(/\/$/,''),tx,h-74);
+  x.font='400 19px '+fam('--body'); x.direction=rtl?'rtl':'ltr'; x.fillText(T.arrEst,tx,h-42,maxW+300);
+  return cv }
+const arrBtn=aEl('arrShare');
+arrBtn.onclick=()=>{ const {n,s}=arrNow, text=fill(T.arrCard,{t:spent(s)})+' '+(n<0?'−':'+')+fmt(Math.abs(n))+' '+T.arrCap+'.', url=location.origin+location.pathname;
+  const said=k=>{ arrBtn.textContent=T[k]; setTimeout(()=>{arrBtn.textContent=T.arrShare},1800) };
+  const ready=document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve();
+  ready.then(()=>arrCard().toBlob(blob=>{ if(!blob) return;
+    const file=new File([blob],'population.png',{type:'image/png'});
+    if(navigator.canShare&&navigator.canShare({files:[file]})){ navigator.share({files:[file],text,url}).catch(()=>{}); return }
+    const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='population.png'; document.body.append(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),4000); said('arrSaved') },'image/png')) };
 
 
 /* ---------- colour by metric, tooltip, sampled births and deaths ---------- */
@@ -986,7 +1097,7 @@ function applyLang(l){
   chips.setAttribute('aria-label',T.region); metricsEl.setAttribute('aria-label',T.colorBy); sortsEl.setAttribute('aria-label',T.sortBy);
   chips.querySelectorAll('button').forEach(b=>{b.textContent=+b.dataset.r<0?T.all:REG[b.dataset.r]});
   metricsEl.querySelectorAll('button').forEach(b=>{b.textContent=T[METRICS[b.dataset.k].t]});
-  pauseBtn.textContent=state.paused?T.resume:T.pause;
+  pauseBtn.textContent=state.paused?T.resume:T.pause; arrBtn.textContent=T.arrShare;
   document.getElementById('thB').innerHTML=`<bdi>${T.death} ‰</bdi> ← → <bdi>${T.birth} ‰</bdi>`;
   document.getElementById('thN').textContent=T.nat+' ‰';
   const t=Date.now();
