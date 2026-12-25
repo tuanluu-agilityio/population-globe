@@ -498,6 +498,14 @@ body.calm .heart.beat{animation:none}
 
 .dotp{display:inline-block;width:7px;height:7px;border-radius:50%;background:#ffe2a0;box-shadow:0 0 6px #ffd166;margin-inline-end:6px}
 .legend .lg[hidden],#dotLg[hidden]{display:none}
+.gwrap{position:relative;max-width:640px;margin:0 auto}
+body.cine .gwrap{max-width:none}
+#globe.zoomed{touch-action:none;border-radius:22px}
+.zoomer{position:absolute;inset-block-end:10px;inset-inline-end:6px;display:flex;flex-direction:column;gap:6px}
+.zoomer button{width:38px;height:38px;display:grid;place-items:center;font:700 20px/1 var(--body);color:var(--ink);background:rgba(18,26,68,.86);border:1px solid var(--hair);border-radius:50%;cursor:pointer}
+.zoomer button:hover{border-color:var(--ink)}
+.zoomer button:disabled{opacity:.35;cursor:default}
+.zoomer button[hidden],body.cine .zoomer{display:none}
 /* ---------- layout: a sticky bar with the tabs, the live counters only on the home tab, the globe near the top,
    sections as cards; on phones the tabs are a bar at the bottom. Show mode (body.cine) keeps its own layout. ---------- */
 body:not(.cine) .sheet{padding-top:0}
@@ -648,7 +656,9 @@ body:not(.cine) .you{border-color:rgba(255,209,102,.35)}
       <div class="mrow"><span class="mut" data-t="colorBy"></span><div class="chips" id="metrics" role="group"></div></div>
       <div class="yrow"><label for="yr" data-t="gYear"></label><output id="yrOut" class="gyear" for="yr"></output><input type="range" id="yr" min="1950" max="2100" step="1" dir="ltr"><button type="button" class="chip" id="yrPlay" aria-pressed="false"></button><button type="button" class="chip" id="yrNow" data-t="yrNow" hidden></button></div>
       <p class="sub" id="yrNote" hidden></p>
-      <canvas id="globe" role="img"></canvas>
+      <div class="gwrap"><canvas id="globe" role="img"></canvas>
+        <div class="zoomer" id="zoomer"><button type="button" id="zIn">+</button><button type="button" id="zOut">−</button><button type="button" id="zReset" hidden><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8a5 5 0 1 0 1.600-3.700M3 2.500v2.800h2.800"/></svg></button></div>
+      </div>
       <div class="legend">
         <span dir="ltr" class="lg"><b id="lgLo"></b><span class="ramp" id="ramp"></span><b id="lgHi"></b></span>
         <span class="k" id="dotLg" hidden><span class="dotp"></span><span id="dotLgT"></span></span>
@@ -1032,7 +1042,7 @@ function dotsFor(c,n){ const D=c.dots||(c.dots={n:0,l:[],cp:[],sp:[]}); if(D.n>=
 let dotSum={k:null,n:0};
 function dotCount(c){ return Math.round(dotPop(c)/1e6) }
 function paintDotLegend(){ const k=(state.year??'now')+LANG; if(dotSum.k!==k){ dotSum={k,n:C.reduce((s,c)=>s+(c.feat?dotCount(c):0),0)} } put('dotLgT',fill(T.dotLegend,{n:fmt(dotSum.n)})) }
-function drawDots(cx,R,grow,now,fx){ const dl=rot[0]*Math.PI/180, dp=rot[1]*Math.PI/180, cd=Math.cos(dp), sd=Math.sin(dp), s=Math.max(1.5,R/170), h=s/2;
+function drawDots(cx,R,grow,now,fx){ const dl=rot[0]*Math.PI/180, dp=rot[1]*Math.PI/180, cd=Math.cos(dp), sd=Math.sin(dp), s=Math.max(1.5,R/zoom/170)*Math.sqrt(zoom), h=s/2;
   for(const c of C){ if(!c.feat) continue; const n=dotCount(c); if(!n) continue; const D=dotsFor(c,n), sel=c===state.sel, dim=state.reg>=0&&c.reg!==state.reg&&!sel;
     ctx.globalAlpha=(dim?.12:sel?1:.85)*grow; ctx.fillStyle=sel?'#ffffff':'#ffd98a';
     for(let i=0,m=Math.min(n,D.n);i<m;i++){ const l=D.l[i]+dl, x=Math.cos(l)*D.cp[i], z=x*cd-D.sp[i]*sd; if(z<.04) continue;
@@ -1043,9 +1053,16 @@ function drawDots(cx,R,grow,now,fx){ const dl=rot[0]*Math.PI/180, dp=rot[1]*Math
   ctx.globalAlpha=grow }
 /* scatter the dots in small slices after the map loads, so switching to the dot view is instant */
 function warmDots(){ let i=0; (function step(){ const t=performance.now(); while(i<C.length&&performance.now()-t<10){ const c=C[i++]; if(c.feat) dotsFor(c,Math.round(Math.max(popAt(c,Date.now()),racePop(c,2060),racePop(c,2100))/1e6)) } if(i<C.length) setTimeout(step,40) })() }
+/* ---------- zoom: buttons, pinch with two fingers, Ctrl + wheel (a trackpad pinch), double click ---------- */
+let zoom=1, zAnim=0;
+const ZMAX=8;
+function setZoom(z){ zoom=Math.max(1,Math.min(ZMAX,z)); if(zoom<1.02) zoom=1; cvs.classList.toggle('zoomed',zoom>1);
+  const g=id=>document.getElementById(id); g('zIn').disabled=zoom>=ZMAX; g('zOut').disabled=zoom<=1; g('zReset').hidden=zoom<=1; dirty=true }
+function zoomTo(z){ z=Math.max(1,Math.min(ZMAX,z)); cancelAnimationFrame(zAnim); if(reduce) return setZoom(z);
+  const from=zoom, t0=performance.now(); (function step(now){ const k=Math.min(1,(now-t0)/260), e=1-Math.pow(1-k,3); setZoom(from+(z-from)*e); if(k<1) zAnim=requestAnimationFrame(step) })(t0) }
 function draw(now){
   const fx=fxOn(), k=fx?Math.min(1,(now-intro0)/1400):1, grow=1-Math.pow(1-k,3);
-  const R=(size/2-26)*(.7+.3*grow), cx=size/2, breathe=fx?.5+.5*Math.sin(now/1700):.4;
+  const R=(size/2-26)*(.7+.3*grow)*zoom, cx=size/2, breathe=fx?.5+.5*Math.sin(now/1700):.4;
   ctx.setTransform(dpr,0,0,dpr,0,0); ctx.clearRect(0,0,size,size); ctx.globalAlpha=grow;
   proj.translate([cx,cx]).scale(R).rotate(rot);
   const glow=ctx.createRadialGradient(cx,cx,R*.92,cx,cx,R+26); glow.addColorStop(0,`rgba(92,200,255,${.22+.2*breathe})`); glow.addColorStop(1,'rgba(92,200,255,0)');
@@ -1056,7 +1073,7 @@ function draw(now){
   for(const f of feats){
     const dim=state.reg>=0&&(!f.c||f.c.reg!==state.reg)&&f.c!==state.sel;
     ctx.beginPath(); path(f); ctx.globalAlpha=(dim?.16:1)*grow; ctx.fillStyle=dotsOn?'#141b4c':f.c?f.col:'#232a55'; ctx.fill();
-    ctx.globalAlpha=grow; ctx.strokeStyle=COL.paper; ctx.lineWidth=.6; ctx.stroke();
+    ctx.globalAlpha=grow; ctx.strokeStyle=dotsOn?'#2c3676':COL.paper; ctx.lineWidth=.6; ctx.stroke();
   }
   if(fx){ const [slon,slat]=sunPos(); night.center([slon+180,-slat]);
     for(const [r,a] of [[89.5,.14],[83,.1],[76,.08]]){ctx.beginPath(); path(night.radius(r)()); ctx.fillStyle=`rgba(3,5,20,${a})`; ctx.fill()} }
@@ -1086,7 +1103,7 @@ function draw(now){
 function frame(now){
   if(tween){const k=Math.min(1,(now-tween.t0)/tween.dur), e=1-Math.pow(1-k,3); rot=tween.from.map((v,i)=>v+(tween.to[i]-v)*e); if(k>=1)tween=null}
   else if(Math.abs(spin)>.02&&!drag){rot[0]+=spin; spin*=.95}
-  else if(!userTook&&fxOn()&&!drag) rot[0]+=.04;
+  else if(!userTook&&fxOn()&&!drag&&zoom===1) rot[0]+=.04;
   if(size&&(dirty||fxOn()||tween||Math.abs(spin)>.02||sparkList.length||ripples.length)){draw(now); dirty=false}
   requestAnimationFrame(frame);
 }
@@ -1105,7 +1122,7 @@ function pickF(ev){
   const ll=proj.invert([x,y]); if(!ll) return null;
   return feats.find(f=>f.c&&(state.reg<0||f.c.reg===state.reg)&&d3.geoContains(f,ll))||null;
 }
-cvs.addEventListener('pointerdown',ev=>{drag={x:ev.clientX,y:ev.clientY,lx:ev.clientX,v:0,rot:rot.slice(),moved:false}; tween=null; spin=0; cvs.setPointerCapture(ev.pointerId); cvs.classList.add('drag')});
+cvs.addEventListener('pointerdown',ev=>{drag={x:ev.clientX,y:ev.clientY,lx:ev.clientX,v:0,rot:rot.slice(),moved:false}; tween=null; spin=0; try{cvs.setPointerCapture(ev.pointerId)}catch(e){} cvs.classList.add('drag')});
 cvs.addEventListener('pointermove',ev=>{
   if(drag){const dx=ev.clientX-drag.x, dy=ev.clientY-drag.y, k=75/proj.scale();
     if(Math.abs(dx)+Math.abs(dy)>4){drag.moved=true; userTook=true; hover=null; hideTip()}
@@ -1118,6 +1135,14 @@ const endDrag=ev=>{ if(!drag) return; const d=drag; drag=null; cvs.classList.rem
   if(d.moved){ if(!reduce) spin=Math.max(-6,Math.min(6,d.v)) }
   else if(ev.type==='pointerup'){const f=pickF(ev); if(f) select(f.c,true)} };
 cvs.addEventListener('pointerup',endDrag); cvs.addEventListener('pointercancel',endDrag);
+{ const pts=new Map(); let pinch=null; const gap=()=>{ const [a,b]=[...pts.values()]; return Math.hypot(a.x-b.x,a.y-b.y)||1 };
+  cvs.addEventListener('pointerdown',ev=>{ pts.set(ev.pointerId,{x:ev.clientX,y:ev.clientY}); if(pts.size===2){ drag=null; cvs.classList.remove('drag'); userTook=true; pinch={d:gap(),z:zoom} } });
+  cvs.addEventListener('pointermove',ev=>{ if(!pts.has(ev.pointerId)) return; pts.set(ev.pointerId,{x:ev.clientX,y:ev.clientY}); if(pinch&&pts.size>=2){ drag=null; setZoom(pinch.z*gap()/pinch.d) } });
+  const up=ev=>{ pts.delete(ev.pointerId); if(pts.size<2) pinch=null };
+  cvs.addEventListener('pointerup',up); cvs.addEventListener('pointercancel',up);
+  cvs.addEventListener('wheel',ev=>{ if(!ev.ctrlKey&&!ev.metaKey) return; ev.preventDefault(); userTook=true; setZoom(zoom*Math.exp(-Math.max(-30,Math.min(30,ev.deltaY))*.012)) },{passive:false});
+  cvs.addEventListener('dblclick',ev=>{ const b=cvs.getBoundingClientRect(), ll=proj.invert([ev.clientX-b.left,ev.clientY-b.top]); userTook=true; if(ll&&isFinite(ll[0])) turnTo(ll,400); zoomTo(zoom*1.8) });
+  document.getElementById('zIn').onclick=()=>{ userTook=true; zoomTo(zoom*1.6) }; document.getElementById('zOut').onclick=()=>zoomTo(zoom/1.6); document.getElementById('zReset').onclick=()=>zoomTo(1); setZoom(1); }
 cvs.addEventListener('pointerleave',()=>{hideTip(); if(hover){hover=null; dirty=true}});
 fetch('world.json').then(r=>r.json()).then(t=>{
   feats=topojson.feature(t,t.objects.countries).features;
@@ -1393,7 +1418,7 @@ function applyLang(l){
   chips.setAttribute('aria-label',T.region); metricsEl.setAttribute('aria-label',T.colorBy); sortsEl.setAttribute('aria-label',T.sortBy);
   chips.querySelectorAll('button').forEach(b=>{b.textContent=+b.dataset.r<0?T.all:REG[b.dataset.r]});
   metricsEl.querySelectorAll('button').forEach(b=>{b.textContent=T[METRICS[b.dataset.k].t]});
-  pauseBtn.textContent=state.paused?T.resume:T.pause; arrBtn.textContent=T.arrShare; document.getElementById('who').placeholder=T.meNameOpt; paintInvite(); document.getElementById('cineBtn').setAttribute('aria-label',T.cine);
+  pauseBtn.textContent=state.paused?T.resume:T.pause; arrBtn.textContent=T.arrShare; document.getElementById('who').placeholder=T.meNameOpt; paintInvite(); [['zIn','zoomIn'],['zOut','zoomOut'],['zReset','zoomReset']].forEach(([i,k])=>{ const b=document.getElementById(i); b.title=T[k]; b.setAttribute('aria-label',T[k]) }); document.getElementById('cineBtn').setAttribute('aria-label',T.cine);
   document.getElementById('thB').innerHTML=`<bdi>${T.death} ‰</bdi> ← → <bdi>${T.birth} ‰</bdi>`;
   document.getElementById('thN').textContent=T.nat+' ‰';
   const t=Date.now();
@@ -1437,7 +1462,7 @@ function raceEvents(){ if(raceEv) return raceEv; raceEv=[]; let lead=null, seen=
     if(H.p[y-H.y0]>H.p[peak]) peak=y-H.y0 }
   if(peak<150) raceEv.push({y:H.y0+peak,k:'peak'}); raceEv.sort((a,b)=>a.y-b.y); return raceEv }
 const raceSay=e=>e.k==='lead'?fill(T.raceLead,{y:e.y,a:e.a.name,b:e.b.name}):e.k==='in'?fill(T.raceIn,{y:e.y,a:e.a.name}):fill(T.racePeak,{y:e.y,p:compact(H.p[e.y-H.y0])});
-function turnTo(ll,dur){ if(!ll) return; const to=[-ll[0],-ll[1]*.75,0]; to[0]=rot[0]+((((to[0]-rot[0])%360)+540)%360-180); userTook=true; spin=0; tween={from:rot.slice(),to,t0:performance.now(),dur} }
+function turnTo(ll,dur){ if(!ll) return; const to=[-ll[0],Math.max(-80,Math.min(80,-ll[1]*(zoom>1?1:.75))),0]; to[0]=rot[0]+((((to[0]-rot[0])%360)+540)%360-180); userTook=true; spin=0; tween={from:rot.slice(),to,t0:performance.now(),dur} }
 function paintRace(){ if(tab!=='race') return;
   const y=raceYear(), all=raceOrder(y), max=all[0][1], me=state.sel, mi=all.findIndex(e=>e[0]===me), show=all.slice(0,10).map((e,i)=>[e[0],e[1],i,i]);
   if(mi>=10) show.push([me,all[mi][1],mi,10.4]);
@@ -1510,7 +1535,7 @@ function paintCine(){ if(!cine) return; const c=state.sel, cap=document.getEleme
   document.getElementById('cineSnd').textContent=sndOn?T.sndStop:T.sndPlay }
 const cineZoom=()=>{ if(cine) document.body.style.setProperty('--cz',Math.max(1,Math.min(innerWidth/1320,innerHeight/820)).toFixed(3)) };
 addEventListener('resize',cineZoom);
-function setCine(on){ if(on===cine) return; cine=on; document.body.classList.toggle('cine',on); clearInterval(cineTimer); cineZoom();
+function setCine(on){ if(on===cine) return; cine=on; if(on) setZoom(1); document.body.classList.toggle('cine',on); clearInterval(cineTimer); cineZoom();
   if(on){ cineBack=state.sel; showTab('globe',true); stopYear(); if(state.year!=null) setGlobeYear(null);
     const el=document.documentElement; try{ const p=el.requestFullscreen&&el.requestFullscreen(); if(p&&p.catch) p.catch(()=>{}) }catch(e){}
     try{ navigator.wakeLock&&navigator.wakeLock.request('screen').then(l=>{cineLock=l},()=>{}) }catch(e){}
