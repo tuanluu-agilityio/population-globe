@@ -5,6 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Địa cầu dân số</title>
 <meta name="claude:search" content="Quả địa cầu tương tác tô màu 229 quốc gia theo tỉ lệ sinh, tỉ lệ tử hoặc tăng tự nhiên, kèm bộ đếm dân số thế giới chạy theo thời gian thực. Kéo để xoay, bấm một nước để xem chi tiết, có bảng xếp hạng tìm kiếm và sắp xếp được. Số liệu theo UN World Population Prospects 2024. Giao diện có 11 ngôn ngữ, gồm tiếng Việt, Anh, Trung, Hindi, Tây Ban Nha, Pháp, Ả Rập, Bengal, Bồ Đào Nha, Nga và Urdu. Nền chàm đậm kiểu cung thiên văn. World population globe, birth and death rates by country.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<meta name="theme-color" content="#0a0f2c">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Unbounded:wght@700;900&family=JetBrains+Mono:wght@400;600&family=Noto+Sans:wght@400;600;700&family=Noto+Sans+Arabic:wght@400;600;700&family=Noto+Sans+Bengali:wght@400;600;700&family=Noto+Sans+SC:wght@400;700&display=swap" rel="stylesheet">
 <style>
@@ -248,6 +252,36 @@ tbody tr{transition:background-color .15s}
 .tabs{display:flex;gap:6px;position:sticky;top:0;z-index:15;background:var(--paper);padding:10px 0;border-bottom:1px solid var(--hair)}
 .tabs button{flex:1;max-width:240px;font:700 14px var(--body);color:var(--muted);background:none;border:1px solid var(--hair);border-radius:999px;padding:10px 12px;cursor:pointer}
 .tabs button[aria-selected="true"]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+/* phones: compact header and counters so the content starts on the first screen */
+@media (max-width:600px){
+  .sheet{padding-top:10px}
+  .mast{align-items:center;gap:6px 10px;padding-bottom:6px;flex-wrap:nowrap}
+  .mast h1{font-size:17px;min-width:0}
+  .mast .side{flex:none;align-items:flex-end}
+  .mast .side p{display:none}
+  #lang{font-size:12px;padding:3px 8px;max-width:120px}
+  .world{padding-block:8px}
+  .world .eyebrow{font-size:10.5px;margin:0}
+  .world small{display:none}
+  .odo{font-size:clamp(24px,7.6vw,34px)}
+  .today{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:auto}
+  .today div{flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:2px;padding:6px 4px;border-bottom:0}
+  .today .lab{font-size:11px;line-height:1.3;gap:5px;align-items:flex-start}
+  .today .lab small{display:none}
+  .today .sw{width:8px;height:8px;margin-top:3px}
+  .today .val{font-size:14px}
+  .tabs{padding:6px 0}
+  .tabs button{font-size:13px;padding:7px 6px}
+  .controls{padding:8px 0;gap:8px;flex-wrap:nowrap;flex-direction:column;align-items:stretch}
+  .search{flex:none;max-width:none}
+  .search input{padding-block:6px}
+  #chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+  #chips .chip{flex:none}
+  .nowgrid{gap:8px}
+  .nowgrid>div{min-width:0;padding:10px}
+  .nowgrid b{font-size:18px;overflow-wrap:anywhere}
+}
+@media (max-width:360px){.nowgrid,.nowgrid.three{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
