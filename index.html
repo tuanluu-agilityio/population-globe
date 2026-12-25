@@ -532,7 +532,7 @@ body:not(.cine) .arr-big{margin:0}
 body:not(.cine) .arr-big b{font-size:clamp(26px,3vw,38px);line-height:1}
 body:not(.cine) .arr-big span{font-size:14px}
 body:not(.cine) .arr-bd{margin:0;font-size:13px}
-body:not(.cine) .arr-side{flex:1;min-width:240px;display:flex;flex-direction:row;align-items:center;justify-content:flex-end;gap:12px;padding:0}
+body:not(.cine) .arr-side{flex:1 1 380px;min-width:0;display:flex;flex-direction:row;align-items:center;justify-content:flex-end;gap:12px;padding:0}
 body:not(.cine) .arr-as{margin:0;font-size:13.5px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 body:not(.cine) .arr-bar,body:not(.cine) .arr-next,body:not(.cine) .arr-in,body:not(.cine) .arr-act small{display:none}
 body:not(.cine) .arr-act{margin:0;flex:none}
@@ -547,8 +547,10 @@ body:not(.cine) .lot{order:5}
 body:not(.cine) .plot>h2{display:none}
 body:not(.cine) .plot{display:flex;flex-wrap:wrap;align-items:center;gap:0 20px}
 body:not(.cine) .plot>*{flex:0 0 100%;min-width:0;order:2}
-body:not(.cine) .plot>.mrow{flex:0 1 auto;order:0;margin-block:10px 6px}
-body:not(.cine) .plot>.yrow{flex:1 1 320px;order:0;margin-block:10px 6px}
+body:not(.cine) .plot>.mrow{order:0;margin-block:12px 4px}
+body:not(.cine) .plot>.yrow{order:0;margin-block:4px 8px;flex-wrap:nowrap}
+body:not(.cine) .plot>.yrow button{flex:none;white-space:nowrap}
+body:not(.cine) .plot>.yrow input[type=range]{max-width:none}
 body:not(.cine) .plot>#yrNote{order:1}
 body:not(.cine) .plot>#plotSub{order:3;margin-top:10px}
 body:not(.cine) .controls{flex-wrap:nowrap;min-width:0}
@@ -565,6 +567,7 @@ body:not(.cine) .you{border-color:rgba(255,209,102,.35)}
   body:not(.cine) .today .lab small{display:none}
 }
 @media (max-width:480px){.mini{display:none!important}}
+@media (max-width:600px){ body:not(.cine) .today{gap:8px} body:not(.cine) .today .val{font-size:clamp(14px,4.6vw,20px)} }
 @media (max-width:1180px){
   .mast h1{font-size:15px}
   .tabs button{padding:8px 10px}
