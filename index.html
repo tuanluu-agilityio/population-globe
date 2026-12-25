@@ -107,6 +107,26 @@ button,input{font:inherit;color:inherit}
 .calm .rbars li,.calm .rbars .tr i{transition:none}
 @media (prefers-reduced-motion:reduce){.rbars li,.rbars .tr i{transition:none}}
 @media (max-width:920px){.main.racing{grid-template-columns:minmax(0,1fr)}.main.racing .race{order:-1;padding-inline-start:0;border-bottom:1px solid var(--hair)}}
+/* the world in your lifetime: a short film in show mode, the globe on one side and the story on the other */
+.filmgo{margin-inline-start:14px;padding:10px 22px;font-size:15px;vertical-align:middle}
+#filmHint{margin:8px 0 0;color:var(--mark);min-height:0}
+.filmbox{display:none}
+body.film .filmbox{display:flex;flex-direction:column;justify-content:center;gap:14px;grid-area:1/1/5/2;min-width:0;zoom:var(--cz,1);cursor:pointer}
+body.film .arrive,body.film .band,body.film .cinecap,body.film .feed{display:none!important}
+.fyear{font:900 clamp(56px,9vw,128px)/.95 var(--display);color:var(--mark);text-shadow:0 0 34px rgba(255,209,102,.4);font-variant-numeric:tabular-nums}
+.fline{margin:0;font:700 clamp(20px,2.5vw,34px)/1.3 var(--display);min-height:1.3em}
+.fline.two{font:500 clamp(17px,1.9vw,26px)/1.4 var(--body);color:var(--muted);min-height:2.8em}
+.fline.in{animation:fin .7s ease-out}
+@keyframes fin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.fend{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.fdots{display:flex;gap:8px;margin-top:6px}
+.fdots button{width:34px;height:14px;padding:5px 0;background:none;border:0;cursor:pointer}
+.fdots button::before{content:"";display:block;height:4px;border-radius:2px;background:var(--hair)}
+.fdots button[aria-current="true"]::before{background:var(--mark)}
+.calm .fline.in{animation:none}
+@media (prefers-reduced-motion:reduce){.fline.in{animation:none}}
+@media (max-width:600px){.filmgo{margin:10px 0 0;width:100%}}
+@media (max-aspect-ratio:1/1){ body.film .filmbox{grid-area:1/1/3/2;justify-content:flex-start;padding-top:7vh} body.film .fline.two{min-height:4.2em} }
 /* show mode: the globe and the counters fill the screen */
 .mtools{display:flex;align-items:center;gap:8px}
 .cinego{display:inline-flex;align-items:center;gap:7px;border-color:var(--mark);color:var(--mark);padding:6px 14px;box-shadow:0 0 14px rgba(255,209,102,.25)}
@@ -117,7 +137,7 @@ body.cine .arrive,body.cine .band,body.cine .cinecap,body.cine .feed,body.cine .
 .cinecap,.cinebar{display:none}
 body.cine{overflow:hidden}
 body.cine .sheet{position:fixed;inset:0;z-index:60;max-width:none;margin:0;padding:3vmin 4vmin;background:var(--paper);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:1fr auto auto 1fr;column-gap:4vmin;overflow:hidden}
-body.cine .sheet>*:not(.arrive):not(.band):not(.main):not(.cinebar):not(.stars){display:none}
+body.cine .sheet>*:not(.arrive):not(.band):not(.main):not(.cinebar):not(.filmbox):not(.stars){display:none}
 body.cine .arrive{grid-area:2/1;grid-template-columns:minmax(0,1fr);border:0;background:none}
 body.cine .band{grid-area:3/1;grid-template-columns:minmax(0,1fr);border:0}
 body.cine .main{grid-area:1/2/5/3;grid-template-columns:minmax(0,1fr);border:0;align-self:center}
@@ -541,6 +561,29 @@ body.calm .heart.beat{animation:none}
     </aside>
   </section>
 
+  <section data-panel="explore" class="extra" aria-labelledby="meH">
+    <h2 class="h2" id="meH" data-t="meTitle"></h2>
+    <p class="sub" data-t="meSub"></p>
+    <label class="medate"><span data-t="meDate"></span> <input type="date" id="dob" min="1950-01-01"></label>
+    <button type="button" class="born filmgo" id="filmGo" data-t="filmGo"></button>
+    <p class="sub" id="filmHint" role="status"></p>
+    <div class="nowgrid three" id="meOut" hidden><div><b id="meB"></b><span id="meBl"></span></div><div><b id="meP"></b><span id="mePl"></span></div><div><b id="meD"></b><span id="meDl"></span></div></div>
+    <p class="nowline" id="meMed"></p>
+    <div class="merank" id="meRank" hidden>
+      <div class="arr-big"><b id="mePct" dir="ltr"></b><span data-t="mePctCap"></span></div>
+      <div class="mestrip" aria-hidden="true"><i id="meFill"></i><b id="meYou"></b></div>
+      <div class="meticks" aria-hidden="true"><span>0%</span><span>50%</span><span>100%</span></div>
+      <p class="nowline" id="meLine"></p>
+      <p class="nowline" id="meHalf"></p>
+      <div class="arr-act"><button type="button" class="chip" id="meShare" data-t="meShare"></button><small data-t="meNote"></small></div>
+    </div>
+    <div id="twin" hidden>
+      <p class="eyebrow hourt" data-t="twTitle"></p>
+      <div class="nowgrid two"><div><b id="twD"></b><span data-t="twDay"></span></div><div><b id="twS"></b><span data-t="twSec"></span></div></div>
+      <p class="nowline" id="twW"></p>
+    </div>
+  </section>
+
   <section data-panel="explore" class="humanity" aria-labelledby="nowH">
     <h2 class="h2" id="nowH" data-t="nowTitle"></h2>
     <p class="sub" data-t="nowSub"></p>
@@ -565,27 +608,6 @@ body.calm .heart.beat{animation:none}
       <div class="eq" id="eq" dir="ltr" aria-hidden="true"></div>
     </div>
     <p class="sub" data-t="sndKey"></p>
-  </section>
-
-  <section data-panel="explore" class="extra" aria-labelledby="meH">
-    <h2 class="h2" id="meH" data-t="meTitle"></h2>
-    <p class="sub" data-t="meSub"></p>
-    <label class="medate"><span data-t="meDate"></span> <input type="date" id="dob" min="1950-01-01"></label>
-    <div class="nowgrid three" id="meOut" hidden><div><b id="meB"></b><span id="meBl"></span></div><div><b id="meP"></b><span id="mePl"></span></div><div><b id="meD"></b><span id="meDl"></span></div></div>
-    <p class="nowline" id="meMed"></p>
-    <div class="merank" id="meRank" hidden>
-      <div class="arr-big"><b id="mePct" dir="ltr"></b><span data-t="mePctCap"></span></div>
-      <div class="mestrip" aria-hidden="true"><i id="meFill"></i><b id="meYou"></b></div>
-      <div class="meticks" aria-hidden="true"><span>0%</span><span>50%</span><span>100%</span></div>
-      <p class="nowline" id="meLine"></p>
-      <p class="nowline" id="meHalf"></p>
-      <div class="arr-act"><button type="button" class="chip" id="meShare" data-t="meShare"></button><small data-t="meNote"></small></div>
-    </div>
-    <div id="twin" hidden>
-      <p class="eyebrow hourt" data-t="twTitle"></p>
-      <div class="nowgrid two"><div><b id="twD"></b><span data-t="twDay"></span></div><div><b id="twS"></b><span data-t="twSec"></span></div></div>
-      <p class="nowline" id="twW"></p>
-    </div>
   </section>
 
   <section data-panel="explore" class="extra" aria-labelledby="hbH">
@@ -659,6 +681,13 @@ body.calm .heart.beat{animation:none}
       </table>
     </div>
     <p class="foot" data-t="foot"></p>
+  </section>
+  <section class="filmbox" id="filmBox" aria-labelledby="filmH">
+    <p class="eyebrow" id="filmH" data-t="filmTitle"></p>
+    <div class="fyear" id="filmY" dir="ltr"></div>
+    <div aria-live="polite"><p class="fline" id="filmA"></p><p class="fline two" id="filmB"></p></div>
+    <div class="fend" id="filmEnd" hidden><button type="button" class="born" id="filmAgain" data-t="filmAgain"></button><button type="button" class="chip" id="filmShare" data-t="filmShare"></button></div>
+    <div class="fdots" id="filmDots"></div>
   </section>
   <div class="cinebar" id="cineBar"><button type="button" class="chip" id="cineSnd"></button><button type="button" class="chip" id="cineExit" data-t="cineExit"></button></div>
 </div>
@@ -1112,7 +1141,7 @@ const dob=document.getElementById('dob'), H=WPP.hist;
 dob.max=new Date().toISOString().slice(0,10);
 function tickMe(){
   const v=dob.value, t0=Date.parse(v+'T00:00:00Z'), now=Date.now(), out=document.getElementById('meOut'), med=document.getElementById('meMed');
-  if(!v||!(t0>=Date.UTC(1950,0,1))||t0>now){out.hidden=true; twin.hidden=true; meRank.hidden=true; med.textContent=''; paintHeart(); return}
+  if(!v||!(t0>=Date.UTC(1950,0,1))||t0>now){out.hidden=true; twin.hidden=true; meRank.hidden=true; me=null; med.textContent=''; paintHeart(); return}
   const y0=new Date(t0).getUTCFullYear(), y1=new Date(now).getUTCFullYear(); let births=0;
   for(let y=y0;y<=y1;y++){ const a=jan1(y), z=jan1(y+1), part=(Math.min(now,z)-Math.max(t0,a))/(z-a); births+=H.b[Math.min(y-H.y0,H.b.length-1)]*Math.max(0,part) }
   const i=y0-H.y0, then=H.p[i]+(H.p[i+1]-H.p[i])*(t0-jan1(y0))/(jan1(y0+1)-jan1(y0)), age=(now-t0)/YEAR;
@@ -1123,7 +1152,7 @@ function tickMe(){
   /* share of people alive who are younger: UN five-year age groups, spread evenly inside each group */
   const A=WPP.age, g=A.g[Math.min(K,A.g.length-1)], P=popAt(W,now); let young=0;
   g.forEach((n,k)=>{ young+=n*Math.max(0,Math.min(1,(age-k*5)/(k===g.length-1?10:5))) });
-  const share=young/d3.sum(g), by=nowYf(t0); me={share,P};
+  const share=young/d3.sum(g), by=nowYf(t0); me={share,P,t0,then,births,sameDay:H.b[y0-H.y0]/((jan1(y0+1)-jan1(y0))/864e5)};
   meRank.hidden=false; put('mePct',f1(share*100)+'%'); aEl('meFill').style.width=aEl('meYou').style.left=(share*100)+'%'; put('meYou',T.meYou);
   put('meLine',fill(T.meLine,{a:compact(share*P),b:compact((1-share)*P)}));
   /* the year your age passes the world's median age */
@@ -1263,6 +1292,44 @@ raceR.oninput=()=>{ stopRace(); stopYear(); setGlobeYear(+raceR.value) };
 const raceShare=document.getElementById('raceShare');
 raceShare.onclick=()=>{ const c=state.sel, r=y=>raceOrder(y).findIndex(e=>e[0]===c)+1; shareCard(raceShare,'raceShare',{lead:fill(T.raceCardLead,{c:c.name}),big:'#'+r(1950)+' → #'+r(2100),cap:'1950 → 2100'}) };
 
+/* ---------- the world in your lifetime: the day you were born, 18, today and old age, told on the globe ---------- */
+let film=null;
+const filmEl=id=>document.getElementById(id);
+function filmScenes(){ const c=state.sel, yb=new Date(me.t0).getUTCFullYear(), yn=new Date().getUTCFullYear(), rank=y=>raceOrder(y).findIndex(e=>e[0]===c)+1;
+  const day=new Intl.DateTimeFormat(LANG+'-u-nu-latn',{dateStyle:'long',timeZone:'UTC'}).format(me.t0);
+  let peak=0; H.p.forEach((v,i)=>{ if(i<=150&&v>H.p[peak]) peak=i }); const py=H.y0+peak;
+  const yf=Math.min(2100,Math.max(yb+80,yn+10)), lead=raceOrder(yf)[0][0], rf=rank(yf);
+  const sc=[{y:yb,a:fill(T.f1,{d:day,p:compact(me.then)}),b:fill(T.f1b,{n:fmt(Math.round(me.sameDay/1000)*1000)})},
+    {y:yb,a:fill(T.f2,{c:c.name,p:compact(racePop(c,yb)),r:rank(yb)}),b:''}];
+  if(yb+18<yn) sc.push({y:yb+18,a:fill(T.f3,{y:yb+18}),b:fill(T.f3b,{d:compact(H.p[yb+18-H.y0]-me.then)})});
+  sc.push({y:yn,a:fill(T.f4,{p:compact(me.P)}),b:fill(T.f4b,{n:compact(me.births)})},
+    {y:yn,a:fill(T.f5,{s:f1(me.share*100)+'%'}),b:fill(T.f5b,{c:c.name,r:rank(yn)})},
+    {y:yf,a:fill(T.f6,{y:yf,a:yf-yb,p:compact(H.p[yf-H.y0])}),b:(yf>py?fill(T.f6b,{py})+' ':'')+(rf===1?fill(T.f5b,{c:c.name,r:1}):fill(T.f6c,{c:c.name,r:rf,l:lead.name}))},
+    {y:yn,a:fill(T.fEnd,{d:compact(me.P-me.then)}),b:'',end:true});
+  return sc }
+/* run the globe's year over to the scene's year */
+function filmYear(to){ clearInterval(film.yt); const from=state.year??new Date().getUTCFullYear(), show=y=>{ filmEl('filmY').textContent=y; setGlobeYear(y) };
+  if(reduce||state.paused||from===to) return show(to);
+  const t0=performance.now(); film.yt=setInterval(()=>{ const k=Math.min(1,(performance.now()-t0)/1400); show(Math.round(from+(to-from)*(1-Math.pow(1-k,3)))); if(k>=1) clearInterval(film.yt) },50) }
+function filmShow(i){ if(!film) return; clearTimeout(film.t1); clearTimeout(film.t2); film.i=i=Math.max(0,Math.min(film.sc.length-1,i)); const s=film.sc[i], A=filmEl('filmA'), B=filmEl('filmB');
+  const say=(el,t)=>{ el.textContent=t; el.classList.remove('in'); void el.offsetWidth; el.classList.add('in') };
+  filmYear(s.y); say(A,s.a); B.textContent=''; filmEl('filmEnd').hidden=!s.end;
+  if(s.b) film.t1=setTimeout(()=>say(B,s.b),1700);
+  [...filmEl('filmDots').children].forEach((d,k)=>d.setAttribute('aria-current',k===i));
+  if(!s.end) film.t2=setTimeout(()=>filmShow(i+1),s.b?7000:5200) }
+function startFilm(){ tickMe(); const hint=filmEl('filmHint'); if(!me){ hint.textContent=T.filmNeed; dob.focus(); return } hint.textContent='';
+  film={sc:filmScenes(),i:0}; const dots=filmEl('filmDots'); dots.textContent='';
+  film.sc.forEach((s,k)=>{ const d=document.createElement('button'); d.type='button'; d.setAttribute('aria-label',(k+1)+' / '+film.sc.length); d.onclick=e=>{e.stopPropagation(); filmShow(k)}; dots.append(d) });
+  document.body.classList.add('film'); setCine(true); if(state.sel.feat) turnTo(state.sel.feat.cen,1200); filmShow(0) }
+function endFilm(){ if(!film) return; clearInterval(film.yt); clearTimeout(film.t1); clearTimeout(film.t2); film=null; document.body.classList.remove('film'); setGlobeYear(null); showTab('explore',true); filmEl('filmGo').focus() }
+filmEl('filmGo').onclick=startFilm;
+dob.addEventListener('input',()=>{ filmEl('filmHint').textContent='' });
+filmEl('filmBox').onclick=e=>{ if(film&&!e.target.closest('button')) filmShow(film.i+1) };
+filmEl('filmAgain').onclick=()=>filmShow(0);
+filmEl('filmShare').onclick=()=>shareCard(filmEl('filmShare'),'filmShare',{lead:T.filmCardLead,big:'+'+compactShort(me.P-me.then),cap:T.arrCap,sub:f1(me.share*100)+'% '+T.meCardCap});
+addEventListener('keydown',e=>{ if(!film||e.target.closest('button')&&(e.key===' '||e.key==='Enter')) return;
+  if(e.key==='ArrowRight'||e.key===' '){ e.preventDefault(); filmShow(film.i+1) } else if(e.key==='ArrowLeft'){ e.preventDefault(); filmShow(film.i-1) } });
+
 /* ---------- show mode: full screen, a country every few seconds ---------- */
 let cine=false, cineTimer=null, cineBack=null, cineLock=null;
 function paintCine(){ if(!cine) return; const c=state.sel, cap=document.getElementById('cineCap'); cap.innerHTML='<bdi></bdi> · <b dir="ltr"></b>'; cap.firstChild.textContent=c.name; cap.lastChild.textContent=fmt(popAt(c,Date.now()));
@@ -1273,10 +1340,10 @@ function setCine(on){ if(on===cine) return; cine=on; document.body.classList.tog
   if(on){ cineBack=state.sel; showTab('globe',true); stopYear(); if(state.year!=null) setGlobeYear(null);
     const el=document.documentElement; try{ const p=el.requestFullscreen&&el.requestFullscreen(); if(p&&p.catch) p.catch(()=>{}) }catch(e){}
     try{ navigator.wakeLock&&navigator.wakeLock.request('screen').then(l=>{cineLock=l},()=>{}) }catch(e){}
-    cineTimer=setInterval(()=>{ if(reduce||state.paused||drag||document.hidden) return; const pool=BIG.filter(c=>c.feat&&c!==state.sel); select(pool[Math.floor(Math.random()*pool.length)]); paintCine() },9000);
+    cineTimer=setInterval(()=>{ if(film||reduce||state.paused||drag||document.hidden) return; const pool=BIG.filter(c=>c.feat&&c!==state.sel); select(pool[Math.floor(Math.random()*pool.length)]); paintCine() },9000);
     paintCine(); document.getElementById('cineExit').focus() }
   else { if(document.fullscreenElement){ try{document.exitFullscreen().catch(()=>{})}catch(e){} } if(cineLock){ try{cineLock.release()}catch(e){} cineLock=null }
-    if(cineBack) select(cineBack); document.getElementById('cineBtn').focus() }
+    if(cineBack) select(cineBack); document.getElementById('cineBtn').focus(); endFilm() }
   dirty=true }
 document.getElementById('cineBtn').onclick=()=>setCine(true);
 document.getElementById('cineExit').onclick=()=>setCine(false);

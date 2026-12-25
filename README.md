@@ -10,6 +10,7 @@ Trang web trực quan hóa dân số thế giới, tỉ lệ sinh và tỉ lệ 
 - Cuộc đua dân số (tab riêng, `#race`): mười nước đông dân nhất qua từng năm 1950–2100, chạy cùng địa cầu theo năm; tự dừng ở các mốc lớn (nước đứng đầu đổi chủ, dân số thế giới đạt đỉnh), nước đang chọn luôn có viền vàng và có ảnh chia sẻ thứ hạng.
 - Bạn đứng ở đâu trong nhân loại: từ ngày sinh, tính bao nhiêu phần trăm người đang sống trẻ hơn bạn (nhóm 5 tuổi của LHQ, chia đều trong nhóm) và năm bạn vượt tuổi trung vị của thế giới.
 - Chế độ trình chiếu: địa cầu và các bộ đếm phủ kín màn hình, cứ 9 giây chuyển sang một nước khác; thoát bằng nút hoặc phím Esc.
+- Thế giới trong đời bạn: từ ngày sinh, một đoạn phim ngắn ở chế độ trình chiếu kể lại thế giới ngày bạn sinh, năm bạn 18 tuổi, hôm nay và lúc về già, địa cầu tua theo từng năm; có ảnh chia sẻ. Mục ngày sinh nằm đầu tab Khám phá.
 - Xổ số nơi sinh: "được sinh ra" ngẫu nhiên theo tỉ lệ số ca sinh của từng nước, kèm vài con số về cuộc đời ở đó.
 - Nhân loại ngay lúc này: ước tính thô số người đang ở ban ngày, ban đêm, giờ ngủ, đón bình minh (ngày đêm theo vị trí Mặt Trời; giờ giấc theo múi giờ chính thức, nước nhiều múi giờ chia dân số theo ước lượng).
 - Nghe dân số: mỗi ca sinh và tử ước tính phát ra một âm thanh, cho cả thế giới hoặc một nước.

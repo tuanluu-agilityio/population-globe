@@ -8,6 +8,7 @@ Ghi lại các ý tưởng tính năng cho Địa cầu dân số. Mục tiêu: 
 - **Cuộc đua dân số**: mười nước đông dân nhất 1950–2100, chạy cùng địa cầu, dừng ở các mốc lớn.
 - **Bạn đứng ở đâu trong nhân loại**: bao nhiêu phần trăm người đang sống trẻ hơn bạn.
 - **Chế độ trình chiếu**: địa cầu và bộ đếm phủ kín màn hình, tự đổi nước.
+- **Thế giới trong đời bạn**: phim ngắn theo ngày sinh, từ lúc chào đời đến tuổi già, chạy trên địa cầu.
 - **Xổ số nơi sinh**: "được sinh ra" ngẫu nhiên theo tỉ lệ số ca sinh thật của từng nước.
 - **Nhân loại ngay lúc này**: bao nhiêu người đang ở ban ngày, ban đêm, giờ ngủ, đón bình minh (giờ giấc theo múi giờ chính thức của từng nước).
 - **Nghe dân số**: mỗi ca sinh là một nốt cao, mỗi ca tử là một tiếng trầm.
