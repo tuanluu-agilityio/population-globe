@@ -1,5 +1,7 @@
 # Địa cầu dân số (Population globe)
 
+**Trang đang chạy: https://worldpoplive.netlify.app/**
+
 Trang web trực quan hóa dân số thế giới, tỉ lệ sinh và tỉ lệ tử của 229 quốc gia và vùng lãnh thổ trên một quả địa cầu xoay được.
 
 - Bộ đếm dân số thế giới và từng nước chạy từng giây (ngoại suy từ số liệu gốc, không phải số đếm thực).
