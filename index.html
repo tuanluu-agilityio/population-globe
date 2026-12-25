@@ -108,6 +108,12 @@ button,input{font:inherit;color:inherit}
 @media (prefers-reduced-motion:reduce){.rbars li,.rbars .tr i{transition:none}}
 @media (max-width:920px){.main.racing{grid-template-columns:minmax(0,1fr)}.main.racing .race{order:-1;padding-inline-start:0;border-bottom:1px solid var(--hair)}}
 /* show mode: the globe and the counters fill the screen */
+.mtools{display:flex;align-items:center;gap:8px}
+.cinego{display:inline-flex;align-items:center;gap:7px;border-color:var(--mark);color:var(--mark);padding:6px 14px;box-shadow:0 0 14px rgba(255,209,102,.25)}
+.cinego:hover{background:var(--mark);color:var(--on-mark)}
+@media (max-width:600px){.cinego{padding:6px 9px}.cinego span{display:none}}
+/* on a big screen the text grows with it: --cz is set from the window size */
+body.cine .arrive,body.cine .band,body.cine .cinecap,body.cine .feed,body.cine .cinebar{zoom:var(--cz,1)}
 .cinecap,.cinebar{display:none}
 body.cine{overflow:hidden}
 body.cine .sheet{position:fixed;inset:0;z-index:60;max-width:none;margin:0;padding:3vmin 4vmin;background:var(--paper);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:1fr auto auto 1fr;column-gap:4vmin;overflow:hidden}
@@ -118,17 +124,17 @@ body.cine .main{grid-area:1/2/5/3;grid-template-columns:minmax(0,1fr);border:0;a
 body.cine .arr-main,body.cine .world,body.cine .plot{border:0;padding-inline:0}
 body.cine .arr-in,body.cine .arr-act,body.cine .world small,body.cine .card,body.cine .race,body.cine .plot>h2,body.cine .plot>.sub,body.cine .mrow,body.cine .yrow,body.cine .legend,body.cine .tip{display:none!important}
 body.cine .arr-side{padding-inline:0;padding-top:0}
-body.cine .world .odo{font-size:min(5.1vw,120px)!important}
+body.cine .world .odo{font-size:calc(5.1vw / var(--cz,1))!important}
 body.cine #globe{max-width:min(84vh,100%)}
 body.cine .cinecap{display:block;text-align:center;margin:8px 0 0;font:700 clamp(15px,2vw,24px) var(--display)}
 body.cine .cinecap b{color:var(--mark)}
-body.cine .cinebar{display:flex;gap:8px;position:fixed;bottom:2vmin;inset-inline-end:3vmin;z-index:61;opacity:.6;transition:opacity .2s}
+body.cine .cinebar{display:flex;gap:8px;position:fixed;top:2vmin;inset-inline-end:3vmin;z-index:61;opacity:.6;transition:opacity .2s}
 body.cine .cinebar:hover,body.cine .cinebar:focus-within{opacity:1}
 body.cine .cinebar .chip{background:var(--paper)}
 @media (max-aspect-ratio:1/1){
   body.cine .sheet{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto 1fr}
   body.cine .arrive{grid-area:1/1} body.cine .band{grid-area:2/1} body.cine .main{grid-area:3/1}
-  body.cine .world .odo{font-size:min(10.2vw,120px)!important} body.cine #globe{max-width:min(46vh,100%)} body.cine .today{display:none}
+  body.cine .world .odo{font-size:calc(10.2vw / var(--cz,1))!important} body.cine #globe{max-width:min(46vh,100%)} body.cine .today{display:none}
 }
 
 /* counter band */
@@ -446,7 +452,7 @@ body.calm .heart.beat{animation:none}
   <header class="mast">
     <h1 data-t="h1">Địa cầu dân số</h1>
     <div class="side">
-      <select id="lang" aria-label="Language / Ngôn ngữ"></select>
+      <div class="mtools"><button type="button" class="chip cinego" id="cineBtn"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-t="cine"></span></button><select id="lang" aria-label="Language / Ngôn ngữ"></select></div>
       <p><span class="live"><i></i><span data-t="live"></span></span> · <span data-t="intro"></span></p>
     </div>
   </header>
@@ -517,7 +523,6 @@ body.calm .heart.beat{animation:none}
         <span class="k"><span class="dotd"></span><span data-t="sparkD"></span></span>
         <span class="k"><span class="dotn"></span><span data-t="night"></span></span>
         <button class="chip" id="pause" aria-pressed="false"></button>
-        <button type="button" class="chip" id="cineBtn" data-t="cine"></button>
       </div>
       <p class="cinecap" id="cineCap"></p>
       <div class="feed" id="feed"></div>
@@ -1187,7 +1192,7 @@ function applyLang(l){
   chips.setAttribute('aria-label',T.region); metricsEl.setAttribute('aria-label',T.colorBy); sortsEl.setAttribute('aria-label',T.sortBy);
   chips.querySelectorAll('button').forEach(b=>{b.textContent=+b.dataset.r<0?T.all:REG[b.dataset.r]});
   metricsEl.querySelectorAll('button').forEach(b=>{b.textContent=T[METRICS[b.dataset.k].t]});
-  pauseBtn.textContent=state.paused?T.resume:T.pause; arrBtn.textContent=T.arrShare;
+  pauseBtn.textContent=state.paused?T.resume:T.pause; arrBtn.textContent=T.arrShare; document.getElementById('cineBtn').setAttribute('aria-label',T.cine);
   document.getElementById('thB').innerHTML=`<bdi>${T.death} ‰</bdi> ← → <bdi>${T.birth} ‰</bdi>`;
   document.getElementById('thN').textContent=T.nat+' ‰';
   const t=Date.now();
@@ -1262,7 +1267,9 @@ raceShare.onclick=()=>{ const c=state.sel, r=y=>raceOrder(y).findIndex(e=>e[0]==
 let cine=false, cineTimer=null, cineBack=null, cineLock=null;
 function paintCine(){ if(!cine) return; const c=state.sel, cap=document.getElementById('cineCap'); cap.innerHTML='<bdi></bdi> · <b dir="ltr"></b>'; cap.firstChild.textContent=c.name; cap.lastChild.textContent=fmt(popAt(c,Date.now()));
   document.getElementById('cineSnd').textContent=sndOn?T.sndStop:T.sndPlay }
-function setCine(on){ if(on===cine) return; cine=on; document.body.classList.toggle('cine',on); clearInterval(cineTimer);
+const cineZoom=()=>{ if(cine) document.body.style.setProperty('--cz',Math.max(1,Math.min(innerWidth/1320,innerHeight/820)).toFixed(3)) };
+addEventListener('resize',cineZoom);
+function setCine(on){ if(on===cine) return; cine=on; document.body.classList.toggle('cine',on); clearInterval(cineTimer); cineZoom();
   if(on){ cineBack=state.sel; showTab('globe',true); stopYear(); if(state.year!=null) setGlobeYear(null);
     const el=document.documentElement; try{ const p=el.requestFullscreen&&el.requestFullscreen(); if(p&&p.catch) p.catch(()=>{}) }catch(e){}
     try{ navigator.wakeLock&&navigator.wakeLock.request('screen').then(l=>{cineLock=l},()=>{}) }catch(e){}
