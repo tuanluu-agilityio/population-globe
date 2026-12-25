@@ -25,7 +25,7 @@ Trang web trực quan hóa dân số thế giới, tỉ lệ sinh và tỉ lệ 
 - Đào xuyên Trái Đất: điểm đối diện bên kia hành tinh từ vị trí người xem (chỉ dùng trên máy họ) hoặc từ một nước.
 - Ngôi làng 100 người: chia theo khu vực, quốc gia, hoặc đang thức hay ngủ.
 - Hiệu ứng: ngày và đêm theo giờ thật, dòng sự kiện sinh/tử, xoay có quán tính; nút "Tạm dừng hiệu ứng" tắt toàn bộ.
-- Phóng to địa cầu tới 8 lần: nút + và − trên địa cầu, chụm hai ngón tay, Ctrl + lăn chuột (hoặc chụm trên bàn di), bấm đúp để phóng vào một điểm.
+- Phóng to địa cầu tới 8 lần: nút + và − trên địa cầu, lăn chuột khi con trỏ nằm trên địa cầu, chụm hai ngón tay (màn hình cảm ứng hoặc bàn di), bấm đúp để phóng vào một điểm.
 - Tô màu theo tăng tự nhiên, tỉ lệ sinh hoặc tỉ lệ tử; lọc theo khu vực; tìm kiếm; bảng xếp hạng sắp xếp được.
 - Địa cầu theo năm: kéo thanh năm 1950–2100 để xem màu từng nước theo tỉ lệ sinh tử năm đó (mốc 5 năm của LHQ, nội suy ở giữa).
 - Chế độ Tạo hoá: bốn kịch bản giả định (cả thế giới như một nước, búng tay, một ngày không ai chết, tua thời gian 1950–2100). Là phép tính đơn giản, không phải dự báo.

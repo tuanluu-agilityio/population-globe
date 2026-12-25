@@ -1056,7 +1056,7 @@ function drawDots(cx,R,grow,now,fx){ const dl=rot[0]*Math.PI/180, dp=rot[1]*Math
   ctx.globalAlpha=grow }
 /* scatter the dots in small slices after the map loads, so switching to the dot view is instant */
 function warmDots(){ let i=0; (function step(){ const t=performance.now(); while(i<C.length&&performance.now()-t<10){ const c=C[i++]; if(c.feat) dotsFor(c,Math.round(Math.max(popAt(c,Date.now()),racePop(c,2060),racePop(c,2100))/1e6)) } if(i<C.length) setTimeout(step,40) })() }
-/* ---------- zoom: buttons, pinch with two fingers, Ctrl + wheel (a trackpad pinch), double click ---------- */
+/* ---------- zoom: buttons, the mouse wheel, pinch with two fingers or on a trackpad, double click ---------- */
 let zoom=1, zAnim=0;
 const ZMAX=8;
 function setZoom(z){ zoom=Math.max(1,Math.min(ZMAX,z)); if(zoom<1.02) zoom=1; cvs.classList.toggle('zoomed',zoom>1);
@@ -1143,7 +1143,13 @@ cvs.addEventListener('pointerup',endDrag); cvs.addEventListener('pointercancel',
   cvs.addEventListener('pointermove',ev=>{ if(!pts.has(ev.pointerId)) return; pts.set(ev.pointerId,{x:ev.clientX,y:ev.clientY}); if(pinch&&pts.size>=2){ drag=null; setZoom(pinch.z*gap()/pinch.d) } });
   const up=ev=>{ pts.delete(ev.pointerId); if(pts.size<2) pinch=null };
   cvs.addEventListener('pointerup',up); cvs.addEventListener('pointercancel',up);
-  cvs.addEventListener('wheel',ev=>{ if(!ev.ctrlKey&&!ev.metaKey) return; ev.preventDefault(); userTook=true; setZoom(zoom*Math.exp(-Math.max(-30,Math.min(30,ev.deltaY))*.012)) },{passive:false});
+  /* the wheel zooms while the pointer rests on the globe. It leaves the page alone in two cases: a page scroll that was already
+     under way when the pointer reached the globe keeps scrolling, and scrolling down at the smallest size scrolls the page */
+  let pageWheel=0, zMin=0; addEventListener('wheel',ev=>{ if(ev.target!==cvs) pageWheel=performance.now() },{passive:true,capture:true});
+  cvs.addEventListener('wheel',ev=>{ const pinchy=ev.ctrlKey||ev.metaKey, now=performance.now();
+    if(!pinchy&&ev.deltaY>0&&zoom<=1&&now-zMin<700){ ev.preventDefault(); zMin=now; return }   /* the same gesture that zoomed all the way out does not start scrolling the page */
+    if(!pinchy&&(now-pageWheel<400||(ev.deltaY>0&&zoom<=1)||document.body.classList.contains('cine'))){ pageWheel=now; return }
+    ev.preventDefault(); userTook=true; if(zoom>1) zMin=now; setZoom(zoom*Math.exp(-Math.max(-30,Math.min(30,ev.deltaY))*.012)) },{passive:false});
   cvs.addEventListener('dblclick',ev=>{ const b=cvs.getBoundingClientRect(), ll=proj.invert([ev.clientX-b.left,ev.clientY-b.top]); userTook=true; if(ll&&isFinite(ll[0])) turnTo(ll,400); zoomTo(zoom*1.8) });
   document.getElementById('zIn').onclick=()=>{ userTook=true; zoomTo(zoom*1.6) }; document.getElementById('zOut').onclick=()=>zoomTo(zoom/1.6); document.getElementById('zReset').onclick=()=>zoomTo(1); setZoom(1); }
 cvs.addEventListener('pointerleave',()=>{hideTip(); if(hover){hover=null; dirty=true}});
