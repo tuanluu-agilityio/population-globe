@@ -496,6 +496,8 @@ body.calm .heart.beat{animation:none}
 .yrow input[type=range]{flex:1 1 160px;min-width:0;max-width:420px;accent-color:var(--mark)}
 #yrNote{margin:0 0 6px}
 
+.dotp{display:inline-block;width:7px;height:7px;border-radius:50%;background:#ffe2a0;box-shadow:0 0 6px #ffd166;margin-inline-end:6px}
+.legend .lg[hidden],#dotLg[hidden]{display:none}
 /* ---------- layout: a sticky bar with the tabs, the live counters only on the home tab, the globe near the top,
    sections as cards; on phones the tabs are a bar at the bottom. Show mode (body.cine) keeps its own layout. ---------- */
 body:not(.cine) .sheet{padding-top:0}
@@ -649,11 +651,13 @@ body:not(.cine) .you{border-color:rgba(255,209,102,.35)}
       <canvas id="globe" role="img"></canvas>
       <div class="legend">
         <span dir="ltr" class="lg"><b id="lgLo"></b><span class="ramp" id="ramp"></span><b id="lgHi"></b></span>
+        <span class="k" id="dotLg" hidden><span class="dotp"></span><span id="dotLgT"></span></span>
         <span class="k"><span class="dotb"></span><span data-t="sparkB"></span></span>
         <span class="k"><span class="dotd"></span><span data-t="sparkD"></span></span>
         <span class="k"><span class="dotn"></span><span data-t="night"></span></span>
         <button class="chip" id="pause" aria-pressed="false"></button>
       </div>
+      <p class="sub" id="dotNote" data-t="dotNote" hidden></p>
       <p class="cinecap" id="cineCap"></p>
       <div class="feed" id="feed"></div>
       <div class="tip" id="tip"></div>
@@ -952,7 +956,8 @@ const COL={birth:cv('--birth'),death:cv('--death'),mid:cv('--mid'),ink:cv('--ink
 const METRICS={
   nat:{t:'nat',get:c=>c.nat,div:true,lo:-22,hi:22},
   b:{t:'birthRate',get:c=>c.b,lo:4,hi:46,hue:'birth'},
-  d:{t:'deathRate',get:c=>c.d,lo:1,hi:18,hue:'death'}};
+  d:{t:'deathRate',get:c=>c.d,lo:1,hi:18,hue:'death'},
+  dots:{t:'dots',dots:true}};
 state.metric='nat';
 const up=d3.interpolateLab(COL.mid,COL.birth), dn2=d3.interpolateLab(COL.mid,COL.death);
 /* the globe can show another year: rates every 5 years from the UN, interpolated in between; null means today */
@@ -960,13 +965,14 @@ state.year=null;
 function rateOf(c){ const Y=WPP.yr, r=state.year!=null&&Y.r[c.iso]; if(!r) return c;
   const x=(state.year-Y.y0)/Y.step, i=Math.min(Math.floor(x),r[0].length-2), k=x-i, b=(r[0][i]+(r[0][i+1]-r[0][i])*k)/10, d=(r[1][i]+(r[1][i+1]-r[1][i])*k)/10;
   return {b,d,nat:b-d} }
-function colorOf(c){const m=METRICS[state.metric], v=m.get(rateOf(c));
+function colorOf(c){const m=METRICS[state.metric].dots?METRICS.nat:METRICS[state.metric], v=m.get(rateOf(c));
   if(m.div){const t=Math.max(-1,Math.min(1,v/m.hi)); return t>=0?up(t):dn2(-t)}
   const t=Math.max(0,Math.min(1,(v-m.lo)/(m.hi-m.lo))); return (m.hue==='birth'?up:dn2)(t)}
 const metricsEl=document.getElementById('metrics');
 if(metricsEl) Object.entries(METRICS).forEach(([k,m])=>{const b=document.createElement('button'); b.className='chip'; b.dataset.k=k;
   b.onclick=()=>{state.metric=k; paintPlot()}; metricsEl.append(b)});
-function paintLegend(){const m=METRICS[state.metric];
+function paintLegend(){const m0=METRICS[state.metric], m=m0.dots?METRICS.nat:m0;
+  document.querySelector('.legend .lg').hidden=!!m0.dots; document.getElementById('dotLg').hidden=document.getElementById('dotNote').hidden=!m0.dots; if(m0.dots) paintDotLegend();
   metricsEl.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===state.metric));
   document.getElementById('lgLo').textContent=m.div?`${T.dGtB} (−22‰)`:m.lo+'‰'; document.getElementById('lgHi').textContent=m.div?`${T.bGtD} (+22‰)`:m.hi+'‰';
   document.getElementById('ramp').style.background=m.div?`linear-gradient(90deg in oklab,${COL.death},${COL.mid} 50%,${COL.birth})`:`linear-gradient(90deg in oklab,${COL.mid},${COL[m.hue]})`}
@@ -1013,6 +1019,30 @@ const fxOn=()=>!state.paused&&!reduce, night=d3.geoCircle();
 /* where the sun is overhead right now: longitude from UTC time, latitude from the day of the year */
 function sunPos(){ const d=new Date(), doy=(d-Date.UTC(d.getUTCFullYear(),0,0))/864e5, h=d.getUTCHours()+d.getUTCMinutes()/60;
   return [(12-h)*15, -23.44*Math.cos(2*Math.PI*(doy+10)/365)] }
+/* ---------- one dot per million people: dots are scattered evenly inside each country's border (not by city),
+   in a fixed order per country, so a change of year adds or removes dots at the end of the list ---------- */
+const dotPop=c=>state.year!=null?racePop(c,state.year):popAt(c,Date.now());
+function dotsFor(c,n){ const D=c.dots||(c.dots={n:0,l:[],cp:[],sp:[]}); if(D.n>=n||!c.feat) return D;
+  let h=2166136261; for(const ch of c.iso) h=Math.imul(h^ch.charCodeAt(0),16777619); let a=h>>>0;
+  const rnd=D.rnd||(D.rnd=()=>{ a=a+0x6D2B79F5|0; let t=Math.imul(a^a>>>15,1|a); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296 });
+  const B=D.b||(D.b=d3.geoBounds(c.feat)), l0=B[0][0], l1=B[1][0]<B[0][0]?B[1][0]+360:B[1][0], s0=Math.sin(B[0][1]*Math.PI/180), s1=Math.sin(B[1][1]*Math.PI/180);
+  let tries=0; while(D.n<n&&tries<n*400){ tries++; let lon=l0+(l1-l0)*rnd(); if(lon>180) lon-=360; const sl=s0+(s1-s0)*rnd(), lat=Math.asin(sl)*180/Math.PI;
+    if(!d3.geoContains(c.feat,[lon,lat])) continue; D.l.push(lon*Math.PI/180); D.sp.push(sl); D.cp.push(Math.sqrt(1-sl*sl)); D.n++ }
+  return D }
+let dotSum={k:null,n:0};
+function dotCount(c){ return Math.round(dotPop(c)/1e6) }
+function paintDotLegend(){ const k=(state.year??'now')+LANG; if(dotSum.k!==k){ dotSum={k,n:C.reduce((s,c)=>s+(c.feat?dotCount(c):0),0)} } put('dotLgT',fill(T.dotLegend,{n:fmt(dotSum.n)})) }
+function drawDots(cx,R,grow,now,fx){ const dl=rot[0]*Math.PI/180, dp=rot[1]*Math.PI/180, cd=Math.cos(dp), sd=Math.sin(dp), s=Math.max(1.5,R/170), h=s/2;
+  for(const c of C){ if(!c.feat) continue; const n=dotCount(c); if(!n) continue; const D=dotsFor(c,n), sel=c===state.sel, dim=state.reg>=0&&c.reg!==state.reg&&!sel;
+    ctx.globalAlpha=(dim?.12:sel?1:.85)*grow; ctx.fillStyle=sel?'#ffffff':'#ffd98a';
+    for(let i=0,m=Math.min(n,D.n);i<m;i++){ const l=D.l[i]+dl, x=Math.cos(l)*D.cp[i], z=x*cd-D.sp[i]*sd; if(z<.04) continue;
+      ctx.fillRect(cx+R*Math.sin(l)*D.cp[i]-h, cx-R*(D.sp[i]*cd+x*sd)-h, s, s) } }
+  /* one dot of the selected country stands for the viewer: it pulses */
+  const Y=state.sel.dots; if(Y&&Y.n){ const l=Y.l[0]+dl, x=Math.cos(l)*Y.cp[0], z=x*cd-Y.sp[0]*sd; if(z>.04){ const px=cx+R*Math.sin(l)*Y.cp[0], py=cx-R*(Y.sp[0]*cd+x*sd), p=fx?.5+.5*Math.sin(now/300):.5;
+    ctx.globalAlpha=grow; ctx.beginPath(); ctx.arc(px,py,2.6,0,7); ctx.fillStyle=COL.mark; ctx.fill(); ctx.globalAlpha=(.9-.6*p)*grow; ctx.beginPath(); ctx.arc(px,py,5+7*p,0,7); ctx.strokeStyle=COL.mark; ctx.lineWidth=1.6; ctx.stroke() } }
+  ctx.globalAlpha=grow }
+/* scatter the dots in small slices after the map loads, so switching to the dot view is instant */
+function warmDots(){ let i=0; (function step(){ const t=performance.now(); while(i<C.length&&performance.now()-t<10){ const c=C[i++]; if(c.feat) dotsFor(c,Math.round(Math.max(popAt(c,Date.now()),racePop(c,2060),racePop(c,2100))/1e6)) } if(i<C.length) setTimeout(step,40) })() }
 function draw(now){
   const fx=fxOn(), k=fx?Math.min(1,(now-intro0)/1400):1, grow=1-Math.pow(1-k,3);
   const R=(size/2-26)*(.7+.3*grow), cx=size/2, breathe=fx?.5+.5*Math.sin(now/1700):.4;
@@ -1022,13 +1052,15 @@ function draw(now){
   ctx.fillStyle=glow; ctx.beginPath(); ctx.arc(cx,cx,R+26,0,7); ctx.fill();
   ctx.beginPath(); path({type:'Sphere'}); ctx.fillStyle='#0d1440'; ctx.fill();
   ctx.beginPath(); path(grat); ctx.strokeStyle=COL.hair; ctx.lineWidth=.5; ctx.stroke();
+  const dotsOn=!!METRICS[state.metric].dots;
   for(const f of feats){
     const dim=state.reg>=0&&(!f.c||f.c.reg!==state.reg)&&f.c!==state.sel;
-    ctx.beginPath(); path(f); ctx.globalAlpha=(dim?.16:1)*grow; ctx.fillStyle=f.c?f.col:'#232a55'; ctx.fill();
+    ctx.beginPath(); path(f); ctx.globalAlpha=(dim?.16:1)*grow; ctx.fillStyle=dotsOn?'#141b4c':f.c?f.col:'#232a55'; ctx.fill();
     ctx.globalAlpha=grow; ctx.strokeStyle=COL.paper; ctx.lineWidth=.6; ctx.stroke();
   }
   if(fx){ const [slon,slat]=sunPos(); night.center([slon+180,-slat]);
     for(const [r,a] of [[89.5,.14],[83,.1],[76,.08]]){ctx.beginPath(); path(night.radius(r)()); ctx.fillStyle=`rgba(3,5,20,${a})`; ctx.fill()} }
+  if(dotsOn) drawDots(cx,R,grow,now,fx);
   const sf=state.sel.feat;
   if(hover&&hover!==sf){ctx.beginPath(); path(hover); ctx.strokeStyle=COL.ink; ctx.lineWidth=1.6; ctx.stroke()}
   if(sf){ctx.beginPath(); path(sf); ctx.strokeStyle=COL.mark; ctx.lineWidth=2.4+(fx?1.3*(.5+.5*Math.sin(now/320)):0);
@@ -1091,7 +1123,7 @@ fetch('world.json').then(r=>r.json()).then(t=>{
   feats=topojson.feature(t,t.objects.countries).features;
   feats.forEach(f=>{f.cen=d3.geoCentroid(f); f.c=byIso.get(NUM2ISO[f.id])||null; if(f.c&&(!f.c.feat||d3.geoArea(f)>d3.geoArea(f.c.feat))) f.c.feat=f});
   C.find(c=>c.iso==='FR')?.feat && (C.find(c=>c.iso==='FR').feat.cen=[2.5,46.5]);
-  lastSel=null; intro0=performance.now(); paintPlot(); tickNow(); paintVillage(); paintDig();
+  lastSel=null; intro0=performance.now(); paintPlot(); tickNow(); paintVillage(); paintDig(); setTimeout(warmDots,1500);
 }).catch(()=>{mapFailed=true; document.getElementById('plotSub').textContent=T.mapFail});
 resize(); requestAnimationFrame(frame);
 

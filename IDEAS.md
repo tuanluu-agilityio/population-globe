@@ -11,6 +11,7 @@ Ghi lại các ý tưởng tính năng cho Địa cầu dân số. Mục tiêu: 
 - **Liên kết mời bạn bè**: liên kết mang tên người mời, đưa người nhận tới chỗ xem số thứ tự của họ.
 - **Số thứ tự của bạn**: giấy chứng nhận mang tên người xem với số thứ tự ước tính trên Trái Đất.
 - **Thế giới trong đời bạn**: phim ngắn theo ngày sinh, từ lúc chào đời đến tuổi già, chạy trên địa cầu.
+- **Mỗi chấm một triệu người**: chế độ địa cầu với một chấm sáng cho mỗi triệu dân.
 - **Xổ số nơi sinh**: "được sinh ra" ngẫu nhiên theo tỉ lệ số ca sinh thật của từng nước.
 - **Nhân loại ngay lúc này**: bao nhiêu người đang ở ban ngày, ban đêm, giờ ngủ, đón bình minh (giờ giấc theo múi giờ chính thức của từng nước).
 - **Nghe dân số**: mỗi ca sinh là một nốt cao, mỗi ca tử là một tiếng trầm.

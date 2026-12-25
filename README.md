@@ -15,6 +15,7 @@ Trang web trực quan hóa dân số thế giới, tỉ lệ sinh và tỉ lệ 
 - Liên kết mời bạn bè: nút "Mời bạn bè" trên giấy chứng nhận và ở cuối phim tạo liên kết chỉ mang tên người mời (`?from=Tên#me`), không mang ngày sinh hay con số; người nhận thấy lời mời ngay đầu tab Bạn.
 - Số thứ tự của bạn: từ ngày sinh, một tấm giấy chứng nhận ghi tên và số thứ tự ước tính của người xem trong số những người đang sống trên Trái Đất vào ngày họ chào đời; có ảnh chia sẻ và hiện ở cảnh kết của phim.
 - Thế giới trong đời bạn: từ ngày sinh, một đoạn phim ngắn ở chế độ trình chiếu kể lại thế giới ngày bạn sinh, năm bạn 18 tuổi, hôm nay và lúc về già, địa cầu tua theo từng năm; có ảnh chia sẻ. Mục ngày sinh nằm ở tab Bạn. Có thể nhập thêm tên (không bắt buộc, chỉ nằm trên máy người dùng): tên hiện trong phim, trên thanh vị trí theo tuổi và trên mọi ảnh chia sẻ.
+- Mỗi chấm một triệu người: một chế độ của địa cầu, khoảng 8.300 chấm sáng rải đều trong biên giới từng nước (không theo thành phố), thêm bớt theo thanh năm 1950–2100; một chấm ở nước đang chọn nhấp nháy thay cho người xem.
 - Xổ số nơi sinh: "được sinh ra" ngẫu nhiên theo tỉ lệ số ca sinh của từng nước, kèm vài con số về cuộc đời ở đó.
 - Nhân loại ngay lúc này: ước tính thô số người đang ở ban ngày, ban đêm, giờ ngủ, đón bình minh (ngày đêm theo vị trí Mặt Trời; giờ giấc theo múi giờ chính thức, nước nhiều múi giờ chia dân số theo ước lượng).
 - Nghe dân số: mỗi ca sinh và tử ước tính phát ra một âm thanh, cho cả thế giới hoặc một nước.
