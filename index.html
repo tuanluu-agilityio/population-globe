@@ -341,6 +341,11 @@ body.calm .heart.beat{animation:none}
 @media (max-width:600px){.heart{width:120px;height:120px;margin-inline:auto}.hb .nowgrid.three{grid-template-columns:repeat(3,minmax(0,1fr))}.hb .nowgrid span{font-size:11.5px}}
 .digline{font:700 clamp(17px,2.2vw,24px)/1.35 var(--body);margin:4px 0 12px;max-width:60ch}
 #digErr:empty{display:none}
+.yrow{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;font-size:13px;margin:0 0 6px}
+.yrow label{color:var(--muted)}
+.yrow .gyear{font-size:18px}
+.yrow input[type=range]{flex:1 1 160px;min-width:0;max-width:420px;accent-color:var(--mark)}
+#yrNote{margin:0 0 6px}
 </style>
 </head>
 <body>
@@ -394,6 +399,8 @@ body.calm .heart.beat{animation:none}
       <h2 class="h2" data-t="plotTitle"></h2>
       <p class="sub" id="plotSub" data-t="plotSub"></p>
       <div class="mrow"><span class="mut" data-t="colorBy"></span><div class="chips" id="metrics" role="group"></div></div>
+      <div class="yrow"><label for="yr" data-t="gYear"></label><output id="yrOut" class="gyear" for="yr"></output><input type="range" id="yr" min="1950" max="2100" step="1" dir="ltr"><button type="button" class="chip" id="yrPlay" aria-pressed="false"></button><button type="button" class="chip" id="yrNow" data-t="yrNow" hidden></button></div>
+      <p class="sub" id="yrNote" hidden></p>
       <canvas id="globe" role="img"></canvas>
       <div class="legend">
         <span dir="ltr" class="lg"><b id="lgLo"></b><span class="ramp" id="ramp"></span><b id="lgHi"></b></span>
@@ -587,7 +594,12 @@ const METRICS={
   d:{t:'deathRate',get:c=>c.d,lo:1,hi:18,hue:'death'}};
 state.metric='nat';
 const up=d3.interpolateLab(COL.mid,COL.birth), dn2=d3.interpolateLab(COL.mid,COL.death);
-function colorOf(c){const m=METRICS[state.metric], v=m.get(c);
+/* the globe can show another year: rates every 5 years from the UN, interpolated in between; null means today */
+state.year=null;
+function rateOf(c){ const Y=WPP.yr, r=state.year!=null&&Y.r[c.iso]; if(!r) return c;
+  const x=(state.year-Y.y0)/Y.step, i=Math.min(Math.floor(x),r[0].length-2), k=x-i, b=(r[0][i]+(r[0][i+1]-r[0][i])*k)/10, d=(r[1][i]+(r[1][i+1]-r[1][i])*k)/10;
+  return {b,d,nat:b-d} }
+function colorOf(c){const m=METRICS[state.metric], v=m.get(rateOf(c));
   if(m.div){const t=Math.max(-1,Math.min(1,v/m.hi)); return t>=0?up(t):dn2(-t)}
   const t=Math.max(0,Math.min(1,(v-m.lo)/(m.hi-m.lo))); return (m.hue==='birth'?up:dn2)(t)}
 const metricsEl=document.getElementById('metrics');
@@ -599,7 +611,8 @@ function paintLegend(){const m=METRICS[state.metric];
   document.getElementById('ramp').style.background=m.div?`linear-gradient(90deg in oklab,${COL.death},${COL.mid} 50%,${COL.birth})`:`linear-gradient(90deg in oklab,${COL.mid},${COL[m.hue]})`}
 const tip=document.getElementById('tip'), plot=document.getElementById('plot');
 function showTip(c,ev){
-  tip.innerHTML=`<strong>${c.name}</strong><span>${T.pop}<b>${fmt(popAt(c,Date.now()))}</b></span><span>${T.birth}<b>${f2(c.b)}‰</b></span><span>${T.death}<b>${f2(c.d)}‰</b></span><span>${T.nat}<b>${c.nat>0?'+':''}${f2(c.nat)}‰</b></span>`;
+  const r=rateOf(c), yr=state.year!=null;
+  tip.innerHTML=`<strong>${c.name}${yr?' · '+state.year:''}</strong>${yr?'':`<span>${T.pop}<b>${fmt(popAt(c,Date.now()))}</b></span>`}<span>${T.birth}<b>${f2(r.b)}‰</b></span><span>${T.death}<b>${f2(r.d)}‰</b></span><span>${T.nat}<b>${r.nat>0?'+':''}${f2(r.nat)}‰</b></span>`;
   tip.style.display='block';
   const pb=plot.getBoundingClientRect(); let l=ev.clientX-pb.left+14, t=ev.clientY-pb.top+14;
   if(l+tip.offsetWidth>pb.width) l=ev.clientX-pb.left-tip.offsetWidth-14;
@@ -671,7 +684,7 @@ function draw(now){
     if(s.kind==='b'){ctx.shadowColor=COL.birth; ctx.shadowBlur=10; ctx.fillStyle=COL.birth; ctx.fill(); ctx.shadowBlur=0}
     else {ctx.strokeStyle=COL.ink; ctx.lineWidth=1.5; ctx.stroke()}
   }
-  if(dig){ const pulse=fx?.5+.5*Math.sin(now/260):0;
+  if(dig&&dig.show){ const pulse=fx?.5+.5*Math.sin(now/260):0;
     if(vis(dig.from)){ const p=proj(dig.from); ctx.beginPath(); ctx.arc(p[0],p[1],6,0,7); ctx.fillStyle=COL.paper; ctx.fill(); ctx.strokeStyle=COL.ink; ctx.lineWidth=2.5; ctx.stroke() }
     if(vis(dig.to)){ const p=proj(dig.to); ctx.beginPath(); ctx.arc(p[0],p[1],12+6*pulse,0,7); ctx.strokeStyle=COL.mark; ctx.lineWidth=2; ctx.globalAlpha=.8-.5*pulse; ctx.stroke(); ctx.globalAlpha=1;
       ctx.beginPath(); ctx.arc(p[0],p[1],7,0,7); ctx.fillStyle=COL.mark; ctx.fill(); ctx.strokeStyle=COL.paper; ctx.lineWidth=2; ctx.stroke() } }
@@ -967,7 +980,7 @@ function applyLang(l){
   document.getElementById('thN').textContent=T.nat+' ‰';
   const t=Date.now();
   document.getElementById('worldRates').textContent=fill(T.worldRates,{b:f1(W.b),d:f1(W.d),bs:f1(perSec(W,W.b,t)),ds:f1(perSec(W,W.d,t))});
-  sug.style.display='none'; feed.textContent=''; drawTicket(); tickNow(); paintSnd(); paintVillage(); tickMe(); paintGod(); paintDig(); paintLegend(); drawCard(); drawTable(); tickWorld();
+  sug.style.display='none'; feed.textContent=''; drawTicket(); tickNow(); paintSnd(); paintVillage(); tickMe(); paintGod(); paintDig(); paintYear(); paintLegend(); drawCard(); drawTable(); tickWorld();
 }
 langSel.addEventListener('change',()=>{applyLang(langSel.value); try{localStorage.setItem('pop-lang',LANG)}catch(e){}});
 
@@ -975,6 +988,20 @@ langSel.addEventListener('change',()=>{applyLang(langSel.value); try{localStorag
 for(const [n,cls] of [[90,'a'],[60,'b']]){ const el=document.createElement('div'); el.className='stars '+cls; let sh=[];
   for(let k=0;k<n;k++) sh.push(`${(Math.random()*100).toFixed(2)}vw ${(Math.random()*130).toFixed(2)}vh 0 ${Math.random()<.15?1:0}px rgba(238,240,255,${(.25+Math.random()*.6).toFixed(2)})`);
   el.style.boxShadow=sh.join(','); document.body.prepend(el) }
+
+/* ---------- the globe's year control ---------- */
+const yrEl=document.getElementById('yr'), yrPlay=document.getElementById('yrPlay'); let yrTimer=null;
+function paintYear(){ const y=state.year??new Date().getUTCFullYear(), on=state.year!=null;
+  yrEl.value=y; document.getElementById('yrOut').textContent=y; document.getElementById('yrNow').hidden=!on;
+  const note=document.getElementById('yrNote'); note.hidden=!on; note.textContent=on?fill(T.yrNote,{y}):'';
+  yrPlay.textContent=yrTimer?T.gStop:T.gPlay; yrPlay.setAttribute('aria-pressed',!!yrTimer) }
+function setGlobeYear(y){ state.year=y; paintYear(); paintPlot() }
+function stopYear(){ if(yrTimer){clearInterval(yrTimer); yrTimer=null; paintYear()} }
+yrEl.oninput=()=>{stopYear(); setGlobeYear(+yrEl.value)};
+document.getElementById('yrNow').onclick=()=>{stopYear(); setGlobeYear(null)};
+yrPlay.onclick=()=>{ if(yrTimer) return stopYear();
+  if(state.year==null||state.year>=2100) setGlobeYear(1950);
+  yrTimer=setInterval(()=>{ state.year>=2100?stopYear():setGlobeYear(state.year+1) },120); paintYear() };
 
 /* ---------- dig through the Earth: the antipode of a start point; a visitor's own position never leaves the page ---------- */
 const digSel=document.getElementById('digSel'), digErr=document.getElementById('digErr');
@@ -1001,7 +1028,7 @@ document.getElementById('digMe').onclick=()=>{ digErr.textContent='';
   const fail=()=>{digErr.textContent=T.digNo};
   if(!navigator.geolocation) return fail();
   navigator.geolocation.getCurrentPosition(p=>{ const ll=[p.coords.longitude,p.coords.latitude], f=landAt(ll); digStart={ll,c:f?f.c:null,me:true}; paintDig() },fail,{maximumAge:6e5,timeout:8000}) };
-document.getElementById('digShow').onclick=()=>{ if(!dig) return;
+document.getElementById('digShow').onclick=()=>{ if(!dig) return; dig.show=true;
   showTab('globe',true); cvs.scrollIntoView({block:'center',behavior:reduce?'auto':'smooth'}); userTook=true; spin=0;
   const go=(ll,dur)=>{ const to=[-ll[0],Math.max(-80,Math.min(80,-ll[1])),0]; to[0]=rot[0]+((((to[0]-rot[0])%360)+540)%360-180); tween={from:rot.slice(),to,t0:performance.now(),dur} };
   if(reduce||state.paused) go(dig.to,1); else { go(dig.from,700); setTimeout(()=>go(dig.to,2600),1100) } };
@@ -1047,7 +1074,8 @@ function paintGod(){
     const r=document.createElement('input'); r.type='range'; r.id='grange'; r.min=H.y0; r.max=2100; r.step=1; r.value=G.year; r.dir='ltr'; r.oninput=()=>{stopPlay(); setYear(+r.value)};
     ctl.append(lab,out,r);
     chip(T.gPlay,()=>{ if(G.play) return stopPlay(); if(G.year>=2100) setYear(H.y0);
-      G.play=setInterval(()=>{ G.year>=2100?stopPlay():setYear(G.year+1) },110); const b=gEl('gplay'); b.textContent=T.gStop; b.setAttribute('aria-pressed',true) },'gplay').setAttribute('aria-pressed',false) }
+      G.play=setInterval(()=>{ G.year>=2100?stopPlay():setYear(G.year+1) },110); const b=gEl('gplay'); b.textContent=T.gStop; b.setAttribute('aria-pressed',true) },'gplay').setAttribute('aria-pressed',false);
+    chip(T.digShow,()=>{ const y=G.year; showTab('globe',true); setGlobeYear(y); cvs.scrollIntoView({block:'center',behavior:reduce?'auto':'smooth'}) }) }
   paintGodOut() }
 /* everything that depends on the scenario's settings: third tile, sentence and chart */
 function paintGodOut(){
@@ -1104,6 +1132,7 @@ function showTab(name,push){
   document.querySelectorAll('[data-panel]').forEach(e=>{e.hidden=e.dataset.panel!==tab});
   document.querySelector('.controls').hidden=tab==='explore'||tab==='god';
   if(tab==='god') paintGod(); else stopPlay();
+  if(tab!=='globe') stopYear();
   tabsEl.querySelectorAll('button').forEach(b=>{const on=b.dataset.tab===tab; b.setAttribute('aria-selected',on); b.tabIndex=on?0:-1});
   if(push) history.replaceState(null,'','#'+tab);
   if(tab==='ranking'){const tr=tb.querySelector('tr.sel'), sc=document.getElementById('scroll'); if(tr) sc.scrollTop=tr.offsetTop-sc.clientHeight/2}
