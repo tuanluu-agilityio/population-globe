@@ -778,6 +778,9 @@ function guessCountry(){
   try{ let z=Intl.DateTimeFormat().resolvedOptions().timeZone; z=ZONE_OLD[z]||z; let best=null, bw=0;
     for(const c of C){ const tz=WPP.tz[c.iso]; if(!tz) continue;
       const w=typeof tz==='string'?+(tz===z):(tz.find(e=>e[0]===z)||[0,0])[1]; if(w*c.p0>bw){bw=w*c.p0; best=c} }
+    /* Asia/Bangkok is what many devices report for all of UTC+7 (Windows: "Bangkok, Hanoi, Jakarta"), so let the device's languages decide */
+    if(z==='Asia/Bangkok'){ const by={vi:'VN',id:'ID',km:'KH',lo:'LA',th:'TH'}; let saved=''; try{ saved=localStorage.getItem('pop-lang')||'' }catch(e){}
+      for(const l of [...(navigator.languages||[navigator.language||'']),saved]){ const k=by[String(l).slice(0,2).toLowerCase()], c=k&&C.find(c=>c.iso===k); if(c) return c } }
     if(best) return best }catch(e){}
   const m=/[-_]([A-Za-z]{2})\b/.exec(navigator.language||''); return m?C.find(c=>c.iso===m[1].toUpperCase()):null }
 const state = {sel: guessCountry()||C.find(c=>c.iso==='VN')||C[0], reg:-1, sort:'pop', dir:-1, paused:false};
