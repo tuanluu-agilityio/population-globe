@@ -495,16 +495,103 @@ body.calm .heart.beat{animation:none}
 .yrow .gyear{font-size:18px}
 .yrow input[type=range]{flex:1 1 160px;min-width:0;max-width:420px;accent-color:var(--mark)}
 #yrNote{margin:0 0 6px}
+
+/* ---------- layout: a sticky bar with the tabs, the live counters only on the home tab, the globe near the top,
+   sections as cards; on phones the tabs are a bar at the bottom. Show mode (body.cine) keeps its own layout. ---------- */
+body:not(.cine) .sheet{padding-top:0}
+body:not(.cine) .sheet>*{order:6}
+.mast{order:0!important;position:sticky;top:0;z-index:20;flex-wrap:nowrap;align-items:center;gap:8px 16px;padding:10px 0;background:rgba(10,15,44,.84);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.mast h1{font-size:17px;line-height:1.2;white-space:nowrap;flex:none}
+.mast .tabs{position:static;flex:1;min-width:0;justify-content:center;gap:4px;padding:0;border:0;background:none}
+.tabs button{flex:none;max-width:none;display:inline-flex;align-items:center;justify-content:center;gap:7px;border-color:transparent;padding:8px 14px;font-size:13.5px;white-space:nowrap}
+.tabs button:hover{color:var(--ink);background:rgba(255,255,255,.07)}
+.tabs button[aria-selected="true"]:hover{color:var(--paper);background:var(--ink)}
+.tabs svg{width:16px;height:16px;flex:none}
+.mini{display:none;font-size:13px;font-weight:600;color:var(--mark);white-space:nowrap}
+body:not([data-tab="globe"]) .mini{display:inline}
+.mtools{display:flex;align-items:center;gap:8px;flex:none}
+.foot{order:9!important;padding:22px 0 0;color:var(--muted);font-size:13px}
+.foot p{margin:0;max-width:80ch}
+.main{scroll-margin-top:72px}
+/* the live counters belong to the home tab */
+body:not(.cine):not([data-tab="globe"]) .arrive,body:not(.cine):not([data-tab="globe"]) .band{display:none}
+body:not(.cine) .arrive{order:1;display:flex;flex-wrap:wrap;align-items:center;gap:6px 28px;padding:10px 0;background:none}
+body:not(.cine) .arr-main{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px;padding:0;border:0}
+body:not(.cine) .arr-main .eyebrow{margin:0}
+body:not(.cine) .arr-big{margin:0}
+body:not(.cine) .arr-big b{font-size:clamp(26px,3vw,38px);line-height:1}
+body:not(.cine) .arr-big span{font-size:14px}
+body:not(.cine) .arr-bd{margin:0;font-size:13px}
+body:not(.cine) .arr-side{flex:1;min-width:240px;display:flex;flex-direction:row;align-items:center;justify-content:flex-end;gap:12px;padding:0}
+body:not(.cine) .arr-as{margin:0;font-size:13.5px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+body:not(.cine) .arr-bar,body:not(.cine) .arr-next,body:not(.cine) .arr-in,body:not(.cine) .arr-act small{display:none}
+body:not(.cine) .arr-act{margin:0;flex:none}
+body:not(.cine) .band{order:2}
+body:not(.cine) .world{padding-block:10px 12px}
+body:not(.cine) .odo{font-size:clamp(36px,6.4vw,80px)}
+body:not(.cine) .today div{padding-block:5px}
+body:not(.cine) .today .val{font-size:clamp(20px,2.3vw,30px)}
+body:not(.cine) .controls{order:3;padding:10px 0}
+body:not(.cine) .main{order:4}
+body:not(.cine) .lot{order:5}
+body:not(.cine) .plot>h2{display:none}
+body:not(.cine) .plot{display:flex;flex-wrap:wrap;align-items:center;gap:0 20px}
+body:not(.cine) .plot>*{flex:0 0 100%;min-width:0;order:2}
+body:not(.cine) .plot>.mrow{flex:0 1 auto;order:0;margin-block:10px 6px}
+body:not(.cine) .plot>.yrow{flex:1 1 320px;order:0;margin-block:10px 6px}
+body:not(.cine) .plot>#yrNote{order:1}
+body:not(.cine) .plot>#plotSub{order:3;margin-top:10px}
+body:not(.cine) .controls{flex-wrap:nowrap;min-width:0}
+body:not(.cine) .controls .search{flex:0 0 min(300px,40%)}
+body:not(.cine) .controls .chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;min-width:0}
+body:not(.cine) .controls .chips::-webkit-scrollbar{display:none}
+body:not(.cine) .controls .chips>*{flex:none}
+/* sections as cards */
+body:not(.cine) .extra,body:not(.cine) .humanity,body:not(.cine) .lot{margin-top:16px;padding:22px clamp(16px,2.4vw,28px);border:1px solid var(--hair);border-radius:20px;background:rgba(18,26,68,.5)}
+body:not(.cine) .you{border-color:rgba(255,209,102,.35)}
+@media (max-width:920px){
+  body:not(.cine) .today{display:flex;gap:12px}
+  body:not(.cine) .today div{flex:1;min-width:0;flex-direction:column;align-items:flex-start;gap:2px;border-bottom:0;padding-block:8px}
+  body:not(.cine) .today .lab small{display:none}
+}
+@media (max-width:480px){.mini{display:none!important}}
+@media (max-width:1180px){
+  .mast h1{font-size:15px}
+  .tabs button{padding:8px 10px}
+  .tabs button:not([aria-selected="true"]) span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+}
+@media (max-width:760px){
+  .mast{-webkit-backdrop-filter:none;backdrop-filter:none;background:var(--paper);gap:8px;padding:8px 0}
+  .mast h1{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}
+  .mast .tabs{position:fixed;inset:auto 0 0 0;z-index:30;justify-content:space-around;gap:0;padding:5px 4px calc(5px + env(safe-area-inset-bottom));background:rgba(10,15,44,.96);border-top:1px solid var(--hair)}
+  .tabs button{flex:1 1 0;min-width:0;flex-direction:column;gap:3px;padding:6px 2px;font-size:10.5px;font-weight:600;border-radius:12px}
+  .tabs button span,.tabs button:not([aria-selected="true"]) span{position:static;width:auto;height:auto;clip-path:none;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .tabs button[aria-selected="true"],.tabs button[aria-selected="true"]:hover{background:none;border-color:transparent;color:var(--mark)}
+  .tabs svg{width:21px;height:21px}
+  body:not(.cine) .sheet{padding-bottom:calc(78px + env(safe-area-inset-bottom))}
+  body:not(.cine) .arr-side{flex:none;min-width:0}
+  body:not(.cine) .arr-as{display:none}
+  body:not(.cine) .controls{display:block;min-width:0}
+  body:not(.cine) .controls .search{max-width:none}
+  body:not(.cine) .controls .chips{margin-top:8px}
+  body:not(.cine) .extra,body:not(.cine) .humanity,body:not(.cine) .lot{padding:16px 14px;border-radius:16px;margin-top:12px}
+}
 </style>
 </head>
 <body>
 <div class="sheet">
   <header class="mast">
     <h1 data-t="h1">Địa cầu dân số</h1>
-    <div class="side">
-      <div class="mtools"><button type="button" class="chip cinego" id="cineBtn"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-t="cine"></span></button><select id="lang" aria-label="Language / Ngôn ngữ"></select></div>
-      <p><span class="live"><i></i><span data-t="live"></span></span> · <span data-t="intro"></span></p>
-    </div>
+    <nav class="tabs" role="tablist" id="tabs">
+      <button type="button" role="tab" id="t-globe" data-tab="globe"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="6.2"/><path d="M1.8 8h12.4M8 1.8c2.2 2 2.2 10.400 0 12.4M8 1.8c-2.200 2-2.200 10.400 0 12.4"/></svg><span data-t="tabGlobe"></span></button>
+      <button type="button" role="tab" id="t-race" data-tab="race"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3.500h7M2 8h11.500M2 12.500h4.500"/></svg><span data-t="tabRace"></span></button>
+      <button type="button" role="tab" id="t-me" data-tab="me"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="5.200" r="2.700"/><path d="M2.800 14c.5-3 2.500-4.500 5.200-4.500s4.700 1.500 5.200 4.500"/></svg><span data-t="tabMe"></span></button>
+      <button type="button" role="tab" id="t-explore" data-tab="explore"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="6.2"/><path d="M10.600 5.400 9.200 9.200 5.400 10.600 6.800 6.800z"/></svg><span data-t="tabExplore"></span></button>
+      <button type="button" role="tab" id="t-god" data-tab="god"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4.500h12M2 11.500h12"/><circle cx="5.500" cy="4.500" r="1.800"/><circle cx="10.500" cy="11.500" r="1.800"/></svg><span data-t="tabGod"></span></button>
+      <button type="button" role="tab" id="t-ranking" data-tab="ranking"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5.500 4h8.500M5.500 8h8.500M5.500 12h8.500M2 4h.5M2 8h.5M2 12h.5"/></svg><span data-t="ledger"></span></button>
+    </nav>
+    <span class="mini num" id="mini" dir="ltr" aria-hidden="true"></span>
+    <div class="mtools"><button type="button" class="chip cinego" id="cineBtn"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-t="cine"></span></button><select id="lang" aria-label="Language / Ngôn ngữ"></select></div>
   </header>
 
   <section class="arrive" aria-labelledby="arrH">
@@ -535,13 +622,6 @@ body.calm .heart.beat{animation:none}
     </div>
   </section>
 
-  <nav class="tabs" role="tablist" id="tabs">
-    <button type="button" role="tab" id="t-globe" data-tab="globe" data-t="tabGlobe"></button>
-    <button type="button" role="tab" id="t-race" data-tab="race" data-t="tabRace"></button>
-    <button type="button" role="tab" id="t-explore" data-tab="explore" data-t="tabExplore"></button>
-    <button type="button" role="tab" id="t-god" data-tab="god" data-t="tabGod"></button>
-    <button type="button" role="tab" id="t-ranking" data-tab="ranking" data-t="ledger"></button>
-  </nav>
 
   <section class="controls">
     <div class="search">
@@ -591,7 +671,7 @@ body.calm .heart.beat{animation:none}
     </aside>
   </section>
 
-  <section data-panel="explore" class="extra" aria-labelledby="meH">
+  <section data-panel="me" class="extra you" aria-labelledby="meH">
     <h2 class="h2" id="meH" data-t="meTitle"></h2>
     <p class="invited" id="invited" hidden><b id="invitedBy"></b> <span data-t="invitedHow"></span></p>
     <p class="sub" data-t="meSub"></p>
@@ -723,6 +803,7 @@ body.calm .heart.beat{animation:none}
     </div>
     <p class="foot" data-t="foot"></p>
   </section>
+  <footer class="foot"><p><span class="live"><i></i><span data-t="live"></span></span> · <span data-t="intro"></span></p></footer>
   <section class="filmbox" id="filmBox" aria-labelledby="filmH">
     <p class="eyebrow" id="filmH" data-t="filmTitle"></p>
     <p class="fname" id="filmN"></p>
@@ -793,7 +874,7 @@ function setOdo(str){
   while(odo.children.length>str.length) odo.lastChild.remove();
   for(let k=0;k<str.length;k++){const s=odo.children[k]; if(s.textContent!==str[k]){s.textContent=str[k]; s.className=/\d/.test(str[k])?'':'sep'; if(!reduce&&!state.paused&&s.animate) s.animate([{transform:'translateY(-45%)',opacity:.15},{transform:'none',opacity:1}],{duration:240,easing:'ease-out'})}}
 }
-function tickWorld(){
+function tickWorld(){ { const m=document.getElementById('mini'); if(m&&typeof tab!=='undefined'&&tab!=='globe') m.textContent=fmt(popAt(W,Date.now())) }
   const t=Date.now();
   setOdo(fmt(popAt(W,t)));
   const mid=new Date(); mid.setHours(0,0,0,0);
@@ -850,7 +931,7 @@ function makeCard({lead,big,cap,sub,size=150}){
 /* invite link: carries the inviter's name only, never a birth date or a number; the friend sees who invited them */
 const invFrom=(new URLSearchParams(location.search).get('from')||'').replace(/[\u0000-\u001f<>]/g,'').trim().replace(/\s+/g,' ').slice(0,40);
 function paintInvite(){ const el=document.getElementById('invited'); if(!el) return; el.hidden=!invFrom; if(invFrom) document.getElementById('invitedBy').textContent=fill(T.invitedBy,{n:invFrom}) }
-function inviteUrl(){ const n=who(); return location.origin+location.pathname+(n?'?from='+encodeURIComponent(n):'')+'#explore' }
+function inviteUrl(){ const n=who(); return location.origin+location.pathname+(n?'?from='+encodeURIComponent(n):'')+'#me' }
 async function invite(btn){ const url=inviteUrl(), done=t=>{ btn.textContent=t; clearTimeout(btn._t); btn._t=setTimeout(()=>{ btn.textContent=T.invite },2600) };
   if(navigator.share){ try{ await navigator.share({title:T.h1,text:T.inviteText,url}); return }catch(e){ if(e&&e.name==='AbortError') return } }
   try{ await navigator.clipboard.writeText(url); done(T.inviteCopied) }catch(e){ window.prompt(T.invite,url) } }
@@ -1068,7 +1149,7 @@ function drawTable(){
     <td class="r mut">${every(1/perSec(c,c.b,t))}</td></tr>`).join('');
 }
 function tickTable(){const t=Date.now(); tb.querySelectorAll('[data-p]').forEach(td=>{td.textContent=fmt(popAt(C[td.dataset.p],t))})}
-const openOnGlobe=tr=>{ select(C[tr.dataset.i]); showTab('globe',true); tabsEl.scrollIntoView({behavior:reduce?'auto':'smooth'}) };
+const openOnGlobe=tr=>{ select(C[tr.dataset.i]); showTab('globe',true); document.getElementById('main').scrollIntoView({behavior:reduce?'auto':'smooth'}) };
 tb.addEventListener('click',e=>{const tr=e.target.closest('tr'); if(tr) openOnGlobe(tr)});
 tb.addEventListener('keydown',e=>{if(e.key==='Enter'){const tr=e.target.closest('tr'); if(tr) openOnGlobe(tr)}});
 
@@ -1380,7 +1461,7 @@ function startFilm(){ tickMe(); const hint=filmEl('filmHint'); if(!me){ hint.tex
   film={sc:filmScenes(),i:0}; const dots=filmEl('filmDots'); dots.textContent='';
   film.sc.forEach((s,k)=>{ const d=document.createElement('button'); d.type='button'; d.setAttribute('aria-label',(k+1)+' / '+film.sc.length); d.onclick=e=>{e.stopPropagation(); filmShow(k)}; dots.append(d) });
   filmEl('filmN').textContent=who()?fill(T.hello,{n:who()}):''; document.body.classList.add('film'); setCine(true); if(state.sel.feat) turnTo(state.sel.feat.cen,1200); filmShow(0) }
-function endFilm(){ if(!film) return; clearInterval(film.yt); clearTimeout(film.t1); clearTimeout(film.t2); film=null; document.body.classList.remove('film'); setGlobeYear(null); showTab('explore',true); filmEl('filmGo').focus() }
+function endFilm(){ if(!film) return; clearInterval(film.yt); clearTimeout(film.t1); clearTimeout(film.t2); film=null; document.body.classList.remove('film'); setGlobeYear(null); showTab('me',true); filmEl('filmGo').focus() }
 filmEl('filmGo').onclick=startFilm;
 dob.addEventListener('input',()=>{ filmEl('filmHint').textContent='' });
 document.getElementById('who').addEventListener('input',tickMe);
@@ -1533,19 +1614,20 @@ function gHover(e){ if(!gx) return; const box=gsvg.node().getBoundingClientRect(
   tip.hidden=false; const px=gx(y)/600*box.width; tip.style.left=Math.max(0,Math.min(box.width-tip.offsetWidth,px+(px>box.width/2?-tip.offsetWidth-10:10)))+'px' }
 gsvg.on('pointermove',gHover).on('pointerdown',gHover).on('pointerleave',()=>{gEl('gtip').hidden=true; d3.select('#ghair').attr('visibility','hidden')});
 
-/* ---------- tabs: one view at a time, remembered in the address as #globe, #race, #explore, #god or #ranking ---------- */
-const TABS=['globe','race','explore','god','ranking'], tabsEl=document.getElementById('tabs');
+/* ---------- tabs: one view at a time, remembered in the address as #globe, #race, #me, #explore, #god or #ranking ---------- */
+const TABS=['globe','race','me','explore','god','ranking'], tabsEl=document.getElementById('tabs');
 let tab='globe';
 function showTab(name,push){
-  tab=TABS.includes(name)?name:'globe';
+  if(name==='explore'&&invFrom&&!showTab.met){ name='me' } showTab.met=true;   /* invite links made before the personal tab existed point at #explore */
+  tab=TABS.includes(name)?name:'globe'; document.body.dataset.tab=tab;
   document.querySelectorAll('[data-panel]').forEach(e=>{e.hidden=!e.dataset.panel.split(' ').includes(tab)});
   document.getElementById('main').classList.toggle('racing',tab==='race'); if(tab!=='race') stopRace();
-  document.querySelector('.controls').hidden=tab==='explore'||tab==='god';
+  document.querySelector('.controls').hidden=tab==='explore'||tab==='god'||tab==='me';
   if(tab==='god') paintGod(); else stopPlay();
   if(tab!=='globe') stopYear();
   if(tab==='race') paintRace();
   tabsEl.querySelectorAll('button').forEach(b=>{const on=b.dataset.tab===tab; b.setAttribute('aria-selected',on); b.tabIndex=on?0:-1});
-  if(push) history.replaceState(null,'','#'+tab);
+  if(push){ history.replaceState(null,'','#'+tab); if(!document.body.classList.contains('cine')) scrollTo(0,0) }
   if(tab==='ranking'){const tr=tb.querySelector('tr.sel'), sc=document.getElementById('scroll'); if(tr) sc.scrollTop=tr.offsetTop-sc.clientHeight/2}
   dirty=true }
 tabsEl.addEventListener('click',e=>{const b=e.target.closest('button'); if(b) showTab(b.dataset.tab,true)});

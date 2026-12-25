@@ -12,9 +12,9 @@ Trang web trực quan hóa dân số thế giới, tỉ lệ sinh và tỉ lệ 
 - Cuộc đua dân số (tab riêng, `#race`): mười nước đông dân nhất qua từng năm 1950–2100, chạy cùng địa cầu theo năm; tự dừng ở các mốc lớn (nước đứng đầu đổi chủ, dân số thế giới đạt đỉnh), nước đang chọn luôn có viền vàng và có ảnh chia sẻ thứ hạng.
 - Bạn đứng ở đâu trong nhân loại: từ ngày sinh, tính bao nhiêu phần trăm người đang sống trẻ hơn bạn (nhóm 5 tuổi của LHQ, chia đều trong nhóm) và năm bạn vượt tuổi trung vị của thế giới.
 - Chế độ trình chiếu: địa cầu và các bộ đếm phủ kín màn hình, cứ 9 giây chuyển sang một nước khác; thoát bằng nút hoặc phím Esc.
-- Liên kết mời bạn bè: nút "Mời bạn bè" trên giấy chứng nhận và ở cuối phim tạo liên kết chỉ mang tên người mời (`?from=Tên#explore`), không mang ngày sinh hay con số; người nhận thấy lời mời ngay đầu tab Khám phá.
+- Liên kết mời bạn bè: nút "Mời bạn bè" trên giấy chứng nhận và ở cuối phim tạo liên kết chỉ mang tên người mời (`?from=Tên#me`), không mang ngày sinh hay con số; người nhận thấy lời mời ngay đầu tab Bạn.
 - Số thứ tự của bạn: từ ngày sinh, một tấm giấy chứng nhận ghi tên và số thứ tự ước tính của người xem trong số những người đang sống trên Trái Đất vào ngày họ chào đời; có ảnh chia sẻ và hiện ở cảnh kết của phim.
-- Thế giới trong đời bạn: từ ngày sinh, một đoạn phim ngắn ở chế độ trình chiếu kể lại thế giới ngày bạn sinh, năm bạn 18 tuổi, hôm nay và lúc về già, địa cầu tua theo từng năm; có ảnh chia sẻ. Mục ngày sinh nằm đầu tab Khám phá. Có thể nhập thêm tên (không bắt buộc, chỉ nằm trên máy người dùng): tên hiện trong phim, trên thanh vị trí theo tuổi và trên mọi ảnh chia sẻ.
+- Thế giới trong đời bạn: từ ngày sinh, một đoạn phim ngắn ở chế độ trình chiếu kể lại thế giới ngày bạn sinh, năm bạn 18 tuổi, hôm nay và lúc về già, địa cầu tua theo từng năm; có ảnh chia sẻ. Mục ngày sinh nằm ở tab Bạn. Có thể nhập thêm tên (không bắt buộc, chỉ nằm trên máy người dùng): tên hiện trong phim, trên thanh vị trí theo tuổi và trên mọi ảnh chia sẻ.
 - Xổ số nơi sinh: "được sinh ra" ngẫu nhiên theo tỉ lệ số ca sinh của từng nước, kèm vài con số về cuộc đời ở đó.
 - Nhân loại ngay lúc này: ước tính thô số người đang ở ban ngày, ban đêm, giờ ngủ, đón bình minh (ngày đêm theo vị trí Mặt Trời; giờ giấc theo múi giờ chính thức, nước nhiều múi giờ chia dân số theo ước lượng).
 - Nghe dân số: mỗi ca sinh và tử ước tính phát ra một âm thanh, cho cả thế giới hoặc một nước.
@@ -27,7 +27,7 @@ Trang web trực quan hóa dân số thế giới, tỉ lệ sinh và tỉ lệ 
 - Tô màu theo tăng tự nhiên, tỉ lệ sinh hoặc tỉ lệ tử; lọc theo khu vực; tìm kiếm; bảng xếp hạng sắp xếp được.
 - Địa cầu theo năm: kéo thanh năm 1950–2100 để xem màu từng nước theo tỉ lệ sinh tử năm đó (mốc 5 năm của LHQ, nội suy ở giữa).
 - Chế độ Tạo hoá: bốn kịch bản giả định (cả thế giới như một nước, búng tay, một ngày không ai chết, tua thời gian 1950–2100). Là phép tính đơn giản, không phải dự báo.
-- Năm tab: Địa cầu, Cuộc đua, Khám phá, Tạo hoá, Sổ xếp hạng, mỗi tab có đường dẫn riêng (`#globe`, `#race`, `#explore`, `#god`, `#ranking`).
+- Sáu tab: Địa cầu, Cuộc đua, Bạn, Khám phá, Tạo hoá, Sổ xếp hạng, mỗi tab có đường dẫn riêng (`#globe`, `#race`, `#me`, `#explore`, `#god`, `#ranking`). Tab nằm trên thanh dính ở đầu trang; trên điện thoại là thanh ở đáy màn hình. Bộ đếm lớn chỉ hiện ở tab Địa cầu, các tab khác có bộ đếm nhỏ trên thanh đầu trang.
 - Giao diện 11 ngôn ngữ: Tiếng Việt, English, 中文, हिन्दी, Español, Français, العربية, বাংলা, Português, Русский, اردو.
 
 ## Tệp
