@@ -75,6 +75,62 @@ button,input{font:inherit;color:inherit}
   .arr-side{padding-block:4px 8px;gap:4px}.arr-as{font-size:14px}.arr-in{font-size:12.5px}.arr-act small{display:none}
 }
 
+/* where you stand among everyone alive */
+.merank{margin-top:14px;max-width:720px}
+.merank .arr-big b{font-size:clamp(40px,6vw,76px)}
+.mestrip{position:relative;height:12px;border-radius:6px;background:var(--hair);margin:30px 0 4px;direction:ltr}
+.mestrip i{position:absolute;inset:0 auto 0 0;border-radius:6px;background:linear-gradient(90deg,var(--death),var(--mark))}
+.mestrip b{position:absolute;bottom:100%;transform:translateX(-50%);font:700 12px var(--body);color:var(--mark);white-space:nowrap;padding-bottom:9px}
+.mestrip b::after{content:"";position:absolute;left:50%;bottom:-2px;width:2px;height:22px;background:var(--mark);transform:translateX(-50%)}
+.meticks{display:flex;justify-content:space-between;font:11px var(--mono);color:var(--muted);direction:ltr}
+.merank .arr-act{margin-top:10px}
+/* the population race */
+.main.racing{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr)}
+.race{padding-block:16px;padding-inline:20px 0;min-width:0}
+.rhead{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin:10px 0 6px}
+.rhead .born{padding:10px 22px;font-size:15px}
+.ryear{font:900 clamp(34px,4vw,52px)/1 var(--display);font-variant-numeric:tabular-nums}
+.rworld{color:var(--muted);font-size:13px}
+.race input[type=range]{width:100%;height:28px;margin:0;accent-color:var(--mark)}
+.rbars{list-style:none;margin:8px 0 0;padding:0;position:relative;transition:height .25s}
+.rbars li{position:absolute;inset-inline:0;top:0;height:30px;display:grid;grid-template-columns:2.4em minmax(0,1fr);align-items:center;gap:6px;transition:transform .28s ease,opacity .25s;cursor:pointer}
+.rbars .rk{font:700 13px var(--mono);color:var(--muted);text-align:end}
+.rbars .tr{position:relative;height:26px;border-radius:6px;background:var(--panel);overflow:hidden;display:flex;align-items:center;justify-content:space-between;gap:8px;padding-inline:8px;border:1px solid transparent}
+.rbars .tr i{position:absolute;inset-block:0;inset-inline-start:0;opacity:.62;border-radius:5px;transition:width .28s linear,background-color .28s}
+.rbars .tr span,.rbars .tr b{position:relative;font-size:13px;white-space:nowrap;text-shadow:0 1px 2px var(--paper),0 0 6px var(--paper)}
+.rbars .tr span{overflow:hidden;text-overflow:ellipsis;font-weight:600}
+.rbars .tr b{font-family:var(--mono);font-weight:600}
+.rbars li.me .tr{border-color:var(--mark);box-shadow:0 0 12px rgba(255,209,102,.35)} .rbars li.me .rk{color:var(--mark)}
+.rbars li.out{opacity:0;pointer-events:none}
+.revt{min-height:1.5em;margin:12px 0 4px;font:700 15px/1.4 var(--display);color:var(--mark)}
+.rlog{list-style:none;margin:0 0 10px;padding:0;color:var(--muted);font-size:13px}
+.calm .rbars li,.calm .rbars .tr i{transition:none}
+@media (prefers-reduced-motion:reduce){.rbars li,.rbars .tr i{transition:none}}
+@media (max-width:920px){.main.racing{grid-template-columns:minmax(0,1fr)}.main.racing .race{order:-1;padding-inline-start:0;border-bottom:1px solid var(--hair)}}
+/* show mode: the globe and the counters fill the screen */
+.cinecap,.cinebar{display:none}
+body.cine{overflow:hidden}
+body.cine .sheet{position:fixed;inset:0;z-index:60;max-width:none;margin:0;padding:3vmin 4vmin;background:var(--paper);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:1fr auto auto 1fr;column-gap:4vmin;overflow:hidden}
+body.cine .sheet>*:not(.arrive):not(.band):not(.main):not(.cinebar):not(.stars){display:none}
+body.cine .arrive{grid-area:2/1;grid-template-columns:minmax(0,1fr);border:0;background:none}
+body.cine .band{grid-area:3/1;grid-template-columns:minmax(0,1fr);border:0}
+body.cine .main{grid-area:1/2/5/3;grid-template-columns:minmax(0,1fr);border:0;align-self:center}
+body.cine .arr-main,body.cine .world,body.cine .plot{border:0;padding-inline:0}
+body.cine .arr-in,body.cine .arr-act,body.cine .world small,body.cine .card,body.cine .race,body.cine .plot>h2,body.cine .plot>.sub,body.cine .mrow,body.cine .yrow,body.cine .legend,body.cine .tip{display:none!important}
+body.cine .arr-side{padding-inline:0;padding-top:0}
+body.cine .world .odo{font-size:min(5.1vw,120px)!important}
+body.cine #globe{max-width:min(84vh,100%)}
+body.cine .cinecap{display:block;text-align:center;margin:8px 0 0;font:700 clamp(15px,2vw,24px) var(--display)}
+body.cine .cinecap b{color:var(--mark)}
+body.cine .cinebar{display:flex;gap:8px;position:fixed;bottom:2vmin;inset-inline-end:3vmin;z-index:61;opacity:.6;transition:opacity .2s}
+body.cine .cinebar:hover,body.cine .cinebar:focus-within{opacity:1}
+body.cine .cinebar .chip{background:var(--paper)}
+@media (max-aspect-ratio:1/1){
+  body.cine .sheet{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto 1fr}
+  body.cine .arrive{grid-area:1/1} body.cine .band{grid-area:2/1} body.cine .main{grid-area:3/1}
+  body.cine .world .odo{font-size:min(10.2vw,120px)!important} body.cine #globe{max-width:min(46vh,100%)} body.cine .today{display:none}
+}
+
 /* counter band */
 .band{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:0;border-bottom:1px solid var(--hair)}
 .world{padding-block:18px;padding-inline:0 24px;border-inline-end:1px solid var(--hair);min-width:0}
@@ -287,7 +343,7 @@ tbody tr{transition:background-color .15s}
 /* tabs */
 [hidden]{display:none!important}
 .tabs{display:flex;gap:6px;position:sticky;top:0;z-index:15;background:var(--paper);padding:10px 0;border-bottom:1px solid var(--hair)}
-.tabs button{flex:1;max-width:240px;font:700 14px var(--body);color:var(--muted);background:none;border:1px solid var(--hair);border-radius:999px;padding:10px 12px;cursor:pointer}
+.tabs button{flex:1;max-width:220px;font:700 14px var(--body);color:var(--muted);background:none;border:1px solid var(--hair);border-radius:999px;padding:10px 12px;cursor:pointer}
 .tabs button[aria-selected="true"]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
 /* phones: compact header and counters so the content starts on the first screen */
 @media (max-width:600px){
@@ -425,6 +481,7 @@ body.calm .heart.beat{animation:none}
 
   <nav class="tabs" role="tablist" id="tabs">
     <button type="button" role="tab" id="t-globe" data-tab="globe" data-t="tabGlobe"></button>
+    <button type="button" role="tab" id="t-race" data-tab="race" data-t="tabRace"></button>
     <button type="button" role="tab" id="t-explore" data-tab="explore" data-t="tabExplore"></button>
     <button type="button" role="tab" id="t-god" data-tab="god" data-t="tabGod"></button>
     <button type="button" role="tab" id="t-ranking" data-tab="ranking" data-t="ledger"></button>
@@ -446,7 +503,7 @@ body.calm .heart.beat{animation:none}
     <div class="ticket" id="ticket" aria-live="polite" hidden></div>
   </section>
 
-  <section class="main" data-panel="globe">
+  <section class="main" id="main" data-panel="globe race">
     <div class="plot" id="plot">
       <h2 class="h2" data-t="plotTitle"></h2>
       <p class="sub" id="plotSub" data-t="plotSub"></p>
@@ -460,11 +517,23 @@ body.calm .heart.beat{animation:none}
         <span class="k"><span class="dotd"></span><span data-t="sparkD"></span></span>
         <span class="k"><span class="dotn"></span><span data-t="night"></span></span>
         <button class="chip" id="pause" aria-pressed="false"></button>
+        <button type="button" class="chip" id="cineBtn" data-t="cine"></button>
       </div>
+      <p class="cinecap" id="cineCap"></p>
       <div class="feed" id="feed"></div>
       <div class="tip" id="tip"></div>
     </div>
-    <aside class="card" id="card" aria-live="off"></aside>
+    <aside class="card" id="card" aria-live="off" data-panel="globe"></aside>
+    <aside class="race" id="race" data-panel="race" aria-labelledby="raceH">
+      <h2 class="h2" id="raceH" data-t="raceTitle"></h2>
+      <p class="sub" data-t="raceSub"></p>
+      <div class="rhead"><button type="button" class="born" id="raceGo"></button><output class="ryear" id="raceY"></output><span class="rworld" id="raceW"></span></div>
+      <input type="range" id="raceR" min="1950" max="2100" step="1" dir="ltr" aria-labelledby="raceH">
+      <ol class="rbars" id="raceBars"></ol>
+      <p class="revt" id="raceEvt" aria-live="polite"></p>
+      <ul class="rlog" id="raceLog"></ul>
+      <div class="arr-act"><button type="button" class="chip" id="raceShare" data-t="raceShare"></button></div>
+    </aside>
   </section>
 
   <section data-panel="explore" class="humanity" aria-labelledby="nowH">
@@ -499,6 +568,14 @@ body.calm .heart.beat{animation:none}
     <label class="medate"><span data-t="meDate"></span> <input type="date" id="dob" min="1950-01-01"></label>
     <div class="nowgrid three" id="meOut" hidden><div><b id="meB"></b><span id="meBl"></span></div><div><b id="meP"></b><span id="mePl"></span></div><div><b id="meD"></b><span id="meDl"></span></div></div>
     <p class="nowline" id="meMed"></p>
+    <div class="merank" id="meRank" hidden>
+      <div class="arr-big"><b id="mePct" dir="ltr"></b><span data-t="mePctCap"></span></div>
+      <div class="mestrip" aria-hidden="true"><i id="meFill"></i><b id="meYou"></b></div>
+      <div class="meticks" aria-hidden="true"><span>0%</span><span>50%</span><span>100%</span></div>
+      <p class="nowline" id="meLine"></p>
+      <p class="nowline" id="meHalf"></p>
+      <div class="arr-act"><button type="button" class="chip" id="meShare" data-t="meShare"></button><small data-t="meNote"></small></div>
+    </div>
     <div id="twin" hidden>
       <p class="eyebrow hourt" data-t="twTitle"></p>
       <div class="nowgrid two"><div><b id="twD"></b><span data-t="twDay"></span></div><div><b id="twS"></b><span data-t="twSec"></span></div></div>
@@ -578,6 +655,7 @@ body.calm .heart.beat{animation:none}
     </div>
     <p class="foot" data-t="foot"></p>
   </section>
+  <div class="cinebar" id="cineBar"><button type="button" class="chip" id="cineSnd"></button><button type="button" class="chip" id="cineExit" data-t="cineExit"></button></div>
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
@@ -668,8 +746,8 @@ function tickArrive(t){
   put('arrIn',cb>=1?fill(T.arrIn,{c:c.name,n:fmt(cb)}):rate>0?fill(T.arrInSlow,{c:c.name,t:every(1/rate)}):'');
 }
 /* the share card: a picture drawn on the device, handed to the system share sheet or saved as a file */
-function arrCard(){
-  const {n,s,step}=arrNow, w=1200, h=630, cv=document.createElement('canvas'), x=cv.getContext('2d'), rtl=!!T.rtl; cv.width=w; cv.height=h;
+function makeCard({lead,big,cap,sub}){
+  const w=1200, h=630, cv=document.createElement('canvas'), x=cv.getContext('2d'), rtl=!!T.rtl; cv.width=w; cv.height=h;
   const fam=f=>getComputedStyle(document.documentElement).getPropertyValue(f).trim();
   x.fillStyle=COL.paper; x.fillRect(0,0,w,h);
   for(let i=0;i<140;i++){ x.globalAlpha=.15+.5*Math.random(); x.fillStyle=COL.ink; x.beginPath(); x.arc(Math.random()*w,Math.random()*h,Math.random()*1.4+.3,0,7); x.fill() } x.globalAlpha=1;
@@ -678,22 +756,24 @@ function arrCard(){
   x.direction=rtl?'rtl':'ltr'; x.textAlign=rtl?'right':'left'; const tx=rtl?w-70:70, maxW=760;
   const wrap=(text,font,y,lh,col)=>{ x.font=font; x.fillStyle=col; let line=''; for(const word of text.split(' ')){ const t2=line?line+' '+word:word; if(line&&x.measureText(t2).width>maxW){ x.fillText(line,tx,y); y+=lh; line=word } else line=t2 } x.fillText(line,tx,y); return y+lh };
   x.font='900 26px '+fam('--display'); x.fillStyle=COL.ink; x.fillText(T.h1.toUpperCase(),tx,92);
-  let y=wrap(fill(T.arrCard,{t:spent(s)}),'500 34px '+fam('--body'),190,46,COL.ink);
-  x.font='900 150px '+fam('--display'); x.fillStyle=COL.mark; x.shadowColor='rgba(255,209,102,.45)'; x.shadowBlur=40; const big=(n<0?'−':'+')+fmt(Math.abs(n));
+  let y=wrap(lead,'500 34px '+fam('--body'),190,46,COL.ink);
+  x.font='900 150px '+fam('--display'); x.fillStyle=COL.mark; x.shadowColor='rgba(255,209,102,.45)'; x.shadowBlur=40;
   x.direction='ltr'; x.fillText(big,tx,y+110,maxW); x.shadowBlur=0; x.direction=rtl?'rtl':'ltr';
-  y=wrap(T.arrCap,'700 34px '+fam('--display'),y+170,44,COL.ink);
-  if(step>=0) y=wrap(fill(T.arrAs,{x:T.arrM[step]}),'500 30px '+fam('--body'),y+8,40,'#9aa3d0');
+  y=wrap(cap,'700 34px '+fam('--display'),y+170,44,COL.ink);
+  if(sub) y=wrap(sub,'500 30px '+fam('--body'),y+8,40,'#9aa3d0');
   x.font='400 22px '+fam('--mono'); x.fillStyle='#9aa3d0'; x.direction='ltr'; x.fillText(location.host+location.pathname.replace(/\/$/,''),tx,h-74);
   x.font='400 19px '+fam('--body'); x.direction=rtl?'rtl':'ltr'; x.fillText(T.arrEst,tx,h-42,maxW+300);
   return cv }
-const arrBtn=aEl('arrShare');
-arrBtn.onclick=()=>{ const {n,s}=arrNow, text=fill(T.arrCard,{t:spent(s)})+' '+(n<0?'−':'+')+fmt(Math.abs(n))+' '+T.arrCap+'.', url=location.origin+location.pathname;
-  const said=k=>{ arrBtn.textContent=T[k]; setTimeout(()=>{arrBtn.textContent=T.arrShare},1800) };
+/* hand a card to the system share sheet, or save it as a file where there is none */
+function shareCard(btn,label,card){ const text=card.lead+' '+card.big+' '+card.cap+'.', url=location.origin+location.pathname;
   const ready=document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve();
-  ready.then(()=>arrCard().toBlob(blob=>{ if(!blob) return;
+  ready.then(()=>makeCard(card).toBlob(blob=>{ if(!blob) return;
     const file=new File([blob],'population.png',{type:'image/png'});
     if(navigator.canShare&&navigator.canShare({files:[file]})){ navigator.share({files:[file],text,url}).catch(()=>{}); return }
-    const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='population.png'; document.body.append(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),4000); said('arrSaved') },'image/png')) };
+    const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='population.png'; document.body.append(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+    btn.textContent=T.arrSaved; setTimeout(()=>{btn.textContent=T[label]},1800) },'image/png')) }
+const arrBtn=aEl('arrShare');
+arrBtn.onclick=()=>{ const {n,s,step}=arrNow; shareCard(arrBtn,'arrShare',{lead:fill(T.arrCard,{t:spent(s)}),big:(n<0?'−':'+')+fmt(Math.abs(n)),cap:T.arrCap,sub:step>=0?fill(T.arrAs,{x:T.arrM[step]}):''}) };
 
 
 /* ---------- colour by metric, tooltip, sampled births and deaths ---------- */
@@ -905,7 +985,7 @@ tb.addEventListener('keydown',e=>{if(e.key==='Enter'){const tr=e.target.closest(
 
 /* ---------- selection, filter, search ---------- */
 function select(c,scrollRow){
-  state.sel=c; paintPlot(); drawCard(); paintSnd();
+  state.sel=c; paintPlot(); drawCard(); paintSnd(); paintRace();
   tb.querySelectorAll('tr.sel').forEach(r=>r.classList.remove('sel'));
   const tr=tb.querySelector(`tr[data-i="${c.i}"]`);
   if(tr){tr.classList.add('sel'); if(scrollRow){const sc=document.getElementById('scroll'); sc.scrollTop=tr.offsetTop-sc.clientHeight/2}}
@@ -1027,7 +1107,7 @@ const dob=document.getElementById('dob'), H=WPP.hist;
 dob.max=new Date().toISOString().slice(0,10);
 function tickMe(){
   const v=dob.value, t0=Date.parse(v+'T00:00:00Z'), now=Date.now(), out=document.getElementById('meOut'), med=document.getElementById('meMed');
-  if(!v||!(t0>=Date.UTC(1950,0,1))||t0>now){out.hidden=true; twin.hidden=true; med.textContent=''; paintHeart(); return}
+  if(!v||!(t0>=Date.UTC(1950,0,1))||t0>now){out.hidden=true; twin.hidden=true; meRank.hidden=true; med.textContent=''; paintHeart(); return}
   const y0=new Date(t0).getUTCFullYear(), y1=new Date(now).getUTCFullYear(); let births=0;
   for(let y=y0;y<=y1;y++){ const a=jan1(y), z=jan1(y+1), part=(Math.min(now,z)-Math.max(t0,a))/(z-a); births+=H.b[Math.min(y-H.y0,H.b.length-1)]*Math.max(0,part) }
   const i=y0-H.y0, then=H.p[i]+(H.p[i+1]-H.p[i])*(t0-jan1(y0))/(jan1(y0+1)-jan1(y0)), age=(now-t0)/YEAR;
@@ -1035,12 +1115,22 @@ function tickMe(){
   document.getElementById('meB').textContent=fmt(births); document.getElementById('meP').textContent=compact(then); document.getElementById('meD').textContent=fmt((now-t0)/864e5);
   document.getElementById('meBl').textContent=T.meAfter; document.getElementById('mePl').textContent=fill(T.mePop,{p:compact(popAt(W,now))}); document.getElementById('meDl').textContent=T.meDays;
   med.textContent=fill(age>H.med?T.meOlder:T.meYounger,{m:f1(H.med)});
+  /* share of people alive who are younger: UN five-year age groups, spread evenly inside each group */
+  const A=WPP.age, g=A.g[Math.min(K,A.g.length-1)], P=popAt(W,now); let young=0;
+  g.forEach((n,k)=>{ young+=n*Math.max(0,Math.min(1,(age-k*5)/(k===g.length-1?10:5))) });
+  const share=young/d3.sum(g), by=nowYf(t0); me={share,P};
+  meRank.hidden=false; put('mePct',f1(share*100)+'%'); aEl('meFill').style.width=aEl('meYou').style.left=(share*100)+'%'; put('meYou',T.meYou);
+  put('meLine',fill(T.meLine,{a:compact(share*P),b:compact((1-share)*P)}));
+  /* the year your age passes the world's median age */
+  let hy=0; for(let y=Math.ceil(by);y<=2100;y++){ if(y-by>=A.med[y-H.y0]){hy=y; break} }
+  put('meHalf',hy?fill(hy<=y1?T.meHalfDid:T.meHalfWill,{y:hy}):'');
   /* born the same day and second: that year's world births spread evenly over the year */
   const sameDay=H.b[y0-H.y0]/((jan1(y0+1)-jan1(y0))/864e5), top=H.top[Math.min(y0-H.y0,H.top.length-1)], nm=k=>{const c=C.find(c=>c.iso===top[k][0]); return c?c.name:top[k][0]};
   twin.hidden=false; document.getElementById('twD').textContent=fmt(sameDay); document.getElementById('twS').textContent=f1(sameDay/86400);
   document.getElementById('twW').textContent=fill(T.twWhere,{a:top[0][1],x:nm(0),b:top[1][1],y:nm(1),c:top[2][1],z:nm(2)});
   paintHeart() }
-const twin=document.getElementById('twin');
+const twin=document.getElementById('twin'), meRank=document.getElementById('meRank'), meShare=document.getElementById('meShare'); let me=null;
+meShare.onclick=()=>{ if(me) shareCard(meShare,'meShare',{lead:fill(T.meCardLead,{t:compact(me.P)}),big:f1(me.share*100)+'%',cap:T.meCardCap}) };
 
 /* ---------- humanity's heartbeat: tap tempo, then births and deaths per beat ---------- */
 const heart=document.getElementById('heart'); let taps=[], bpm=0;
@@ -1115,15 +1205,77 @@ for(const [n,cls] of [[90,'a'],[60,'b']]){ const el=document.createElement('div'
 const yrEl=document.getElementById('yr'), yrPlay=document.getElementById('yrPlay'); let yrTimer=null;
 function paintYear(){ const y=state.year??new Date().getUTCFullYear(), on=state.year!=null;
   yrEl.value=y; document.getElementById('yrOut').textContent=y; document.getElementById('yrNow').hidden=!on;
-  const note=document.getElementById('yrNote'); note.hidden=!on; note.textContent=on?fill(T.yrNote,{y}):'';
+  const note=document.getElementById('yrNote'); note.hidden=!on; note.textContent=on?fill(T.yrNote,{y}):''; paintRace();
   yrPlay.textContent=yrTimer?T.gStop:T.gPlay; yrPlay.setAttribute('aria-pressed',!!yrTimer) }
 function setGlobeYear(y){ state.year=y; paintYear(); paintPlot() }
 function stopYear(){ if(yrTimer){clearInterval(yrTimer); yrTimer=null; paintYear()} }
 yrEl.oninput=()=>{stopYear(); setGlobeYear(+yrEl.value)};
 document.getElementById('yrNow').onclick=()=>{stopYear(); setGlobeYear(null)};
-yrPlay.onclick=()=>{ if(yrTimer) return stopYear();
+yrPlay.onclick=()=>{ if(yrTimer) return stopYear(); stopRace();
   if(state.year==null||state.year>=2100) setGlobeYear(1950);
   yrTimer=setInterval(()=>{ state.year>=2100?stopYear():setGlobeYear(state.year+1) },120); paintYear() };
+
+/* ---------- the population race: the ten largest countries in the globe's year, 1950-2100 ---------- */
+const RC=WPP.race, raceBars=document.getElementById('raceBars'), raceGo=document.getElementById('raceGo'), raceR=document.getElementById('raceR'), raceRows=new Map();
+let raceTimer=null, raceHold=0, raceEv=null;
+/* population on 1 January of a year: yearly figures for the largest countries, every fifth year (interpolated) for the rest */
+function racePop(c,y){ const a=RC.a[c.iso]; if(a) return a[y-RC.y0]*1000; const q=RC.s[c.iso]; if(!q) return 0;
+  const x=(y-RC.y0)/5, i=Math.min(Math.floor(x),q.length-2); return (q[i]+(q[i+1]-q[i])*(x-i))*1000 }
+const raceOrder=y=>C.map(c=>[c,racePop(c,y)]).sort((a,b)=>b[1]-a[1]);
+const raceYear=()=>state.year??new Date().getUTCFullYear();
+/* what happens along the way: a new number one, a first entry into the top ten, the world's peak */
+function raceEvents(){ if(raceEv) return raceEv; raceEv=[]; let lead=null, seen=null, peak=0;
+  for(let y=RC.y0;y<=2100;y++){ const top=raceOrder(y).slice(0,10).map(e=>e[0]);
+    if(lead&&top[0]!==lead) raceEv.push({y,k:'lead',a:top[0],b:lead}); lead=top[0];
+    if(seen) top.forEach(c=>{ if(!seen.has(c)) raceEv.push({y,k:'in',a:c}) }); else seen=new Set(); top.forEach(c=>seen.add(c));
+    if(H.p[y-H.y0]>H.p[peak]) peak=y-H.y0 }
+  if(peak<150) raceEv.push({y:H.y0+peak,k:'peak'}); raceEv.sort((a,b)=>a.y-b.y); return raceEv }
+const raceSay=e=>e.k==='lead'?fill(T.raceLead,{y:e.y,a:e.a.name,b:e.b.name}):e.k==='in'?fill(T.raceIn,{y:e.y,a:e.a.name}):fill(T.racePeak,{y:e.y,p:compact(H.p[e.y-H.y0])});
+function turnTo(ll,dur){ if(!ll) return; const to=[-ll[0],-ll[1]*.75,0]; to[0]=rot[0]+((((to[0]-rot[0])%360)+540)%360-180); userTook=true; spin=0; tween={from:rot.slice(),to,t0:performance.now(),dur} }
+function paintRace(){ if(tab!=='race') return;
+  const y=raceYear(), all=raceOrder(y), max=all[0][1], me=state.sel, mi=all.findIndex(e=>e[0]===me), show=all.slice(0,10).map((e,i)=>[e[0],e[1],i,i]);
+  if(mi>=10) show.push([me,all[mi][1],mi,10.4]);
+  const keep=new Set(show.map(e=>e[0].iso));
+  for(const [c,p,rank,row] of show){ let li=raceRows.get(c.iso);
+    if(!li){ li=document.createElement('li'); li.innerHTML='<span class="rk" dir="ltr"></span><div class="tr"><i></i><span></span><b dir="ltr"></b></div>'; li.onclick=()=>select(c); li.style.transform=`translateY(${row*32}px)`; li.classList.add('out'); raceBars.append(li); raceRows.set(c.iso,li); void li.offsetWidth }
+    li.classList.remove('out'); li.classList.toggle('me',c===me); li.style.transform=`translateY(${row*32}px)`;
+    li.children[0].textContent=rank+1; const tr=li.children[1]; tr.children[0].style.width=(p/max*100)+'%'; tr.children[0].style.background=colorOf(c); tr.children[1].textContent=c.name; tr.children[2].textContent=compact(p) }
+  for(const [iso,li] of raceRows) if(!keep.has(iso)){ li.classList.add('out'); li.classList.remove('me') }
+  raceBars.style.height=((mi>=10?11.4:10)*32)+'px';
+  raceR.value=y; put('raceY',String(y)); put('raceW',fill(T.raceWorld,{p:compact(H.p[y-H.y0])}));
+  const past=raceEvents().filter(e=>e.y<=y), last=past[past.length-1], hot=!!last&&y-last.y<=3;
+  put('raceEvt',hot?raceSay(last):''); const log=document.getElementById('raceLog'), items=(hot?past.slice(0,-1):past).slice(-4).reverse().map(raceSay);
+  if(log.dataset.k!==items.join('|')){ log.dataset.k=items.join('|'); log.textContent=''; items.forEach(t=>{const li=document.createElement('li'); li.textContent=t; log.append(li)}) }
+  raceGo.textContent=raceTimer?T.racePause:y>=2100?T.raceAgain:T.raceGo; raceGo.setAttribute('aria-pressed',!!raceTimer) }
+function stopRace(){ if(raceTimer){clearInterval(raceTimer); raceTimer=null; paintRace()} }
+raceGo.onclick=()=>{ if(raceTimer) return stopRace(); stopYear();
+  if(state.year==null||state.year>=2100) setGlobeYear(RC.y0);
+  raceTimer=setInterval(()=>{ if(raceHold>0){raceHold--; return} if(state.year>=2100) return stopRace();
+    const y=state.year+1; setGlobeYear(y);
+    /* pause on the big moments, and turn the globe to the new number one */
+    const e=raceEvents().find(e=>e.y===y&&e.k!=='in'); if(e){ raceHold=5; if(e.k==='lead'&&e.a.feat) turnTo(e.a.feat.cen,900) } },240); paintRace() };
+raceR.oninput=()=>{ stopRace(); stopYear(); setGlobeYear(+raceR.value) };
+const raceShare=document.getElementById('raceShare');
+raceShare.onclick=()=>{ const c=state.sel, r=y=>raceOrder(y).findIndex(e=>e[0]===c)+1; shareCard(raceShare,'raceShare',{lead:fill(T.raceCardLead,{c:c.name}),big:'#'+r(1950)+' → #'+r(2100),cap:'1950 → 2100'}) };
+
+/* ---------- show mode: full screen, a country every few seconds ---------- */
+let cine=false, cineTimer=null, cineBack=null, cineLock=null;
+function paintCine(){ if(!cine) return; const c=state.sel, cap=document.getElementById('cineCap'); cap.innerHTML='<bdi></bdi> · <b dir="ltr"></b>'; cap.firstChild.textContent=c.name; cap.lastChild.textContent=fmt(popAt(c,Date.now()));
+  document.getElementById('cineSnd').textContent=sndOn?T.sndStop:T.sndPlay }
+function setCine(on){ if(on===cine) return; cine=on; document.body.classList.toggle('cine',on); clearInterval(cineTimer);
+  if(on){ cineBack=state.sel; showTab('globe',true); stopYear(); if(state.year!=null) setGlobeYear(null);
+    const el=document.documentElement; try{ const p=el.requestFullscreen&&el.requestFullscreen(); if(p&&p.catch) p.catch(()=>{}) }catch(e){}
+    try{ navigator.wakeLock&&navigator.wakeLock.request('screen').then(l=>{cineLock=l},()=>{}) }catch(e){}
+    cineTimer=setInterval(()=>{ if(reduce||state.paused||drag||document.hidden) return; const pool=BIG.filter(c=>c.feat&&c!==state.sel); select(pool[Math.floor(Math.random()*pool.length)]); paintCine() },9000);
+    paintCine(); document.getElementById('cineExit').focus() }
+  else { if(document.fullscreenElement){ try{document.exitFullscreen().catch(()=>{})}catch(e){} } if(cineLock){ try{cineLock.release()}catch(e){} cineLock=null }
+    if(cineBack) select(cineBack); document.getElementById('cineBtn').focus() }
+  dirty=true }
+document.getElementById('cineBtn').onclick=()=>setCine(true);
+document.getElementById('cineExit').onclick=()=>setCine(false);
+document.getElementById('cineSnd').onclick=()=>{ sndBtn.click(); paintCine() };
+addEventListener('keydown',e=>{ if(cine&&e.key==='Escape') setCine(false) });
+document.addEventListener('fullscreenchange',()=>{ if(cine&&!document.fullscreenElement) setCine(false) });
 
 /* ---------- dig through the Earth: the antipode of a start point; a visitor's own position never leaves the page ---------- */
 const digSel=document.getElementById('digSel'), digErr=document.getElementById('digErr');
@@ -1246,15 +1398,17 @@ function gHover(e){ if(!gx) return; const box=gsvg.node().getBoundingClientRect(
   tip.hidden=false; const px=gx(y)/600*box.width; tip.style.left=Math.max(0,Math.min(box.width-tip.offsetWidth,px+(px>box.width/2?-tip.offsetWidth-10:10)))+'px' }
 gsvg.on('pointermove',gHover).on('pointerdown',gHover).on('pointerleave',()=>{gEl('gtip').hidden=true; d3.select('#ghair').attr('visibility','hidden')});
 
-/* ---------- tabs: one view at a time, remembered in the address as #globe, #explore, #god or #ranking ---------- */
-const TABS=['globe','explore','god','ranking'], tabsEl=document.getElementById('tabs');
+/* ---------- tabs: one view at a time, remembered in the address as #globe, #race, #explore, #god or #ranking ---------- */
+const TABS=['globe','race','explore','god','ranking'], tabsEl=document.getElementById('tabs');
 let tab='globe';
 function showTab(name,push){
   tab=TABS.includes(name)?name:'globe';
-  document.querySelectorAll('[data-panel]').forEach(e=>{e.hidden=e.dataset.panel!==tab});
+  document.querySelectorAll('[data-panel]').forEach(e=>{e.hidden=!e.dataset.panel.split(' ').includes(tab)});
+  document.getElementById('main').classList.toggle('racing',tab==='race'); if(tab!=='race') stopRace();
   document.querySelector('.controls').hidden=tab==='explore'||tab==='god';
   if(tab==='god') paintGod(); else stopPlay();
   if(tab!=='globe') stopYear();
+  if(tab==='race') paintRace();
   tabsEl.querySelectorAll('button').forEach(b=>{const on=b.dataset.tab===tab; b.setAttribute('aria-selected',on); b.tabIndex=on?0:-1});
   if(push) history.replaceState(null,'','#'+tab);
   if(tab==='ranking'){const tr=tb.querySelector('tr.sel'), sc=document.getElementById('scroll'); if(tr) sc.scrollTop=tr.offsetTop-sc.clientHeight/2}
@@ -1269,7 +1423,7 @@ addEventListener('hashchange',()=>showTab(location.hash.slice(1)));
 paintChips(); paintPlot(); applyLang(LANG);
 showTab(location.hash.slice(1));
 setInterval(tickWorld,100);
-setInterval(()=>{tickCard(); tickTable()},1000);
+setInterval(()=>{tickCard(); tickTable(); paintCine()},1000);
 </script>
 </body>
 </html>

@@ -7,6 +7,9 @@ Trang web trực quan hóa dân số thế giới, tỉ lệ sinh và tỉ lệ 
 - Bộ đếm dân số thế giới và từng nước chạy từng giây (nội suy từ số liệu của Liên Hợp Quốc, không phải số đếm thực).
 - Từ lúc bạn đến: dải đầu trang đếm từ 0 số người thêm trên Trái Đất kể từ khi mở trang (ca sinh trừ ca tử ước tính), kèm một thứ có quy mô tương đương (lớp học, xe buýt, ngôi làng, sân vận động…), số ca sinh ở nước đang xem, và nút tạo ảnh chia sẻ (vẽ ngay trên máy người dùng).
 - Nước hiển thị đầu tiên được đoán từ múi giờ của máy (không gửi đi đâu); không đoán được thì là Việt Nam.
+- Cuộc đua dân số (tab riêng, `#race`): mười nước đông dân nhất qua từng năm 1950–2100, chạy cùng địa cầu theo năm; tự dừng ở các mốc lớn (nước đứng đầu đổi chủ, dân số thế giới đạt đỉnh), nước đang chọn luôn có viền vàng và có ảnh chia sẻ thứ hạng.
+- Bạn đứng ở đâu trong nhân loại: từ ngày sinh, tính bao nhiêu phần trăm người đang sống trẻ hơn bạn (nhóm 5 tuổi của LHQ, chia đều trong nhóm) và năm bạn vượt tuổi trung vị của thế giới.
+- Chế độ trình chiếu: địa cầu và các bộ đếm phủ kín màn hình, cứ 9 giây chuyển sang một nước khác; thoát bằng nút hoặc phím Esc.
 - Xổ số nơi sinh: "được sinh ra" ngẫu nhiên theo tỉ lệ số ca sinh của từng nước, kèm vài con số về cuộc đời ở đó.
 - Nhân loại ngay lúc này: ước tính thô số người đang ở ban ngày, ban đêm, giờ ngủ, đón bình minh (ngày đêm theo vị trí Mặt Trời; giờ giấc theo múi giờ chính thức, nước nhiều múi giờ chia dân số theo ước lượng).
 - Nghe dân số: mỗi ca sinh và tử ước tính phát ra một âm thanh, cho cả thế giới hoặc một nước.
@@ -19,7 +22,7 @@ Trang web trực quan hóa dân số thế giới, tỉ lệ sinh và tỉ lệ 
 - Tô màu theo tăng tự nhiên, tỉ lệ sinh hoặc tỉ lệ tử; lọc theo khu vực; tìm kiếm; bảng xếp hạng sắp xếp được.
 - Địa cầu theo năm: kéo thanh năm 1950–2100 để xem màu từng nước theo tỉ lệ sinh tử năm đó (mốc 5 năm của LHQ, nội suy ở giữa).
 - Chế độ Tạo hoá: bốn kịch bản giả định (cả thế giới như một nước, búng tay, một ngày không ai chết, tua thời gian 1950–2100). Là phép tính đơn giản, không phải dự báo.
-- Bốn tab: Địa cầu, Khám phá, Tạo hoá, Sổ xếp hạng, mỗi tab có đường dẫn riêng (`#globe`, `#explore`, `#god`, `#ranking`).
+- Năm tab: Địa cầu, Cuộc đua, Khám phá, Tạo hoá, Sổ xếp hạng, mỗi tab có đường dẫn riêng (`#globe`, `#race`, `#explore`, `#god`, `#ranking`).
 - Giao diện 11 ngôn ngữ: Tiếng Việt, English, 中文, हिन्दी, Español, Français, العربية, বাংলা, Português, Русский, اردو.
 
 ## Tệp
@@ -27,7 +30,7 @@ Trang web trực quan hóa dân số thế giới, tỉ lệ sinh và tỉ lệ 
 | Tệp | Nội dung |
 |---|---|
 | `index.html` | Trang, kiểu dáng và mã nguồn |
-| `data.js` | Số liệu các nước 2026–2031 (dân số ngày 1/1, số ca sinh và tử mỗi năm; tuổi thọ, số con, tử vong dưới 5 tuổi, tuổi trung vị, dân số sau 60 năm) |
+| `data.js` | Dân số từng nước 1950–2100 cho cuộc đua, phân bố tuổi của thế giới, và số liệu các nước 2026–2031 (dân số ngày 1/1, số ca sinh và tử mỗi năm; tuổi thọ, số con, tử vong dưới 5 tuổi, tuổi trung vị, dân số sau 60 năm) |
 | `i18n.js` | Chuỗi giao diện của từng ngôn ngữ |
 | `world.json` | Bản đồ nền (TopoJSON, world-atlas 110m) |
 
