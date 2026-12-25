@@ -89,6 +89,10 @@ button,input{font:inherit;color:inherit}
 }
 
 /* where you stand among everyone alive */
+/* a friend's invitation, when the page is opened from an invite link */
+.invited{margin:0 0 12px;max-width:720px;padding:12px 16px;border-inline-start:3px solid var(--mark);background:rgba(255,209,102,.08);border-radius:10px;font-size:15px;overflow-wrap:anywhere}
+.invited b{color:var(--mark)}
+.chip.invite{border-color:var(--mark);color:var(--mark)}
 /* your number on Earth: a certificate with the viewer's name */
 .cert{margin:14px 0 18px;max-width:720px;padding:22px 24px;border:1px solid var(--mark);border-radius:18px;background:linear-gradient(160deg,rgba(255,209,102,.10),rgba(255,209,102,0) 60%),var(--panel);box-shadow:0 0 34px rgba(255,209,102,.12)}
 .cert .eyebrow{color:var(--mark);margin:0 0 10px}
@@ -589,6 +593,7 @@ body.calm .heart.beat{animation:none}
 
   <section data-panel="explore" class="extra" aria-labelledby="meH">
     <h2 class="h2" id="meH" data-t="meTitle"></h2>
+    <p class="invited" id="invited" hidden><b id="invitedBy"></b> <span data-t="invitedHow"></span></p>
     <p class="sub" data-t="meSub"></p>
     <label class="medate"><span data-t="meName"></span> <input type="text" id="who" maxlength="40" autocomplete="given-name" spellcheck="false"></label>
     <label class="medate"><span data-t="meDate"></span> <input type="date" id="dob" min="1950-01-01"></label>
@@ -601,7 +606,7 @@ body.calm .heart.beat{animation:none}
       <p class="certcap" data-t="certCap"></p>
       <p class="nowline" id="certLine"></p>
       <p class="nowline" id="certAfter"></p>
-      <div class="arr-act"><button type="button" class="chip" id="certShare" data-t="certShare"></button><small data-t="certNote"></small></div>
+      <div class="arr-act"><button type="button" class="chip" id="certShare" data-t="certShare"></button><button type="button" class="chip invite" id="certInvite" data-t="invite"></button><small data-t="certNote"></small></div>
     </div>
     <div class="nowgrid three" id="meOut" hidden><div><b id="meB"></b><span id="meBl"></span></div><div><b id="meP"></b><span id="mePl"></span></div><div><b id="meD"></b><span id="meDl"></span></div></div>
     <p class="nowline" id="meMed"></p>
@@ -723,7 +728,7 @@ body.calm .heart.beat{animation:none}
     <p class="fname" id="filmN"></p>
     <div class="fyear" id="filmY" dir="ltr"></div>
     <div aria-live="polite"><p class="fline" id="filmA"></p><p class="fline two" id="filmB"></p></div>
-    <div class="fend" id="filmEnd" hidden><button type="button" class="born" id="filmAgain" data-t="filmAgain"></button><button type="button" class="chip" id="filmShare" data-t="filmShare"></button></div>
+    <div class="fend" id="filmEnd" hidden><button type="button" class="born" id="filmAgain" data-t="filmAgain"></button><button type="button" class="chip" id="filmShare" data-t="filmShare"></button><button type="button" class="chip invite" id="filmInvite" data-t="invite"></button></div>
     <div class="fdots" id="filmDots"></div>
   </section>
   <div class="cinebar" id="cineBar"><button type="button" class="chip" id="cineSnd"></button><button type="button" class="chip" id="cineExit" data-t="cineExit"></button></div>
@@ -839,6 +844,13 @@ function makeCard({lead,big,cap,sub,size=150}){
   x.font='400 19px '+fam('--body'); x.direction=rtl?'rtl':'ltr'; x.fillText(T.arrEst,tx,h-42,maxW+300);
   return cv }
 /* hand a card to the system share sheet, or save it as a file where there is none */
+/* invite link: carries the inviter's name only, never a birth date or a number; the friend sees who invited them */
+const invFrom=(new URLSearchParams(location.search).get('from')||'').replace(/[\u0000-\u001f<>]/g,'').trim().replace(/\s+/g,' ').slice(0,40);
+function paintInvite(){ const el=document.getElementById('invited'); if(!el) return; el.hidden=!invFrom; if(invFrom) document.getElementById('invitedBy').textContent=fill(T.invitedBy,{n:invFrom}) }
+function inviteUrl(){ const n=who(); return location.origin+location.pathname+(n?'?from='+encodeURIComponent(n):'')+'#explore' }
+async function invite(btn){ const url=inviteUrl(), done=t=>{ btn.textContent=t; clearTimeout(btn._t); btn._t=setTimeout(()=>{ btn.textContent=T.invite },2600) };
+  if(navigator.share){ try{ await navigator.share({title:T.h1,text:T.inviteText,url}); return }catch(e){ if(e&&e.name==='AbortError') return } }
+  try{ await navigator.clipboard.writeText(url); done(T.inviteCopied) }catch(e){ window.prompt(T.invite,url) } }
 function shareCard(btn,label,card){ const text=card.lead+' '+card.big+' '+card.cap+'.', url=location.origin+location.pathname;
   const ready=document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve();
   ready.then(()=>makeCard(card).toBlob(blob=>{ if(!blob) return;
@@ -1265,7 +1277,7 @@ function applyLang(l){
   chips.setAttribute('aria-label',T.region); metricsEl.setAttribute('aria-label',T.colorBy); sortsEl.setAttribute('aria-label',T.sortBy);
   chips.querySelectorAll('button').forEach(b=>{b.textContent=+b.dataset.r<0?T.all:REG[b.dataset.r]});
   metricsEl.querySelectorAll('button').forEach(b=>{b.textContent=T[METRICS[b.dataset.k].t]});
-  pauseBtn.textContent=state.paused?T.resume:T.pause; arrBtn.textContent=T.arrShare; document.getElementById('who').placeholder=T.meNameOpt; document.getElementById('cineBtn').setAttribute('aria-label',T.cine);
+  pauseBtn.textContent=state.paused?T.resume:T.pause; arrBtn.textContent=T.arrShare; document.getElementById('who').placeholder=T.meNameOpt; paintInvite(); document.getElementById('cineBtn').setAttribute('aria-label',T.cine);
   document.getElementById('thB').innerHTML=`<bdi>${T.death} ‰</bdi> ← → <bdi>${T.birth} ‰</bdi>`;
   document.getElementById('thN').textContent=T.nat+' ‰';
   const t=Date.now();
@@ -1371,6 +1383,7 @@ dob.addEventListener('input',()=>{ filmEl('filmHint').textContent='' });
 document.getElementById('who').addEventListener('input',tickMe);
 filmEl('filmBox').onclick=e=>{ if(film&&!e.target.closest('button')) filmShow(film.i+1) };
 filmEl('filmAgain').onclick=()=>filmShow(0);
+filmEl('filmInvite').onclick=()=>invite(filmEl('filmInvite')); document.getElementById('certInvite').onclick=()=>invite(document.getElementById('certInvite'));
 filmEl('filmShare').onclick=()=>shareCard(filmEl('filmShare'),'filmShare',{lead:T.filmCardLead,big:'+'+compactShort(me.P-me.then),cap:T.arrCap,sub:f1(me.share*100)+'% '+T.meCardCap});
 addEventListener('keydown',e=>{ if(!film||e.target.closest('button')&&(e.key===' '||e.key==='Enter')) return;
   if(e.key==='ArrowRight'||e.key===' '){ e.preventDefault(); filmShow(film.i+1) } else if(e.key==='ArrowLeft'){ e.preventDefault(); filmShow(film.i-1) } });
