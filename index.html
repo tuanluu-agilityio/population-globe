@@ -224,6 +224,25 @@ tbody tr{transition:background-color .15s}
 .hours small{position:absolute;bottom:0;left:0;font:11px var(--mono);color:var(--muted)}
 @media (max-width:920px){.ticket{grid-template-columns:1fr}.nowgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.born{width:100%}}
 @media (prefers-reduced-motion:reduce){.ticket li{animation:none}}
+/* sound, birth date, village */
+.extra{padding:18px 0;border-bottom:1px solid var(--hair)}
+.snd{display:flex;flex-wrap:wrap;gap:14px 20px;align-items:center}
+.eq{flex:1 1 240px;display:flex;align-items:flex-end;gap:3px;height:56px}
+.eq i{flex:1;height:6%;background:var(--hair);border-radius:3px 3px 0 0}
+.eq i.b{background:var(--birth)} .eq i.d{background:var(--death)}
+.medate{display:inline-flex;flex-wrap:wrap;gap:10px;align-items:center;font-weight:600}
+.medate input{font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--hair);border-radius:999px;padding:8px 16px;color-scheme:dark}
+.nowgrid.three{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:14px}
+.nowgrid.three[hidden]{display:none}
+.village{display:grid;grid-template-columns:repeat(20,minmax(0,1fr));gap:6px 4px;max-width:720px;margin:14px 0}
+.village i{display:block;aspect-ratio:1/1.6;color:var(--muted);background:currentColor;transition:color .5s;
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 16'%3E%3Ccircle cx='5' cy='3' r='3'/%3E%3Cpath d='M0 16V11Q0 7 5 7T10 11V16Z'/%3E%3C/svg%3E") center/contain no-repeat;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 16'%3E%3Ccircle cx='5' cy='3' r='3'/%3E%3Cpath d='M0 16V11Q0 7 5 7T10 11V16Z'/%3E%3C/svg%3E") center/contain no-repeat}
+.vleg{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px}
+.vleg li{display:flex;align-items:center;gap:6px}
+.vleg i{width:10px;height:10px;border-radius:50%;flex:none}
+@media (max-width:920px){.village{grid-template-columns:repeat(10,minmax(0,1fr))}.nowgrid.three{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.village i{transition:none}}
 </style>
 </head>
 <body>
@@ -297,6 +316,33 @@ tbody tr{transition:background-color .15s}
     <p class="nowline" id="nBirths"></p>
     <p class="eyebrow hourt" data-t="hourTitle"></p>
     <div class="hours" id="hours" dir="ltr"></div>
+  </section>
+
+  <section class="extra" aria-labelledby="sndH">
+    <h2 class="h2" id="sndH" data-t="sndTitle"></h2>
+    <p class="sub" data-t="sndSub"></p>
+    <div class="snd">
+      <button type="button" class="born" id="sndBtn" aria-pressed="false"></button>
+      <div class="chips" id="sndMode" role="group"></div>
+      <div class="eq" id="eq" dir="ltr" aria-hidden="true"></div>
+    </div>
+    <p class="sub" data-t="sndKey"></p>
+  </section>
+
+  <section class="extra" aria-labelledby="meH">
+    <h2 class="h2" id="meH" data-t="meTitle"></h2>
+    <p class="sub" data-t="meSub"></p>
+    <label class="medate"><span data-t="meDate"></span> <input type="date" id="dob" min="1950-01-01"></label>
+    <div class="nowgrid three" id="meOut" hidden><div><b id="meB"></b><span id="meBl"></span></div><div><b id="meP"></b><span id="mePl"></span></div><div><b id="meD"></b><span id="meDl"></span></div></div>
+    <p class="nowline" id="meMed"></p>
+  </section>
+
+  <section class="extra" aria-labelledby="vilH">
+    <h2 class="h2" id="vilH" data-t="vilTitle"></h2>
+    <p class="sub" id="vilSub"></p>
+    <div class="chips" id="vilMode" role="group"></div>
+    <div class="village" id="village" aria-hidden="true"></div>
+    <ul class="vleg" id="vleg"></ul>
   </section>
 
   <section class="ledger">
@@ -508,7 +554,7 @@ fetch('world.json').then(r=>r.json()).then(t=>{
   feats=topojson.feature(t,t.objects.countries).features;
   feats.forEach(f=>{f.cen=d3.geoCentroid(f); f.c=byIso.get(NUM2ISO[f.id])||null; if(f.c&&(!f.c.feat||d3.geoArea(f)>d3.geoArea(f.c.feat))) f.c.feat=f});
   C.find(c=>c.iso==='FR')?.feat && (C.find(c=>c.iso==='FR').feat.cen=[2.5,46.5]);
-  lastSel=null; intro0=performance.now(); paintPlot(); tickNow();
+  lastSel=null; intro0=performance.now(); paintPlot(); tickNow(); paintVillage();
 }).catch(()=>{mapFailed=true; document.getElementById('plotSub').textContent=T.mapFail});
 resize(); requestAnimationFrame(frame);
 
@@ -571,7 +617,7 @@ tb.addEventListener('keydown',e=>{if(e.key==='Enter'){const tr=e.target.closest(
 
 /* ---------- selection, filter, search ---------- */
 function select(c,scrollRow){
-  state.sel=c; paintPlot(); drawCard();
+  state.sel=c; paintPlot(); drawCard(); paintSnd();
   tb.querySelectorAll('tr.sel').forEach(r=>r.classList.remove('sel'));
   const tr=tb.querySelector(`tr[data-i="${c.i}"]`);
   if(tr){tr.classList.add('sel'); if(scrollRow){const sc=document.getElementById('scroll'); sc.scrollTop=tr.offsetTop-sc.clientHeight/2}}
@@ -651,6 +697,69 @@ function tickNow(){
 }
 setInterval(tickNow,2000);
 
+/* ---------- hear the population: a high pluck per birth, a low tone per death ---------- */
+const sndBtn=document.getElementById('sndBtn'), eqEl=document.getElementById('eq'), sndModeEl=document.getElementById('sndMode');
+let ac=null, sndOn=false, sndOne=false, sndTimer=null;
+const SCALE=[0,2,4,7,9,12,14,16,19,21];
+for(let i=0;i<32;i++) eqEl.append(document.createElement('i'));
+function tone(freq,kind,when){
+  const o=ac.createOscillator(), g=ac.createGain(), dur=kind==='b'?.45:.9, t=ac.currentTime+when;
+  o.type=kind==='b'?'triangle':'sine'; o.frequency.value=freq;
+  g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(kind==='b'?.11:.16,t+.015); g.gain.exponentialRampToValueAtTime(.001,t+dur);
+  o.connect(g).connect(ac.destination); o.start(t); o.stop(t+dur);
+  setTimeout(()=>{const bar=eqEl.children[Math.floor(Math.random()*32)]; bar.className=kind; bar.animate([{height:kind==='b'?'100%':'60%'},{height:'6%'}],{duration:700,easing:'ease-out'})},when*1000) }
+function sndStep(){
+  if(document.hidden) return;
+  const t=Date.now(), c=sndOne?state.sel:null, src=c||W;
+  for(const kind of ['b','d']){ for(let k=poisson(perSec(src,kind==='b'?src.b:src.d,t)*.25);k--;){
+    const who=c||sample(kind==='b'?CB:CD), semi=SCALE[who.reg];
+    tone(kind==='b'?392*Math.pow(2,semi/12):98*Math.pow(2,(semi%12)/12),kind,Math.random()*.24) } } }
+function paintSnd(){
+  sndBtn.textContent=sndOn?T.sndStop:T.sndPlay; sndBtn.setAttribute('aria-pressed',sndOn);
+  sndModeEl.textContent=''; [[false,T.sndWorld],[true,fill(T.sndOne,{c:state.sel.name})]].forEach(([v,lab])=>{const b=document.createElement('button'); b.type='button'; b.className='chip'; b.textContent=lab; b.setAttribute('aria-pressed',sndOne===v); b.onclick=()=>{sndOne=v; paintSnd()}; sndModeEl.append(b)}) }
+sndBtn.onclick=()=>{ sndOn=!sndOn; clearInterval(sndTimer);
+  if(sndOn){ try{ac=ac||new (window.AudioContext||window.webkitAudioContext)(); ac.resume(); sndTimer=setInterval(sndStep,250)}catch(e){sndOn=false} }
+  paintSnd() };
+
+/* ---------- when did you arrive: births summed since the birth date; the date is never stored or sent ---------- */
+const dob=document.getElementById('dob'), H=WPP.hist;
+dob.max=new Date().toISOString().slice(0,10);
+function tickMe(){
+  const v=dob.value, t0=Date.parse(v+'T00:00:00Z'), now=Date.now(), out=document.getElementById('meOut'), med=document.getElementById('meMed');
+  if(!v||!(t0>=Date.UTC(1950,0,1))||t0>now){out.hidden=true; med.textContent=''; return}
+  const y0=new Date(t0).getUTCFullYear(), y1=new Date(now).getUTCFullYear(); let births=0;
+  for(let y=y0;y<=y1;y++){ const a=jan1(y), z=jan1(y+1), part=(Math.min(now,z)-Math.max(t0,a))/(z-a); births+=H.b[Math.min(y-H.y0,H.b.length-1)]*Math.max(0,part) }
+  const i=y0-H.y0, then=H.p[i]+(H.p[i+1]-H.p[i])*(t0-jan1(y0))/(jan1(y0+1)-jan1(y0)), age=(now-t0)/YEAR;
+  out.hidden=false;
+  document.getElementById('meB').textContent=fmt(births); document.getElementById('meP').textContent=compact(then); document.getElementById('meD').textContent=fmt((now-t0)/864e5);
+  document.getElementById('meBl').textContent=T.meAfter; document.getElementById('mePl').textContent=fill(T.mePop,{p:compact(popAt(W,now))}); document.getElementById('meDl').textContent=T.meDays;
+  med.textContent=fill(age>H.med?T.meOlder:T.meYounger,{m:f1(H.med)}) }
+dob.addEventListener('input',tickMe); setInterval(tickMe,1000);
+
+/* ---------- the world as 100 people ---------- */
+const village=document.getElementById('village'), vleg=document.getElementById('vleg'), vilModeEl=document.getElementById('vilMode');
+const VC=['#ff7a59','#5cc8ff','#ffd166','#7be0a3','#c79bff','#ff9ed1','#9aa3d0'];
+let vil='reg';
+const people=Array.from({length:100},()=>{const i=document.createElement('i'); village.append(i); return i});
+/* largest-remainder rounding so the groups always add up to exactly 100 */
+function to100(groups){ const tot=groups.reduce((s,g)=>s+g.v,0); groups.forEach(g=>{g.x=g.v/tot*100; g.n=Math.floor(g.x)});
+  let left=100-groups.reduce((s,g)=>s+g.n,0); [...groups].sort((a,b)=>(b.x-b.n)-(a.x-a.n)).forEach(g=>{if(left>0){g.n++; left--}}); return groups }
+function vilGroups(){
+  const t=Date.now();
+  if(vil==='sleep'){ const d=new Date(t), utc=d.getUTCHours()+d.getUTCMinutes()/60; let zz=0, all=0;
+    for(const c of C){ if(!c.lons) continue; const p=popAt(c,t)/c.lons.length; for(const lon of c.lons){const h=((utc+lon/15)%24+24)%24; all+=p; if(h>=23||h<6) zz+=p} }
+    return to100([{name:T.vilAwake,v:all-zz,col:'#ffd166'},{name:T.vilAsleep,v:zz,col:'#4b568f'}]) }
+  const list = vil==='reg' ? REG.map((n,i)=>({name:n,v:C.filter(c=>c.reg===i).reduce((s,c)=>s+c.p0,0)})) : C.map(c=>({name:c.name,v:c.p0}));
+  list.sort((a,b)=>b.v-a.v); const top=list.slice(0,6), rest=list.slice(6).reduce((s,g)=>s+g.v,0);
+  top.push({name:vil==='reg'?list.slice(6).map(g=>g.name).join(', '):T.vilOther,v:rest});
+  top.forEach((g,i)=>g.col=VC[i]); return to100(top) }
+function paintVillage(){
+  const groups=vilGroups(); let k=0; vleg.textContent='';
+  groups.forEach(g=>{ for(let j=0;j<g.n;j++,k++){ people[k].style.color=g.col; people[k].style.transitionDelay=(k*6)+'ms'; people[k].title=g.name }
+    const li=document.createElement('li'); li.innerHTML='<i></i><b></b> <span></span>'; li.firstChild.style.background=g.col; li.children[1].textContent=g.n; li.children[2].textContent=g.name; vleg.append(li) });
+  document.getElementById('vilSub').textContent=fill(T.vilSub,{n:compact(popAt(W,Date.now())/100)});
+  vilModeEl.textContent=''; [['reg',T.vilReg],['cty',T.vilCty],['sleep',T.vilSleep]].forEach(([v,lab])=>{const b=document.createElement('button'); b.type='button'; b.className='chip'; b.textContent=lab; b.setAttribute('aria-pressed',vil===v); b.onclick=()=>{vil=v; paintVillage()}; vilModeEl.append(b)}) }
+
 /* ---------- language ---------- */
 const langSel=document.getElementById('lang');
 LANGS.forEach(([k,n])=>{const o=document.createElement('option'); o.value=k; o.textContent=n; langSel.append(o)});
@@ -668,7 +777,7 @@ function applyLang(l){
   document.getElementById('thN').textContent=T.nat+' ‰';
   const t=Date.now();
   document.getElementById('worldRates').textContent=fill(T.worldRates,{b:f1(W.b),d:f1(W.d),bs:f1(perSec(W,W.b,t)),ds:f1(perSec(W,W.d,t))});
-  sug.style.display='none'; feed.textContent=''; drawTicket(); tickNow(); paintLegend(); drawCard(); drawTable(); tickWorld();
+  sug.style.display='none'; feed.textContent=''; drawTicket(); tickNow(); paintSnd(); paintVillage(); tickMe(); paintLegend(); drawCard(); drawTable(); tickWorld();
 }
 langSel.addEventListener('change',()=>{applyLang(langSel.value); try{localStorage.setItem('pop-lang',LANG)}catch(e){}});
 
